@@ -1,0 +1,20 @@
+# ERATA – Rusyn (русиньскый язык), Cyrillic. Plain word list, no affix rules.
+# Built 2026-11-28 by tools/dict-extra/corpus_build.py – see SOURCE.md and LICENSE in this directory.
+SET UTF-8
+TRY оаниетрвсйлкыудпмязьбгчюхжшцєіґфщїёъэОАНИЕТРВСЙЛКЫУДПМЯЗБГЧЮХЖШЦЄІҐФЩЇ
+WORDCHARS -'
+REP 14
+REP и ы
+REP ы и
+REP і ї
+REP ї і
+REP і и
+REP и і
+REP г ґ
+REP ґ г
+REP е є
+REP є е
+REP ё йо
+REP ё ьо
+REP ьо ё
+REP э е

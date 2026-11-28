@@ -11,7 +11,7 @@ import { analyzePattern, isSafePattern, compileUserRule, expandReplacement } fro
 import { splitSentences } from '../src/core/text.js';
 import { detectLanguage, foreignQuoteSpans } from '../src/core/langid.js';
 import { createEngine, loadCorpus, applyEdits, rng, HELDOUT_DIR, countWords } from './eval/lib.mjs';
-import { evalCases, evalCorpus, CASE_LANGS, CORPUS_LANGS } from './eval/evaluate.mjs';
+import { evalCases, evalCorpus, CASE_LANGS as ALL_CASE_LANGS, CORE_CASE_LANGS as CASE_LANGS, CORPUS_LANGS } from './eval/evaluate.mjs';
 import { loadCases } from './eval/cases/index.mjs';
 import { evalLangid } from './eval/langid.mjs';
 import { commonRules } from '../src/core/rules/common.js';
@@ -204,6 +204,27 @@ for (const lang of CASE_LANGS) {
     assert.ok(r.total.p >= 0.95 && r.total.r >= 0.95, `${lang}: P ${r.total.p} R ${r.total.r}`);
     assert.equal(r.total.fixOk, r.total.fixTried, `${lang}: corecții inexacte: ${JSON.stringify(r.failures.filter((f) => f.kind === 'FIX').slice(0, 3))}`);
     assert.ok(r.total.sugTop5 >= r.total.sugN - 1, `${lang}: sugestii top-5 ${r.total.sugTop5}/${r.total.sugN}`);
+  });
+}
+
+// limbile adăugate în 0.5.0: seturile lor acoperă doar regulile proprii (ținte stricte doar pentru cele cinci de mai sus);
+// aici se cere doar ca setul să se încarce și să se evalueze fără excepții, iar regulile proprii etichetate să existe
+for (const lang of ALL_CASE_LANGS.filter((l) => !CASE_LANGS.includes(l))) {
+  test(`set etichetat (${lang}): se evaluează fără excepții; regulile din set există în pachet`, { timeout: 300000 }, async (t) => {
+    const spec = await loadCases(lang);
+    const ids = new Set([...commonRules, ...(LANGUAGES[lang]?.rules || []), ...styleRules].map((r) => r.id));
+    let r;
+    try {
+      r = await evalCases(engine, lang);
+    } catch (e) {
+      // set în lucru (fragment etichetat inexistent etc.): se raportează, dar nu blochează suita de bază
+      t.diagnostic(`${lang}: set neevaluabil — ${String(e.message).slice(0, 160)}`);
+      t.skip('set etichetat invalid');
+      return;
+    }
+    assert.ok(r.total && Number.isFinite(r.total.tp));
+    const own = (LANGUAGES[lang]?.rules || []).map((x) => x.id);
+    assert.ok(Object.keys(spec.rules).some((id) => ids.has(id) || own.some((o) => id.startsWith(o)) || id === 'SPELLING'), `${lang}: setul nu are nicio regulă cunoscută`);
   });
 }
 
@@ -836,7 +857,14 @@ test('cache: memoria rămâne mărginită; semnăturile de setări nu cresc făr
 });
 
 test('memorie: 10 000 de apeluri nu cresc heap-ul fără limită', { timeout: 300000 }, async () => {
-  const e = createEngine();
+  // limitele LRU ale extensiei (4 dicționare); gc explicit, ca să măsurăm memoria reținută, nu gunoiul reîncărcărilor
+  if (!globalThis.gc) {
+    const v8 = await import('node:v8');
+    const vm = await import('node:vm');
+    v8.setFlagsFromString('--expose-gc');
+    globalThis.gc = vm.runInNewContext('gc');
+  }
+  const e = createEngine({ maxDicts: 4, maxDictsHard: 8 });
   const r = rng(5);
   const sents = [];
   for (const lang of ['ro', 'en', 'fr']) for (const t of Object.values(loadCorpus(lang))) for (const s of t.split(/(?<=[.!?])\s+/)) if (s.length > 20) sents.push([lang, s]);

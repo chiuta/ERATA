@@ -1,0 +1,54 @@
+SET UTF-8
+TRY ־אבגדהווזחטיכלמםנןסעפףצץקרשתײ׳״
+
+REP 18
+REP װ וו
+REP ױ וי
+REP ײ יי
+REP ײַ יי
+REP ' ׳
+REP '' ״
+REP " ״
+REP א אַ
+REP א אָ
+REP בּ ב
+REP בֿ ב
+REP וּ ו
+REP יִ י
+REP כּ כ
+REP פ פּ
+REP פֿ פ
+REP שׂ ש
+REP תּ ת
+REP אי יי
+REP אַ אָ
+REP אָ אַ
+
+# --- Added for ERATA (2026-11-28), not part of upstream hunspell-yi: input normalisation so that
+# --- YIVO-style spellings (ligatures, rafe, hiriq, pasekh-tsvey-yudn) match the unified spelling of the word list.
+ICONV 25
+ICONV אַ אַ
+ICONV אָ אָ
+ICONV פּ פּ
+ICONV ײַ יי
+ICONV יִ י
+ICONV בֿ ב
+ICONV פֿ פ
+ICONV וּ ו
+ICONV כּ כ
+ICONV תּ ת
+ICONV שׂ ש
+ICONV ײַ יי
+ICONV װ וו
+ICONV ױ וי
+ICONV ײ יי
+ICONV ייַ יי
+ICONV יִ י
+ICONV פֿ פ
+ICONV בֿ ב
+ICONV וּ ו
+ICONV כּ כ
+ICONV תּ ת
+ICONV שׂ ש
+ICONV ' ׳
+ICONV " ״

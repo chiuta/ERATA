@@ -1,8 +1,8 @@
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · **Qırımtatarca** · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md)
-
 # ERATA — brauzer içün oflayn yazı tekşericisi
 
-Versiya: 0.4.1 · Soñki yañartuv: 28 noyabr 2026
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · **Qırımtatarca** · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
+
+Versiya: 0.5.0 · Soñki yañartuv: 28 noyabr 2026
 
 ERATA — imlâni, grammatikanı, punktuatsiyanı ve tipografiyanı **tamamen cihazıñızda** tekşergen brauzer keñeytmesidir. Hesap, server ve telemetriya yoq: metniñiz kompyuteriñizden asla çıqmaz. ERATA sıfırdan, clean-room usulında yazılğandır ([CLEANROOM.md](CLEANROOM.md) faylına baqıñız) ve MIT litsenziyasınen neşir etilgen.
 
@@ -15,26 +15,67 @@ ERATA — imlâni, grammatikanı, punktuatsiyanı ve tipografiyanı **tamamen ci
 - Şahsiy luğat, kendi regex qaideleriñiz, er sayt içün ayrı açmaq/qapatmaq imkânı, ayarlarnı import ve eksport etmek, istegen Hunspell luğatını import etmek.
 - Text Studio saifesi, «Hepsini tüzet», oqulışlılıq balı, eki üslüp tekşerüvi (pek uzun cümleler, yaqın tekrarlar).
 - İhtiyariy qayta yazuv: **mahalliy** modelnen (OpenAI API'sine uyğun endpoint, yalıñız `localhost` üzerinde), ilkin ayarında qapalı.
-- İnterfeys 25 tilde: rumınca, inglizce, fransuzca, italyanca, ispanca, portugalca, almanca, macarca ve Rumıniyadaki diger milliy azlıq tilleri (ukrainaca, türkçe, qırımtatarca, rusça, sırpça, slovakça, bulğarca, hırvatça, yunanca, yidiş, çehçe, lehçe, ermenice, rusin tili, arnavutça, makedonca, romani tili). İnterfeys tili tekşerilgen tilge bağlı degil.
+- 27 tilde arayüz: 8 asıl til (ro, en, fr, it, es, pt, de, hu), Romaniyanıñ milliy azlıq tilleri ve 0.5.0’nıñ yañılığı olaraq esperanto ile latin tili. Arayüz tili teşkerilgen tilden bağımsızdır.
 
 Qısqa tuşlar: `Alt+Shift+F` aktiv sahadaki er şeyni tüzetir, `Alt+Shift+E` ERATA'nı şimdiki saytta açar yaki qapatır. Klaviatura: Alt+Shift+Boşluq teklifler · Alt+Shift+M menü · Esc qapat.
 
-## Desteklengen tiller — aqiqatta neler bar
-| Til | İmlâ | Qaideler |
-|---|---|---|
-| Rumın tili (ro) | birge berilgen luğat | ayrı qaide paketi, eñ çuqur olğanı |
-| İnglis tili (en-US, en-GB) | birge berilgen luğatlar | ayrı qaide paketi (kiçik) |
-| Fransuz tili (fr) | birge berilgen luğat | ayrı qaide paketi (kiçik), boşluqlar ve diakritik işaretler |
-| İspan tili (es) | birge berilgen luğat | ayrı qaide paketi (kiçik), tersine çevrilgen sual ve nida işaretleri ile diakritik işaretler |
-| Portugal tili (pt) | birge berilgen luğat | ayrı qaide paketi (kiçik) |
-| Alman tili (de) | **birge berilmegen** (GPL litsenziyası sebebinden); öz Hunspell luğatıñıznı import etiñiz | minimal qaide paketi |
-| İtalyan tili (it) | **birge berilmegen** (GPL litsenziyası sebebinden); öz Hunspell luğatıñıznı import etiñiz | minimal qaide paketi |
-| Macar tili (hu) | **0.4.1 versiyasında yoq** | **yoq**: yalıñız interfeys tercime etilgen; macar tili içün imlâ tekşerüvi daa yoq |
+## Bütün secimler ve imkânlar
+Sazlap yaki qullanıp olğan er şey bir yerde.
 
-Başqa er bir Hunspell luğatını (nl, …) da import etmek mümkün, amma til añıqlayıcı yalıñız yuqarıdaki tillerni biler.
+- **Tekşerüv kategoriyaları.** Imlâ, grammatika, noqta-işaretler, tipografiya ve üslüp ayrı-ayrı açılıp qapatıla.
+- **Tiller.** Er abzaçta ög-özünden tanıtuv yaki saha içün mecburiy til (saha menüsi, Metin stüdiyası); ögünden til; İngilizce variantı: US + GB, yalnız US yaki yalnız GB.
+- **Arayüz.** Tekşerilgen tilden serbest 27 arayüz tili; yidiş içün oñdan solğa tizilüv.
+- **Üslüp işaretleri.** “Uzun cümle” eşigi (15–120 söz, ögünden 40) ve yaqın tekrarlar içün işaretler.
+- **Şahsiy lüğat ve eş-itmemek.** Söz qoşmaq, bir uyarını eş-itmemek, bir qaideni qapatmaq (sazlamalardan tekrar açıla), ERATA’nı saytta qapatmaq; umumiy açma/qapatma tüymesi.
+- **Öz qaideler.** Nümüne, deñiştirme, haber ve til ile öz regex qaidelerin; emniyetsiz yaki pek murekkep nümüneler redd etile.
+- **Lüğatlar.** 27 tilniñ er birisiniñ lüğat alı; Hunspell lüğatını ithal etmek (.aff + .dic yaki ZIP/.oxt/.xpi) ve soñra çıqarmaq; qısmiy söz tizmeleri ile istege bağlı imlâ.
+- **Er şeyni tüzet ve diakritikler.** “Er şeyni tüzet”, diakritikalarnı keri qaytarmaq (ro, fr, es, pt) ve kopiyalama tüymeli Metin stüdiyası saifesi.
+- **Yerli ğayrı yazuv.** Ögünden qapalı: model adı ve yalnız localhost’taki bir adres; brauzer izin soray.
+- **Sahada.** Sahadaki nişannı açmaq yaki qapatmaq; brauzerniñ ögünden imlâ tekşerüvini gizlemek; `data-erata="off"` işaretli sahalar atlana.
+- **Yedek nusha.** Bütün sazlamalarnı JSON dosyası olaraq ihraç ve ithal etmek.
+- **Qısqa tuşlar.** Alt+Shift+F er şeyni tüzet · Alt+Shift+E bu saytta aç/qapat · Alt+Shift+Boşluq teklifler · Alt+Shift+M menü · Esc qapat.
+- **Erişilebilirlik.** İşaretler çizgi şekili ile ayırıla; arayüz sistemniñ qaranğı temasını, yüksek qarşılıqnı, mecburiy renklerni ve azaltılğan areketni ketkere; klaviatura ile qullanmaq mümkün; tüzetmeler ekran oquvcılarğa bildirile.
+
+## Desteklengen tiller — aqiqatta neler bar
+0.5.0’dan berli 27 tilniñ er biriniñ quruluşlı lugatı bar, amma keyfiyet, yaş ve ruhsat pek fark etkenler. Cedvel `dict/meta.json` dosyasından yaratıla (`dict/LICENSES.md` ile bir ola asıl menba); “Qaideler” tilge ait qaide ob’ektlerini sayıp çıqara.
+
+| Til | Yazılış | Lugat versiyası | Menba tarihi | Qullanılğan ruhsat | Keyfiyet | Qaideler |
+|---|---|---|---|---|---|---|
+| English (en) | quruluşlı | en 2020.12.07 / en-GB 2025-03 (3.2.x) | 2021-05-12 / 2025-03-31 | MIT AND BSD / LGPL-3.0 | tam | 5 |
+| Română (ro) | quruluşlı | 3.3.10 | 2026-07-27 | MPL-1.1 | tam | 18 |
+| Français (fr) | quruluşlı | 7.7 | 2026-07-04 | MPL-2.0 | tam | 5 |
+| Italiano (it) | quruluşlı | 5.1.1 | 2022-11-11 | GPL-3.0 | tam | 11 |
+| Español (es) | quruluşlı | 2.9 | 2025-02-13 | MPL-1.1 | tam | 3 |
+| Português (pt) | quruluşlı | pt 3.2 (2021-11) / pt-PT 2025-10 | 2021-11-12 / 2025-10-23 | MPL-2.0 / MPL-1.1 | tam | 2 |
+| Deutsch (de) | quruluşlı | 2017-01-12 + 2024 | 2024-12-09 | GPL-3.0 | tam | 13 |
+| Magyar (hu) | quruluşlı | 1.9 | 2025-12-16 | MPL-2.0 | tam | 12 |
+| Українська (uk) | quruluşlı | 6.7.5 | 2026-02-25 | MPL-1.1 | tam | 15 |
+| Türkçe (tr) | quruluşlı | 1.1.1 | 2023-12-30 | MPL-2.0 | tam | 13 |
+| Qırımtatarca (crh) | quruluşlı, kendiliginden öçük | build 2026-11-28 | 2026-11-28 | GPL-3.0 (derived from apertium-crh) | söz tizmesi | 6 |
+| Русский (ru) | quruluşlı | 1.0.9 | 2026-08-19 | MPL-2.0 | tam | 15 |
+| Српски (sr) | quruluşlı | 2019-04 | 2019-04-20 | MPL-2.0 | tam | 13 |
+| Slovenčina (sk) | quruluşlı | 2.4.8 | 2024-09-13 | MPL-1.1 | tam | 11 |
+| Български (bg) | quruluşlı | 4.x | 2018-06-29 | MPL-1.1 | tam | 14 |
+| Hrvatski (hr) | quruluşlı | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | tam | 12 |
+| Ελληνικά (el) | quruluşlı | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | tam | 12 |
+| ייִדיש (yi) | quruluşlı | 9f537e5 | 2017-05-11 | GPL-3.0 | tam | 6 |
+| Čeština (cs) | quruluşlı | dictionary-cs@4.0.0 | 2022-02-06 | GPL-2.0 | tam | 13 |
+| Polski (pl) | quruluşlı | 20260511 | 2026-06-10 | MPL-1.1 | tam | 11 |
+| Հայերեն (hy) | quruluşlı | dictionary-hy@2.0.0 | 2022-02-05 | MPL-1.1 | tam | 13 |
+| Русиньскый (rue) | quruluşlı, kendiliginden öçük | build 2026-11-28 | 2026-11-28 | aggregate (MIT, GPL-2.0+, CC BY-SA, Apache-2.0) | söz tizmesi | 6 |
+| Shqip (sq) | quruluşlı | 1.26.11 | 2026-11-06 | GPL-3.0 | tam | 9 |
+| Македонски (mk) | quruluşlı | dictionary-mk@2.0.0 | 2017-08-08 | GPL-3.0 | tam | 10 |
+| Romani (rmy) | quruluşlı, kendiliginden öçük | build 2026-11-28 | 2026-11-28 | aggregate (Unicode-DFS-2016, Apache-2.0, CC BY-SA, GPL-2.0+, CC BY 2.0 FR) | söz tizmesi | 5 |
+| Esperanto (eo) | quruluşlı | 2021-04 | 2021-04-11 | GPL-2.0 | tam | 11 |
+| Latina (la) | quruluşlı | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | tam | 5 |
+
+- **Keyfiyet.** *Tam* — asıl Hunspell lugatı. *Söz tizmesi* (crh, rmy, rue) — bu proyekt serbest menbalardan tertiplegen qısmiy tizme: aynı saha metininiñ taqriben %92–94’ini, texnik metinniñ ise sadece %44–67’sini qaplay. Bu üç tilde yazılış teşkerüvi **kendiliginden öçük**; ayarlardan açsañız, sadece sessiz işaretler köstere ve yañlış alarmlar köbek ola.
+- **Ruhsatlar.** Lugatlar — öz ruhsatlarına tabi üçünci taraf malümatıdır, MIT degil. Bir qaçı sadece GPL (de, it, cs, mk, eo, la, sq, yi, crh) ve UTF-8’ge çevirmekten ğayrı deñiştirilmey GPL altında bere; müellifler birqaç ruhsat teklif etken yerde, sutun ERATA’nıñ tarqatqan ruhsatını köstere. Tafsilât: [dict/LICENSES.md](dict/LICENSES.md).
+- **Qaideler.** Er til ayrıca 12 umumiy qaide ve 2 üslüp teşkerüvi ala. Sanlar qaide ob’ektlerini sayıp çıqara (çoqusı birqaç nümüneni birleştire) ve doğrulıq aqqında bir şey aytmay; en derin romança, en, es, pt, fr, la ve rmy’de ise sadece birqaçı bar.
+- Er bir diger Hunspell lugatı `.aff` + `.dic` jübü olaraq yaki bir jüpni ihtiva etken ZIP/`.oxt`/`.xpi` paketi olaraq içeri alına bile; til tanıtqıcı sadece yuqarıdaki 27 tilni bile. Hafızada eñ çoq dört lugat qala (LRU); sıqılğan paket taqriben 37 MB.
 
 ## Tercimeler
-İnterfeys, bu README ve tanıştırma saifesi 25 tilde bar. Olarnıñ sekizi (ro, en, fr, it, es, pt, de, hu) proyektniñ asıl tilleridir; qalğan on yedisi 0.4.1 versiyasında ilâve etildi. **Maşina tercimesi, ana tilini soylegen kişi tarafından daa tekşerilmegen. Tüzetmeler memnuniyetnen qabul etilir: https://github.com/chiuta/ERATA/issues** (*Machine translation, not yet reviewed by a native speaker. Corrections are welcome: https://github.com/chiuta/ERATA/issues*) Eñ aşağı añıqlıq: rusin tili, romani tili, qırımtatarca ve yidiş. İnterfeysniñ tercime etilmesi o til içün imlâ tekşerüvi ilâve etmez: aqiqatta ne tekşerilgenini yuqarıdaki cedvelde baqıñız.
+Arayüz, bu README ve tanıştırma saifesi 27 tilde bar. Olarnıñ sekizi (ro, en, fr, it, es, pt, de, hu) proyektniñ asıl tilleridir; on yedisi 0.4.0’da, ekisi (esperanto ve latin) 0.5.0’da qoşuldı. **Maşina tercimesi, ana tilinde laf etken kişi tarafından alâ teşkerilmedi. Tüzetmeler memnuniyetnen qabul etilir: https://github.com/chiuta/ERATA/issues** Eñ aşağı añışlıq: rusin, romani, qırımtatar, yidiş ve latin; orta: ermeni ve arnavut. `docs/l10n/` altındaki vesiqalar da maşina tercimesidir ve ingliz metni esas sayıla. Arayüzni tercime etmek yazılış teşkerüvini qoşmay: aqiqatında neler teşkerile — yuqarıdaki cedvelde.
 
 ## Mahremiyet
 Bütün tekşerüv keñeytmeniñ içinde keçer. ERATA serveri, hesap, telemetriya yaki analitika yoq, keñeytme hiç bir şebeke icazetini de istemez. Tek istisna — ihtiyariy, ilkin ayarında qapalı mahalliy qayta yazuvdır: o, siz saylağan `localhost`/`127.0.0.1` endpoint'ine bir cümle yiberip bile. Ayarlar, şahsiy luğat ve import etilgen luğatlar cihazıñızdaki `storage.local` ve IndexedDB içinde qalır. Parol, e-poçta ve kart sahaları, şeyle de `data-erata="off"` ile işaretlengen sahalar nazarğa alınmaz. Tafsilât: [PRIVACY.md](PRIVACY.md).
@@ -59,13 +100,15 @@ Menbalar ve eskertüvlernen tam metin: [docs/COMPARISON.md](docs/COMPARISON.md).
 - **Brauzerniñ öz imlâ tekşerüvi:** esas rejimde mahalliy, yalıñız imlâ, grammatika yoq.
 - **Vale ve LTeX+:** redaktorlar ve komanda satırı içün programmistler aletleri, brauzer keñeytmeleri degil.
 - **ERATA nerede faydalı:** rumın, fransuz, ispan, portugal ve inglis tilleri içün imlâ tekşerüvini maqsatlı qaidelernen birleştirgen mahalliy brauzer keñeytmesi; diakritik işaretlerniñ restavratsiyası, kendi qaideler ve import etilgen luğatlar da bar. Rumın tili içün tapılğan menbalar, mevcut çözümlerniñ qıyaslanğanda zayıf olğanını köstere (Microsoft Editor'da yalıñız imlâ; LanguageTool rumın tilini faal degil dep işaretler); bu açıq beyanatlarğa dayanır, ölçüv testine degil.
-- **Nerede yeñilir:** ERATA'da cemi qolnen yazılğan yüzge yaqın tekşerüv bar (yaqın sanav, tekşerilmegen). Bir korpusta precision/recall ölçüvi daa yoq. Macar tili qaplanmağan, Microsoft Editor ise onı qaplar, Grammarly onı beta olaraq kösterir (çuqurlığı tasdiqlanmağan).
+- **Nerede yeñilir:** ERATA’da 27 tilge bölünğen taqriben 270 tilge ait qaide ob’ekti, ayrıca 12 umumiy qaide ve 2 üslüp teşkerüvi bar (qaba, teşkerilmegen ob’ekt sayımı); LanguageTool’da ise büyük tiller içün minglerce qaide bar. 0.4.0’dan berli qoşulğan tillerniñ çoqusında 5–15 qaide bar ve esasen lugat yazılışına dayana. Serbest korpusta kesinlik/tolulıq ölçümi yoq: baalav toplamlarını müellif yazdı.
 
 ## Belli sıñırlar
 - Köpten berli qullanılğan tekşericilerge nisbeten grammatika qaideleri pek az; mevcut sözlerniñ yañlış qullanıluvı içün statistik qatlam yoq.
 - Google Docs yoq (canvas redaktor), mobil yoq, desktop yaki metin redaktorı integratsiyası yoq.
 - Avtomatik brauzer testleri yalıñız Chromium'da işler. Firefox `web-ext lint`'ten keçer, amma burada brauzerde çalıştırılmağan. Safari sınalmağan.
-- Macar tili içün imlâ tekşerüvi yoq; birge berilgen alman yaki italyan luğatı yoq.
+- Qırımtatar, rusin ve romani tillerinde sadece qısmiy söz tizmeleri bar: yazılış teşkerüvi kendiliginden öçük ve açılğanda daha çoq yañlış alarm bere. Diger lugatlar yaş ve keyfiyet cihetinden fark ete (bazıları 2017–2019 yıllarındandır).
+- Quruluşlı GPL lugatları MIT degil, öz ruhsatları altında tarqatıla. Paket 30 lugat ihtiva etkeni içün sıqılğan alda taqriben 37 MB (açılğanda taqriben 145 MB).
+- Arayüz ve vesiqa tercimeleri teşkerilmegen maşina tercimeleridir ve baalav toplamlarını müellif yazdı; bular serbest ölçü degil.
 - Müstaqil erişilebilirlik auditi yoq.
 - Proyekt yañı (ilk neşirler 18 noyabr 2026 tarihli): daa qullanıcı toplulığı yaki keçmiş tecribe yoq.
 

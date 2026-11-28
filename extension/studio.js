@@ -96,7 +96,14 @@ const schedule = (d = 350) => {
   $('copy').title = t(ui, 'copy');
   $('fix').textContent = t(ui, 'fix_all');
   $('restore').textContent = t(ui, 'restore');
-  $('lang').append(new Option(t(ui, 'auto'), 'auto'), ...r.languages.map((l) => new Option(l.name, l.code)));
+  const LANG_NOTE = { get none() { return t(ui, 'dict_state_none_short'); }, get wordlist() { return t(ui, 'dict_state_wordlist_short'); } };
+  $('lang').append(
+    new Option(t(ui, 'auto'), 'auto'),
+    ...r.languages.map((l) => {
+      const note = l.status === 'none' ? LANG_NOTE.none : l.quality === 'wordlist' ? LANG_NOTE.wordlist : '';
+      return new Option(note ? `${l.name} (${note})` : l.name, l.code);
+    })
+  );
   $('txt').addEventListener('input', () => schedule());
   $('lang').addEventListener('change', () => schedule(0));
   $('fix').addEventListener('click', async () => {

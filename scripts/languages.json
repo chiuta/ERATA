@@ -173,5 +173,19 @@
   "dir": "ltr",
   "core": false,
   "confidence": "low"
+ },
+ {
+  "code": "eo",
+  "name": "Esperanto",
+  "dir": "ltr",
+  "core": false,
+  "confidence": "normal"
+ },
+ {
+  "code": "la",
+  "name": "Latina",
+  "dir": "ltr",
+  "core": false,
+  "confidence": "moderate"
  }
 ]

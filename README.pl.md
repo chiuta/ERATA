@@ -1,8 +1,8 @@
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · **Polski** · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md)
-
 # ERATA — korektor offline dla przeglądarki
 
-Wersja: 0.4.1 · Ostatnia aktualizacja: 28 listopada 2026
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · **Polski** · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
+
+Wersja: 0.5.0 · Ostatnia aktualizacja: 28 listopada 2026
 
 ERATA to rozszerzenie przeglądarki, które sprawdza pisownię, gramatykę, interpunkcję i typografię **w całości na urządzeniu użytkownika**. Bez konta, bez serwera, bez telemetrii: tekst nigdy nie opuszcza komputera. Powstała metodą clean-room (zob. [CLEANROOM.md](CLEANROOM.md)) i jest wydana na licencji MIT.
 
@@ -15,26 +15,67 @@ ERATA to rozszerzenie przeglądarki, które sprawdza pisownię, gramatykę, inte
 - Słownik osobisty, własne reguły regex, przełącznik dla poszczególnych witryn, import i eksport ustawień, import dowolnego słownika Hunspell.
 - Strona Text Studio, „Popraw wszystko”, wskaźnik czytelności, dwie kontrole stylu (bardzo długie zdania, bliskie powtórzenia).
 - Opcjonalne przeredagowanie za pomocą modelu **lokalnego** (punkt końcowy zgodny z OpenAI wyłącznie na `localhost`), domyślnie wyłączone.
-- Interfejs w 25 językach: rumuński, angielski, francuski, włoski, hiszpański, portugalski, niemiecki, węgierski oraz pozostałe języki mniejszości narodowych w Rumunii (ukraiński, turecki, krymskotatarski, rosyjski, serbski, słowacki, bułgarski, chorwacki, grecki, jidysz, czeski, polski, ormiański, rusiński, albański, macedoński, romski). Język interfejsu jest niezależny od języka sprawdzanego tekstu.
+- Interfejs w 27 językach: 8 podstawowych (ro, en, fr, it, es, pt, de, hu), języki mniejszości narodowych Rumunii oraz, nowość w 0.5.0, esperanto i łacina. Język interfejsu jest niezależny od sprawdzanego języka.
 
 Skróty klawiszowe: `Alt+Shift+F` poprawia wszystko w aktywnym polu, `Alt+Shift+E` włącza lub wyłącza ERATA w bieżącej witrynie. Klawiatura: Alt+Shift+Spacja sugestie · Alt+Shift+M menu · Esc zamknij.
 
-## Obsługiwane języki — co naprawdę jest
-| Język | Pisownia | Reguły |
-|---|---|---|
-| rumuński (ro) | wbudowany słownik | osobny pakiet reguł, najobszerniejszy |
-| angielski (en-US, en-GB) | wbudowane słowniki | osobny pakiet reguł (mały) |
-| francuski (fr) | wbudowany słownik | osobny pakiet reguł (mały), odstępy i znaki diakrytyczne |
-| hiszpański (es) | wbudowany słownik | osobny pakiet reguł (mały), odwrócone znaki interpunkcyjne i znaki diakrytyczne |
-| portugalski (pt) | wbudowany słownik | osobny pakiet reguł (mały) |
-| niemiecki (de) | **nie jest dołączony** (ze względu na licencję GPL); zaimportuj własny słownik Hunspell | minimalny pakiet reguł |
-| włoski (it) | **nie jest dołączony** (ze względu na licencję GPL); zaimportuj własny słownik Hunspell | minimalny pakiet reguł |
-| węgierski (hu) | **brak w wersji 0.4.1** | **brak**: przetłumaczony jest tylko interfejs; sprawdzania pisowni dla węgierskiego jeszcze nie ma |
+## Wszystkie opcje i funkcje
+Wszystko, co można ustawić lub wykorzystać, w jednym miejscu.
 
-Każdy inny słownik Hunspell (nl, …) można zaimportować, ale detektor języka zna tylko języki wymienione powyżej.
+- **Kategorie sprawdzania.** Ortografię, gramatykę, interpunkcję, typografię i styl można włączać i wyłączać osobno.
+- **Języki.** Automatyczne wykrywanie dla każdego akapitu lub wymuszony język dla pola (menu pola, Studio tekstu); język domyślny; wariant angielskiego: US + GB, tylko US lub tylko GB.
+- **Interfejs.** 27 języków interfejsu, niezależnych od sprawdzanego języka; układ od prawej do lewej dla jidysz.
+- **Wskazówki stylistyczne.** Próg „długiego zdania” (15–120 słów, domyślnie 40) i podpowiedzi o bliskich powtórzeniach.
+- **Słownik osobisty i ignorowanie.** Dodanie słowa, zignorowanie jednego zgłoszenia, wyłączenie reguły (ponowne włączenie w ustawieniach), wyłączenie ERATA na stronie; główny przełącznik.
+- **Własne reguły.** Własne reguły regex ze wzorcem, zamiennikiem, komunikatem i językiem; niebezpieczne lub zbyt złożone wzorce są odrzucane.
+- **Słowniki.** Stan słownika każdego z 27 języków; import słownika Hunspell (.aff + .dic lub ZIP/.oxt/.xpi) i późniejsze usunięcie; opcjonalna pisownia z częściowymi listami słów.
+- **Popraw wszystko i znaki diakrytyczne.** „Popraw wszystko”, przywracanie znaków diakrytycznych (ro, fr, es, pt) i strona Studio tekstu z przyciskiem kopiowania.
+- **Lokalne przepisywanie.** Domyślnie wyłączone: nazwa modelu i punkt końcowy tylko na localhoście; przeglądarka prosi o zgodę.
+- **W polu.** Znaczek w polu włączony lub wyłączony; ukrycie wbudowanego sprawdzania pisowni przeglądarki; pola oznaczone `data-erata="off"` są pomijane.
+- **Kopia zapasowa.** Eksport i import wszystkich ustawień jako pliku JSON.
+- **Skróty.** Alt+Shift+F popraw wszystko · Alt+Shift+E włącz/wyłącz na tej stronie · Alt+Shift+spacja propozycje · Alt+Shift+M menu · Esc zamknij.
+- **Dostępność.** Oznaczenia różnią się kształtem linii; interfejs podąża za ciemnym motywem, wysokim kontrastem, wymuszonymi kolorami i ograniczeniem ruchu w systemie; obsługa z klawiatury; poprawki są ogłaszane czytnikom ekranu.
+
+## Obsługiwane języki — co naprawdę jest
+Od 0.5.0 każdy z 27 języków ma wbudowany słownik, ale jakość, wiek i licencja bardzo się różnią. Tabela jest generowana z `dict/meta.json` (źródło prawdy, razem z `dict/LICENSES.md`); „Reguły” liczy obiekty-reguły specyficzne dla języka.
+
+| Język | Pisownia | Wersja słownika | Data w źródle | Używana licencja | Jakość | Reguły |
+|---|---|---|---|---|---|---|
+| English (en) | wbudowany | en 2020.12.07 / en-GB 2025-03 (3.2.x) | 2021-05-12 / 2025-03-31 | MIT AND BSD / LGPL-3.0 | pełny | 5 |
+| Română (ro) | wbudowany | 3.3.10 | 2026-07-27 | MPL-1.1 | pełny | 18 |
+| Français (fr) | wbudowany | 7.7 | 2026-07-04 | MPL-2.0 | pełny | 5 |
+| Italiano (it) | wbudowany | 5.1.1 | 2022-11-11 | GPL-3.0 | pełny | 11 |
+| Español (es) | wbudowany | 2.9 | 2025-02-13 | MPL-1.1 | pełny | 3 |
+| Português (pt) | wbudowany | pt 3.2 (2021-11) / pt-PT 2025-10 | 2021-11-12 / 2025-10-23 | MPL-2.0 / MPL-1.1 | pełny | 2 |
+| Deutsch (de) | wbudowany | 2017-01-12 + 2024 | 2024-12-09 | GPL-3.0 | pełny | 13 |
+| Magyar (hu) | wbudowany | 1.9 | 2025-12-16 | MPL-2.0 | pełny | 12 |
+| Українська (uk) | wbudowany | 6.7.5 | 2026-02-25 | MPL-1.1 | pełny | 15 |
+| Türkçe (tr) | wbudowany | 1.1.1 | 2023-12-30 | MPL-2.0 | pełny | 13 |
+| Qırımtatarca (crh) | wbudowany, domyślnie wyłączony | build 2026-11-28 | 2026-11-28 | GPL-3.0 (derived from apertium-crh) | lista słów | 6 |
+| Русский (ru) | wbudowany | 1.0.9 | 2026-08-19 | MPL-2.0 | pełny | 15 |
+| Српски (sr) | wbudowany | 2019-04 | 2019-04-20 | MPL-2.0 | pełny | 13 |
+| Slovenčina (sk) | wbudowany | 2.4.8 | 2024-09-13 | MPL-1.1 | pełny | 11 |
+| Български (bg) | wbudowany | 4.x | 2018-06-29 | MPL-1.1 | pełny | 14 |
+| Hrvatski (hr) | wbudowany | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | pełny | 12 |
+| Ελληνικά (el) | wbudowany | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | pełny | 12 |
+| ייִדיש (yi) | wbudowany | 9f537e5 | 2017-05-11 | GPL-3.0 | pełny | 6 |
+| Čeština (cs) | wbudowany | dictionary-cs@4.0.0 | 2022-02-06 | GPL-2.0 | pełny | 13 |
+| Polski (pl) | wbudowany | 20260511 | 2026-06-10 | MPL-1.1 | pełny | 11 |
+| Հայերեն (hy) | wbudowany | dictionary-hy@2.0.0 | 2022-02-05 | MPL-1.1 | pełny | 13 |
+| Русиньскый (rue) | wbudowany, domyślnie wyłączony | build 2026-11-28 | 2026-11-28 | aggregate (MIT, GPL-2.0+, CC BY-SA, Apache-2.0) | lista słów | 6 |
+| Shqip (sq) | wbudowany | 1.26.11 | 2026-11-06 | GPL-3.0 | pełny | 9 |
+| Македонски (mk) | wbudowany | dictionary-mk@2.0.0 | 2017-08-08 | GPL-3.0 | pełny | 10 |
+| Romani (rmy) | wbudowany, domyślnie wyłączony | build 2026-11-28 | 2026-11-28 | aggregate (Unicode-DFS-2016, Apache-2.0, CC BY-SA, GPL-2.0+, CC BY 2.0 FR) | lista słów | 5 |
+| Esperanto (eo) | wbudowany | 2021-04 | 2021-04-11 | GPL-2.0 | pełny | 11 |
+| Latina (la) | wbudowany | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | pełny | 5 |
+
+- **Jakość.** *Pełny* to prawdziwy słownik Hunspell. *Lista słów* (crh, rmy, rue) to częściowa lista zbudowana przez ten projekt z wolnych źródeł: obejmuje około 92–94 % tekstu z tej samej dziedziny, ale tylko 44–67 % tekstu technicznego. Pisownia dla tych trzech języków jest **domyślnie wyłączona**; jeśli włączysz ją w opcjach, pokazuje tylko dyskretne wskazówki, z większą liczbą fałszywych alarmów.
+- **Licencje.** Słowniki to dane stron trzecich na ich własnych licencjach, a nie MIT. Kilka z nich jest wyłącznie na GPL (de, it, cs, mk, eo, la, sq, yi, crh) i jest dostarczanych na GPL, bez zmian poza przekodowaniem do UTF-8; gdy autorzy oferują kilka licencji, kolumna pokazuje tę, na której ERATA je redystrybuuje. Szczegóły: [dict/LICENSES.md](dict/LICENSES.md).
+- **Reguły.** Każdy język dostaje także 12 wspólnych reguł i 2 kontrole stylu. Liczby to obiekty-reguły (wiele łączy kilka wzorców) i nic nie mówią o poprawności; najgłębszy jest rumuński, a en, es, pt, fr, la i rmy mają tylko kilka.
+- Dowolny inny słownik Hunspell można zaimportować jako parę `.aff` + `.dic` albo jako paczkę ZIP/`.oxt`/`.xpi` z jedną parą; wykrywacz języka zna tylko 27 języków powyżej. W pamięci zostają najwyżej cztery słowniki (LRU); spakowana paczka ma około 37 MB.
 
 ## Tłumaczenia
-Interfejs, ten plik README i strona prezentacyjna istnieją w 25 językach. Osiem z nich (ro, en, fr, it, es, pt, de, hu) to języki podstawowe projektu; pozostałe siedemnaście dodano w wersji 0.4.1. **Tłumaczenie maszynowe, jeszcze niesprawdzone przez rodzimego użytkownika języka. Poprawki są mile widziane: https://github.com/chiuta/ERATA/issues** (Machine translation, not yet reviewed by a native speaker. Corrections are welcome: https://github.com/chiuta/ERATA/issues) Najmniejszą pewność mają tłumaczenia na rusiński, romski, krymskotatarski i jidysz. Przetłumaczenie interfejsu nie dodaje sprawdzania pisowni dla danego języka: to, co jest naprawdę sprawdzane, pokazuje tabela powyżej.
+Interfejs, ten README i strona prezentacyjna istnieją w 27 językach. Osiem z nich (ro, en, fr, it, es, pt, de, hu) to języki podstawowe projektu; siedemnaście dodano w 0.4.0, a dwa (esperanto i łacinę) w 0.5.0. **Tłumaczenie maszynowe, jeszcze niezweryfikowane przez native speakera. Poprawki są mile widziane: https://github.com/chiuta/ERATA/issues** Najniższe zaufanie: rusiński, romski, krymskotatarski, jidysz i łacina; średnie: ormiański i albański. Dokumenty w `docs/l10n/` też są tłumaczone maszynowo, a rozstrzygający jest tekst angielski. Tłumaczenie interfejsu nie dodaje sprawdzania pisowni: co jest naprawdę sprawdzane, pokazuje tabela powyżej.
 
 ## Prywatność
 Całe sprawdzanie odbywa się wewnątrz rozszerzenia. Nie ma serwera ERATA, konta, telemetrii ani analityki, a rozszerzenie nie żąda żadnych uprawnień sieciowych. Jedynym wyjątkiem jest opcjonalne lokalne przeredagowanie, domyślnie wyłączone, które może wysłać jedno zdanie do punktu końcowego pod adresem `localhost`/`127.0.0.1`, wskazanego przez użytkownika. Ustawienia, słownik osobisty i zaimportowane słowniki pozostają w `storage.local` i IndexedDB na urządzeniu użytkownika. Pola haseł, adresów e-mail i kart płatniczych oraz pola oznaczone `data-erata="off"` są pomijane. Szczegóły: [PRIVACY.md](PRIVACY.md).
@@ -59,13 +100,15 @@ Pełne zestawienie ze źródłami i zastrzeżeniami: [docs/COMPARISON.md](docs/C
 - **Natywne sprawdzanie pisowni w przeglądarce:** w trybie podstawowym lokalne, tylko pisownia, bez gramatyki.
 - **Vale i LTeX+:** narzędzia dla programistów, do edytorów i wiersza poleceń, a nie rozszerzenia przeglądarki.
 - **Gdzie ERATA się przydaje:** lokalne rozszerzenie przeglądarki łączące sprawdzanie pisowni i ukierunkowane reguły dla rumuńskiego, francuskiego, hiszpańskiego, portugalskiego i angielskiego z przywracaniem znaków diakrytycznych, własnymi regułami i importowanymi słownikami. W przypadku rumuńskiego znalezione źródła sugerują, że dotychczasowi gracze są stosunkowo słabi (Microsoft Editor sprawdza tylko pisownię; LanguageTool oznacza rumuński jako nieaktywny); odzwierciedla to publiczne wypowiedzi, a nie test porównawczy.
-- **Gdzie przegrywa:** ERATA ma łącznie rzędu stu ręcznie napisanych kontroli (przybliżona liczba, nie audyt). Nie ma jeszcze pomiaru precyzji i pełności (precision/recall) na korpusie. Węgierski nie jest obsługiwany, podczas gdy Microsoft Editor go obsługuje, a Grammarly podaje go w wersji beta (głębokość niezweryfikowana).
+- **Gdzie przegrywa:** ERATA ma około 270 obiektów-reguł specyficznych dla języków, rozłożonych na 27 języków, plus 12 wspólnych reguł i 2 kontrole stylu (zgrubne, nieaudytowane zliczenie obiektów), wobec tysięcy reguł na duży język w LanguageTool; większość języków dodanych od 0.4.0 ma od 5 do 15 reguł i opiera się głównie na pisowni ze słownika. Nie ma pomiaru precyzji/pokrycia na niezależnym korpusie: zestawy oceny napisał autor.
 
 ## Znane ograniczenia
 - Znacznie mniej reguł gramatycznych niż w korektorach z wieloletnią historią; brak warstwy statystycznej dla błędów polegających na użyciu poprawnego, lecz niewłaściwego wyrazu (real-word errors).
 - Brak Google Docs (edytor oparty na canvas), urządzeń mobilnych oraz integracji z komputerem i edytorami tekstu.
 - Automatyczne testy w przeglądarce działają tylko w Chromium. Firefox przechodzi `web-ext lint`, ale nie był tu uruchamiany w przeglądarce. Safari nie było testowane.
-- Brak sprawdzania pisowni dla węgierskiego; brak dołączonego słownika niemieckiego i włoskiego.
+- Krymskotatarski, rusiński i romski mają tylko częściowe listy słów: pisownia jest domyślnie wyłączona, a po włączeniu daje więcej fałszywych alarmów. Pozostałe słowniki różnią się wiekiem i jakością (niektóre pochodzą z lat 2017–2019).
+- Wbudowane słowniki GPL są dostarczane na własnych licencjach, a nie MIT. Paczka ma około 37 MB po spakowaniu (około 145 MB po rozpakowaniu), bo zawiera 30 słowników.
+- Tłumaczenia interfejsu i dokumentów są niezweryfikowanymi tłumaczeniami maszynowymi, a zestawy oceny napisał autor, więc nie są niezależnym wzorcem.
 - Brak niezależnego audytu dostępności.
 - Projekt jest nowy (pierwsze wydania z 18 listopada 2026): nie ma jeszcze bazy użytkowników ani historii działania.
 

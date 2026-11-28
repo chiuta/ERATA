@@ -9,8 +9,12 @@ export const DICT_DIR = resolve(ROOT, 'dict');
 export const CORPUS_DIR = resolve(dirname(fileURLToPath(import.meta.url)), 'corpus');
 export const HELDOUT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), 'heldout');
 
-export function createEngine() {
+export function createEngine(opts = {}) {
   return new Erata({
+    // evaluarea trece prin multe limbi pe rând: limita LRU din extensie (4) ar măsura evacuările, nu detecția
+    maxDicts: 12,
+    maxDictsHard: 16,
+    ...opts,
     loadDict: async (n) => (existsSync(`${DICT_DIR}/${n}.aff`) ? { aff: readFileSync(`${DICT_DIR}/${n}.aff`, 'utf8'), dic: readFileSync(`${DICT_DIR}/${n}.dic`, 'utf8') } : null),
   });
 }

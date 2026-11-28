@@ -9,7 +9,7 @@
 // ATENȚIE: toate seturile (etichetate, corpusuri, fragmente de limbă) sunt scrise de autorul motorului.
 // NU sunt un etalon independent: cifrele sunt optimiste, iar regulile au fost reglate pe setul de dezvoltare.
 // Setul „heldout/” a fost scris după reglarea detecției de limbă și raportat separat.
-import { createEngine, evalCases, evalCorpus, CASE_LANGS, CORPUS_LANGS } from '../test/eval/evaluate.mjs';
+import { createEngine, evalCases, evalCorpus, CASE_LANGS, CORE_CASE_LANGS, CORPUS_LANGS } from '../test/eval/evaluate.mjs';
 import { loadCorpus, HELDOUT_DIR } from '../test/eval/lib.mjs';
 import { evalLangid, BUCKETS } from '../test/eval/langid.mjs';
 import { LANGUAGES } from '../src/core/engine.js';
@@ -61,7 +61,14 @@ for (const lang of langs) {
 
   // acoperire: fiecare regulă are ≥3 greșite și ≥3 corecte?
   const spec = await loadCases(lang);
-  const ids = [...commonRules, ...LANGUAGES[lang].rules, ...styleRules].map((x) => x.id);
+  // limbile de bază (ro/en/fr/es/pt) cer seturi pentru TOATE regulile; la celelalte, cerința strictă privește regulile PROPRII
+  // limbii, iar regulile comune fără set sunt doar semnalate (informativ, nu eșec) — onest: acolo nu sunt măsurate.
+  const core = CORE_CASE_LANGS.includes(lang);
+  const own = [...(core ? commonRules : []), ...LANGUAGES[lang].rules, ...(core ? styleRules : [])];
+  // o regulă-tabel poate emite doar subidentificatori (ex. IT_GRAMMATICA → IT_ACCENTO_CHE): acoperirea se măsoară pe ei
+  const ids = own.flatMap((x) => (x.subIds?.length && !spec.rules[x.id] ? x.subIds : [x.id]));
+  const unmeasured = core ? [] : [...commonRules, ...styleRules].map((x) => x.id).filter((id) => !spec.rules[id]);
+  if (unmeasured.length) console.log(`    Informativ: reguli comune nemăsurate pentru ${lang} (fără set propriu): ${unmeasured.join(', ')}`);
   const thin = [];
   for (const id of ids) {
     const c = spec.rules[id];

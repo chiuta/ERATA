@@ -1,0 +1,31 @@
+# ERATA — Datenschutz
+
+[English](../../../PRIVACY.md) · [Română](../ro/PRIVACY.md) · [Français](../fr/PRIVACY.md) · [Italiano](../it/PRIVACY.md) · [Español](../es/PRIVACY.md) · [Português](../pt/PRIVACY.md) · **Deutsch** · [Magyar](../hu/PRIVACY.md) · [Українська](../uk/PRIVACY.md) · [Türkçe](../tr/PRIVACY.md) · [Qırımtatarca](../crh/PRIVACY.md) · [Русский](../ru/PRIVACY.md) · [Српски](../sr/PRIVACY.md) · [Slovenčina](../sk/PRIVACY.md) · [Български](../bg/PRIVACY.md) · [Hrvatski](../hr/PRIVACY.md) · [Ελληνικά](../el/PRIVACY.md) · [ייִדיש](../yi/PRIVACY.md) · [Čeština](../cs/PRIVACY.md) · [Polski](../pl/PRIVACY.md) · [Հայերեն](../hy/PRIVACY.md) · [Русиньскый](../rue/PRIVACY.md) · [Shqip](../sq/PRIVACY.md) · [Македонски](../mk/PRIVACY.md) · [Romani](../rmy/PRIVACY.md) · [Esperanto](../eo/PRIVACY.md) · [Latina](../la/PRIVACY.md)
+
+Version: 0.5.0 · Zuletzt aktualisiert: 28. November 2026
+
+**Ihr Text verlässt Ihr Gerät nie.** ERATA hat keinen Server, kein Konto, keine Telemetrie und keine Analysefunktionen.
+
+## Was die Erweiterung mit Ihrem Text macht
+- Die gesamte Prüfung (Rechtschreibung, Grammatik, Zeichensetzung, Typografie, Spracherkennung) läuft **lokal**, innerhalb der Erweiterung.
+- Die Wörterbücher für alle unterstützten Sprachen sind Dateien, die mit der Erweiterung ausgeliefert werden. Sie werden aus dem Erweiterungspaket geladen, sobald eine Sprache zum ersten Mal verwendet wird; es wird nichts heruntergeladen.
+- Die Erweiterung fordert **keine Netzwerkberechtigung** an. Eine Prüfung des Netzwerkprotokolls in Chromium hat keine externen Anfragen der Erweiterung verzeichnet.
+
+## Die einzige optionale Ausnahme
+- „Mit einem lokalen Modell umformulieren“ ist **standardmäßig ausgeschaltet**. Wenn Sie die Funktion einschalten, kann ein von Ihnen gewählter Satz an einen Endpunkt auf `localhost` / `127.0.0.1` gesendet werden, den Sie selbst konfigurieren. Die Berechtigung wird erst angefordert, wenn Sie die Funktion aktivieren, und kein anderer Host ist zugelassen.
+
+## Was gespeichert wird und wo
+- Einstellungen, Ihr persönliches Wörterbuch, Ihre eigenen Regeln und alle von Ihnen importierten Wörterbücher werden in `storage.local` und IndexedDB des Browsers abgelegt, ausschließlich auf diesem Gerät.
+- Nichts wird mit einem Konto synchronisiert und nichts wird mit dem Autor geteilt.
+
+## Felder, die nie geprüft werden
+- Passwort-, E-Mail- und Zahlungskartenfelder sowie jedes Feld, das mit `data-erata="off"` gekennzeichnet ist, werden ignoriert.
+- Ein Feld, das jemals vom Typ `password` war, bleibt ausgeschlossen, auch nach dem Umschalten auf „Passwort anzeigen“.
+
+## Änderungen zwischen den Versionen
+- 0.5.0 (2026-11-28): Wörterbücher für alle 27 Sprachen sind enthalten; es handelt sich um lokale Dateien, die keine Datenerhebung hinzufügen.
+- 0.4.0 (2026-11-27): Prüfung des Netzwerkprotokolls; strengere Behandlung von Passwortfeldern.
+- 0.3.0 (2026-11-18): keine Änderung bei der Datenverarbeitung.
+
+## Kontakt
+Fragen und Meldungen: https://github.com/chiuta/ERATA/issues

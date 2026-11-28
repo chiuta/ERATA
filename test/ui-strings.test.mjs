@@ -10,8 +10,8 @@ const STORE = ['en', 'ro', 'fr', 'it', 'es', 'pt', 'de', 'hu', 'uk', 'tr', 'ru',
 const load = async c => (await import(`../extension/i18n/${c}.js`)).default;
 const ph = s => (s.match(/\{\w+\}/g) || []).sort().join();
 
-test('interfața are toate cele 25 de limbi', () => {
-  assert.equal(ALL.length, 25);
+test('interfața are toate cele 27 de limbi', () => {
+  assert.equal(ALL.length, 27);
   assert.deepEqual(Object.keys(UI_LANGS), ALL.map(l => l.code));
   assert.deepEqual(UI_RTL, ['yi']);
 });

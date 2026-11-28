@@ -1,0 +1,9 @@
+# sq — Albanian (shqip)
+
+`sq.aff`, `sq.dic`: **Korrektor i gjuhës shqipe / Albanian Spellchecker** v1.26.11 (2026-11-06)
+by bgodole — https://github.com/bgodole/korrektor — licence **GPL-3.0** (full text: `COPYING`, copied from upstream).
+Unmodified upstream files (`sq_AL.aff`, `sq_AL.dic` renamed). Upstream credits: `README-upstream.md`.
+
+`alt-kelmendi-1.6.4/`: Albanian MySpell dictionary 1.6.4 (2011-07-15), Copyright 2002, 2009 Luan Kelmendi,
+**GPL-2.0-or-later** (notice in the header of `sq.aff` and in `README-upstream.txt`), as shipped in
+LibreOffice/dictionaries `sq_AL/` (UTF-8 conversion of 2021-01-04). Kept only as a fallback.

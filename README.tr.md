@@ -1,8 +1,8 @@
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · **Türkçe** · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md)
-
 # ERATA — tarayıcı için çevrimdışı yazım ve dil denetimi
 
-Sürüm: 0.4.1 · Son güncelleme: 28 Kasım 2026
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · **Türkçe** · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
+
+Sürüm: 0.5.0 · Son güncelleme: 28 Kasım 2026
 
 ERATA, yazımı, dil bilgisini, noktalamayı ve tipografiyi **tamamen cihazınızda** denetleyen bir tarayıcı eklentisidir. Hesap, sunucu ya da telemetri yoktur: metniniz bilgisayarınızdan asla çıkmaz. Sıfırdan, clean-room yöntemiyle yazılmıştır ([CLEANROOM.md](CLEANROOM.md) dosyasına bakın) ve MIT lisansıyla yayımlanmıştır.
 
@@ -15,26 +15,67 @@ ERATA, yazımı, dil bilgisini, noktalamayı ve tipografiyi **tamamen cihazını
 - Kişisel sözlük, düzenli ifadelere (regex) dayalı özel kurallar, site başına açma/kapama anahtarı, ayarları içe ve dışa aktarma, herhangi bir Hunspell sözlüğünü içe aktarma.
 - Text Studio sayfası, “Tümünü düzelt”, okunabilirlik puanı, iki üslup denetimi (çok uzun cümleler, birbirine yakın tekrarlar).
 - İsteğe bağlı olarak **yerel** bir model üzerinden yeniden yazma (yalnızca `localhost` üzerindeki OpenAI uyumlu uç nokta); varsayılan olarak kapalıdır.
-- 25 dilde arayüz: Rumence, İngilizce, Fransızca, İtalyanca, İspanyolca, Portekizce, Almanca, Macarca ve Romanya'daki diğer ulusal azınlık dilleri (Ukraynaca, Türkçe, Kırım Tatarcası, Rusça, Sırpça, Slovakça, Bulgarca, Hırvatça, Yunanca, Yidiş, Çekçe, Lehçe, Ermenice, Rusin dili, Arnavutça, Makedonca, Romani dili). Arayüz dili, denetlenen dilden bağımsızdır.
+- 27 dilde arayüz: 8 temel dil (ro, en, fr, it, es, pt, de, hu), Romanya’nın ulusal azınlık dilleri ve 0.5.0 ile gelen Esperanto ve Latince. Arayüz dili, denetlenen dilden bağımsızdır.
 
 Kısayollar: `Alt+Shift+F` etkin alandaki her şeyi düzeltir, `Alt+Shift+E` ERATA'yı geçerli sitede açar veya kapatır. Klavye: Alt+Shift+Boşluk öneriler · Alt+Shift+M menü · Esc kapat.
 
-## Desteklenen diller — gerçekte neler var
-| Dil | Yazım denetimi | Kurallar |
-|---|---|---|
-| Rumence (ro) | yerleşik sözlük | özel kural paketi, en kapsamlısı |
-| İngilizce (en-US, en-GB) | yerleşik sözlükler | özel kural paketi (küçük) |
-| Fransızca (fr) | yerleşik sözlük | özel kural paketi (küçük), boşluklar ve diyakritik işaretler |
-| İspanyolca (es) | yerleşik sözlük | özel kural paketi (küçük), ters çevrilmiş noktalama işaretleri ve diyakritik işaretler |
-| Portekizce (pt) | yerleşik sözlük | özel kural paketi (küçük) |
-| Almanca (de) | **yerleşik değil** (GPL lisansı nedeniyle); kendi Hunspell sözlüğünüzü içe aktarın | asgari kural paketi |
-| İtalyanca (it) | **yerleşik değil** (GPL lisansı nedeniyle); kendi Hunspell sözlüğünüzü içe aktarın | asgari kural paketi |
-| Macarca (hu) | **0.4.1 sürümünde yok** | **yok**: yalnızca arayüz çevrilmiştir; Macarca için henüz yazım denetimi yoktur |
+## Tüm seçenekler ve işlevler
+Ayarlayabileceğiniz veya kullanabileceğiniz her şey tek yerde.
 
-Başka herhangi bir Hunspell sözlüğü (nl, …) de içe aktarılabilir, ancak dil algılayıcı yalnızca yukarıdaki dilleri tanır.
+- **Denetim kategorileri.** Yazım, dilbilgisi, noktalama, tipografi ve üslup ayrı ayrı açılıp kapatılabilir.
+- **Diller.** Paragraf başına otomatik algılama veya bir alan için zorunlu dil (alan menüsü, Metin Stüdyosu); varsayılan dil; İngilizce varyantı: US + GB, yalnızca US veya yalnızca GB.
+- **Arayüz.** Denetlenen dilden bağımsız 27 arayüz dili; Yidiş için sağdan sola düzen.
+- **Üslup ipuçları.** “Uzun cümle” eşiği (15–120 sözcük, varsayılan 40) ve yakın tekrar uyarıları.
+- **Kişisel sözlük ve yok sayma.** Sözcük ekleme, bir uyarıyı yok sayma, bir kuralı kapatma (ayarlardan yeniden açılır), ERATA’yı bir sitede kapatma; genel açma/kapama düğmesi.
+- **Özel kurallar.** Desen, değiştirme, ileti ve dil içeren kendi regex kurallarınız; güvenli olmayan veya çok karmaşık desenler reddedilir.
+- **Sözlükler.** 27 dilin her birinin sözlük durumu; Hunspell sözlüğü içe aktarma (.aff + .dic ya da ZIP/.oxt/.xpi) ve sonra kaldırma; kısmi sözcük listeleriyle isteğe bağlı yazım denetimi.
+- **Hepsini düzelt ve aksanlar.** “Hepsini düzelt”, aksan işaretlerini geri yükleme (ro, fr, es, pt) ve kopyalama düğmeli Metin Stüdyosu sayfası.
+- **Yerel yeniden yazım.** Varsayılan olarak kapalı: model adı ve yalnızca localhost üzerindeki bir uç nokta; tarayıcı izin ister.
+- **Alanda.** Alandaki rozeti açma veya kapatma; tarayıcının yerleşik yazım denetimini gizleme; `data-erata="off"` işaretli alanlar atlanır.
+- **Yedek.** Tüm ayarları JSON dosyası olarak dışa ve içe aktarma.
+- **Kısayollar.** Alt+Shift+F hepsini düzelt · Alt+Shift+E bu sitede aç/kapat · Alt+Shift+Space öneriler · Alt+Shift+M menü · Esc kapat.
+- **Erişilebilirlik.** İşaretler çizgi biçimiyle ayrışır; arayüz sistemin koyu temasını, yüksek karşıtlığını, zorlanmış renklerini ve azaltılmış hareketini izler; klavyeyle kullanılabilir; düzeltmeler ekran okuyuculara duyurulur.
+
+## Desteklenen diller — gerçekte neler var
+0.5.0’dan beri 27 dilin her biri yerleşik bir sözlükle gelir, ancak kalite, yaş ve lisans birbirinden çok farklıdır. Tablo `dict/meta.json` dosyasından üretilir (`dict/LICENSES.md` ile birlikte asıl kaynak); “Kurallar” dile özgü kural nesnelerini sayar.
+
+| Dil | Yazım | Sözlük sürümü | Kaynak tarihi | Kullanılan lisans | Kalite | Kurallar |
+|---|---|---|---|---|---|---|
+| English (en) | yerleşik | en 2020.12.07 / en-GB 2025-03 (3.2.x) | 2021-05-12 / 2025-03-31 | MIT AND BSD / LGPL-3.0 | tam | 5 |
+| Română (ro) | yerleşik | 3.3.10 | 2026-07-27 | MPL-1.1 | tam | 18 |
+| Français (fr) | yerleşik | 7.7 | 2026-07-04 | MPL-2.0 | tam | 5 |
+| Italiano (it) | yerleşik | 5.1.1 | 2022-11-11 | GPL-3.0 | tam | 11 |
+| Español (es) | yerleşik | 2.9 | 2025-02-13 | MPL-1.1 | tam | 3 |
+| Português (pt) | yerleşik | pt 3.2 (2021-11) / pt-PT 2025-10 | 2021-11-12 / 2025-10-23 | MPL-2.0 / MPL-1.1 | tam | 2 |
+| Deutsch (de) | yerleşik | 2017-01-12 + 2024 | 2024-12-09 | GPL-3.0 | tam | 13 |
+| Magyar (hu) | yerleşik | 1.9 | 2025-12-16 | MPL-2.0 | tam | 12 |
+| Українська (uk) | yerleşik | 6.7.5 | 2026-02-25 | MPL-1.1 | tam | 15 |
+| Türkçe (tr) | yerleşik | 1.1.1 | 2023-12-30 | MPL-2.0 | tam | 13 |
+| Qırımtatarca (crh) | yerleşik, varsayılan olarak kapalı | build 2026-11-28 | 2026-11-28 | GPL-3.0 (derived from apertium-crh) | sözcük listesi | 6 |
+| Русский (ru) | yerleşik | 1.0.9 | 2026-08-19 | MPL-2.0 | tam | 15 |
+| Српски (sr) | yerleşik | 2019-04 | 2019-04-20 | MPL-2.0 | tam | 13 |
+| Slovenčina (sk) | yerleşik | 2.4.8 | 2024-09-13 | MPL-1.1 | tam | 11 |
+| Български (bg) | yerleşik | 4.x | 2018-06-29 | MPL-1.1 | tam | 14 |
+| Hrvatski (hr) | yerleşik | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | tam | 12 |
+| Ελληνικά (el) | yerleşik | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | tam | 12 |
+| ייִדיש (yi) | yerleşik | 9f537e5 | 2017-05-11 | GPL-3.0 | tam | 6 |
+| Čeština (cs) | yerleşik | dictionary-cs@4.0.0 | 2022-02-06 | GPL-2.0 | tam | 13 |
+| Polski (pl) | yerleşik | 20260511 | 2026-06-10 | MPL-1.1 | tam | 11 |
+| Հայերեն (hy) | yerleşik | dictionary-hy@2.0.0 | 2022-02-05 | MPL-1.1 | tam | 13 |
+| Русиньскый (rue) | yerleşik, varsayılan olarak kapalı | build 2026-11-28 | 2026-11-28 | aggregate (MIT, GPL-2.0+, CC BY-SA, Apache-2.0) | sözcük listesi | 6 |
+| Shqip (sq) | yerleşik | 1.26.11 | 2026-11-06 | GPL-3.0 | tam | 9 |
+| Македонски (mk) | yerleşik | dictionary-mk@2.0.0 | 2017-08-08 | GPL-3.0 | tam | 10 |
+| Romani (rmy) | yerleşik, varsayılan olarak kapalı | build 2026-11-28 | 2026-11-28 | aggregate (Unicode-DFS-2016, Apache-2.0, CC BY-SA, GPL-2.0+, CC BY 2.0 FR) | sözcük listesi | 5 |
+| Esperanto (eo) | yerleşik | 2021-04 | 2021-04-11 | GPL-2.0 | tam | 11 |
+| Latina (la) | yerleşik | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | tam | 5 |
+
+- **Kalite.** *Tam*, gerçek bir Hunspell sözlüğüdür. *Sözcük listesi* (crh, rmy, rue), bu projenin özgür kaynaklardan derlediği kısmi bir listedir: aynı alandan metinde yaklaşık %92–94, teknik metinde yalnızca %44–67 kapsar. Bu üç dilde yazım denetimi **varsayılan olarak kapalıdır**; seçeneklerden açarsanız yalnızca ölçülü ipuçları gösterir ve daha fazla yanlış alarm verir.
+- **Lisanslar.** Sözlükler, kendi lisansları altındaki üçüncü taraf verileridir; MIT kapsamında değildir. Birçoğu yalnızca GPL’dir (de, it, cs, mk, eo, la, sq, yi, crh) ve UTF-8’e dönüştürme dışında değiştirilmeden GPL altında dağıtılır; yazarlar birden çok lisans sunuyorsa sütun, ERATA’nın dağıttığı lisansı gösterir. Ayrıntılar: [dict/LICENSES.md](dict/LICENSES.md).
+- **Kurallar.** Her dil ayrıca 12 ortak kural ve 2 üslup denetimi alır. Sayılar kural nesnelerini sayar (çoğu birkaç deseni bir arada tutar) ve doğruluk hakkında bir şey söylemez; en derin Rumence’dir, en, es, pt, fr, la ve rmy’de yalnızca birkaç kural vardır.
+- Başka herhangi bir Hunspell sözlüğü `.aff` + `.dic` çifti olarak ya da tek çift içeren bir ZIP/`.oxt`/`.xpi` paketi olarak içe aktarılabilir; dil algılayıcı yalnızca yukarıdaki 27 dili tanır. Bellekte en çok dört sözlük tutulur (LRU); sıkıştırılmış paket yaklaşık 37 MB’tır.
 
 ## Çeviriler
-Arayüz, bu README ve tanıtım sayfası 25 dilde mevcuttur. Bunlardan sekizi (ro, en, fr, it, es, pt, de, hu) projenin çekirdek dilleridir; diğer on yedisi 0.4.1 sürümünde eklenmiştir. **Makine çevirisidir, henüz anadili konuşan biri tarafından gözden geçirilmemiştir. Düzeltmeler memnuniyetle karşılanır: https://github.com/chiuta/ERATA/issues** (*Machine translation, not yet reviewed by a native speaker. Corrections are welcome: https://github.com/chiuta/ERATA/issues*) En düşük güven: Rusin dili, Romani dili, Kırım Tatarcası ve Yidiş. Arayüzün çevrilmesi o dil için yazım denetimi eklemez: gerçekte nelerin denetlendiği için yukarıdaki tabloya bakın.
+Arayüz, bu README ve tanıtım sayfası 27 dilde vardır. Bunlardan sekizi (ro, en, fr, it, es, pt, de, hu) projenin temel dilleridir; on yedisi 0.4.0’da, ikisi (Esperanto ve Latince) 0.5.0’da eklendi. **Makine çevirisi; henüz anadili konuşan biri tarafından gözden geçirilmedi. Düzeltmeler memnuniyetle karşılanır: https://github.com/chiuta/ERATA/issues** En düşük güven: Rusinçe, Romanice, Kırım Tatarcası, Yidiş ve Latince; orta: Ermenice ve Arnavutça. `docs/l10n/` altındaki belgeler de makine çevirisidir ve İngilizce metin esastır. Arayüzü çevirmek yazım denetimi eklemez: gerçekte nelerin denetlendiği için yukarıdaki tabloya bakın.
 
 ## Gizlilik
 Tüm denetim eklentinin içinde gerçekleşir. ERATA sunucusu, hesap, telemetri ya da analitik yoktur ve eklenti hiçbir ağ izni istemez. Tek istisna, isteğe bağlı ve varsayılan olarak kapalı olan yerel yeniden yazma özelliğidir; bu özellik, sizin seçtiğiniz bir `localhost`/`127.0.0.1` uç noktasına tek bir cümle gönderebilir. Ayarlar, kişisel sözlük ve içe aktarılan sözlükler cihazınızdaki `storage.local` ve IndexedDB içinde kalır. Parola, e-posta ve kart alanları ile `data-erata="off"` olarak işaretlenmiş alanlar yok sayılır. Ayrıntılar: [PRIVACY.md](PRIVACY.md).
@@ -59,13 +100,15 @@ Kaynaklar ve çekincelerle birlikte tam metin: [docs/COMPARISON.md](docs/COMPARI
 - **Tarayıcının yerleşik yazım denetimi:** temel kipinde yerel; yalnızca yazım denetimi yapar, dil bilgisi denetimi yoktur.
 - **Vale ve LTeX+:** düzenleyiciler ve komut satırı için geliştirici araçları; tarayıcı eklentisi değildir.
 - **ERATA'nın yararlı olduğu yer:** Rumence, Fransızca, İspanyolca, Portekizce ve İngilizce için yazım denetimini hedefli kurallarla birleştiren yerel bir tarayıcı eklentisi; ayrıca diyakritik işaretleri geri getirme, özel kurallar ve içe aktarılan sözlükler sunar. Rumence için bulunan kaynaklar, mevcut çözümlerin görece zayıf olduğunu düşündürüyor (Microsoft Editor'da yalnızca yazım denetimi; LanguageTool Rumenceyi etkin değil olarak işaretliyor); bu, bir kıyaslama testine değil, kamuya açık açıklamalara dayanır.
-- **Kaybettiği yer:** ERATA'da toplamda elle yazılmış yüz kadar denetim var (kaba bir sayım, denetlenmemiş). Bir derlem üzerinde kesinlik/duyarlılık ölçümü henüz yok. Macarca kapsanmıyor; oysa Microsoft Editor kapsıyor ve Grammarly beta olarak listeliyor (derinliği doğrulanmadı).
+- **Kaybettiği yer:** ERATA’da 27 dile dağılmış yaklaşık 270 dile özgü kural nesnesi, ayrıca 12 ortak kural ve 2 üslup denetimi vardır (kaba, denetlenmemiş bir nesne sayımı); LanguageTool’da büyük diller için binlerce kural bulunur. 0.4.0’dan beri eklenen dillerin çoğunda 5–15 kural vardır ve ağırlıklı olarak sözlük yazımına dayanır. Bağımsız bir derlem üzerinde kesinlik/duyarlık ölçümü yoktur: değerlendirme kümelerini yazar kendisi yazmıştır.
 
 ## Bilinen sınırlar
 - Köklü denetleyicilere göre çok daha az dil bilgisi kuralı; gerçek sözcük hataları için istatistiksel bir katman yok.
 - Google Docs yok (canvas tabanlı düzenleyici), mobil yok, masaüstü veya kelime işlemci entegrasyonu yok.
 - Otomatik tarayıcı testleri yalnızca Chromium'da çalışır. Firefox `web-ext lint` denetiminden geçer ancak burada bir tarayıcıda çalıştırılmamıştır. Safari test edilmemiştir.
-- Macarca yazım denetimi yok; yerleşik Almanca veya İtalyanca sözlük yok.
+- Kırım Tatarcası, Rusinçe ve Romanice yalnızca kısmi sözcük listelerine sahiptir: yazım denetimi varsayılan olarak kapalıdır ve açıldığında daha fazla yanlış alarm üretir. Diğer sözlükler yaş ve kalite bakımından farklıdır (bazıları 2017–2019 tarihlidir).
+- Dahil edilen GPL sözlükleri MIT altında değil, kendi lisansları altında dağıtılır. Paket 30 sözlük içerdiği için sıkıştırılmış hâlde yaklaşık 37 MB’tır (açılmış hâlde yaklaşık 145 MB).
+- Arayüz ve belge çevirileri gözden geçirilmemiş makine çevirileridir; değerlendirme kümelerini de yazar yazmıştır, dolayısıyla bağımsız bir ölçüt değildir.
 - Bağımsız bir erişilebilirlik denetimi yok.
 - Proje yeni (ilk sürümler 18 Kasım 2026 tarihli): henüz bir kullanıcı kitlesi ya da geçmiş performansı yok.
 

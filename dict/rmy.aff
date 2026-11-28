@@ -1,0 +1,25 @@
+# ERATA – Vlax Romani (romani čhib), Latin script. Plain word list, no affix rules.
+# Several orthographies coexist in the sources (š/č/ž, sh/ch/zh, ś/ć/ź/θ) – see SOURCE.md.
+# Built 2026-11-28 by tools/dict-extra/corpus_build.py – see SOURCE.md and LICENSE in this directory.
+SET UTF-8
+TRY aeiorsnlktdmpuvhjbgcšzyčfžxćśřźAEIORSNLKTDMPUVHJBGCŠZYČFŽX
+WORDCHARS -'
+REP 18
+REP s š
+REP š s
+REP c č
+REP č c
+REP z ž
+REP ž z
+REP sh š
+REP ch č
+REP zh ž
+REP š sh
+REP č ch
+REP ž zh
+REP ś š
+REP ć č
+REP ź ž
+REP x h
+REP h x
+REP rr ř

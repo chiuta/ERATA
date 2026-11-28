@@ -1,6 +1,6 @@
 {
   "name": "erata",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "ERATA — corector gramatical și ortografic offline pentru browser, implementat clean-room.",
   "private": true,
   "type": "module",
@@ -13,6 +13,8 @@
     "site": "node scripts/build-site.mjs",
     "ui": "node scripts/gen-ui-index.mjs",
     "dicts": "node scripts/fetch-dicts.mjs",
+    "rules": "node scripts/gen-rules-index.mjs",
+    "pretest": "node scripts/fetch-dicts.mjs --if-missing && node scripts/gen-rules-index.mjs --check",
     "test": "node --test",
     "build": "node scripts/build.mjs",
     "pack": "node scripts/build.mjs --zip",
@@ -20,12 +22,30 @@
     "eval": "node scripts/eval.mjs"
   },
   "devDependencies": {
+    "dictionary-bg": "^2.0.0",
+    "dictionary-cs": "^4.0.0",
+    "dictionary-de": "^3.0.0",
+    "dictionary-el": "^4.0.0",
     "dictionary-en": "^4.0.0",
     "dictionary-en-gb": "^3.0.0",
+    "dictionary-eo": "^2.0.0",
     "dictionary-es": "^4.0.0",
     "dictionary-fr": "^3.0.0",
+    "dictionary-hr": "^2.0.0",
+    "dictionary-hu": "^3.0.0",
+    "dictionary-hy": "^2.0.0",
+    "dictionary-it": "^2.0.0",
+    "dictionary-la": "^2.0.0",
+    "dictionary-mk": "^2.0.0",
+    "dictionary-pl": "^2.0.0",
     "dictionary-pt": "^4.0.0",
     "dictionary-ro": "^3.0.0",
+    "dictionary-ru": "^3.0.0",
+    "dictionary-sk": "^2.0.0",
+    "dictionary-sr": "^4.0.0",
+    "dictionary-sr-latn": "^4.0.0",
+    "dictionary-tr": "^2.0.0",
+    "dictionary-uk": "^4.0.0",
     "esbuild": "^0.28.2"
   }
 }

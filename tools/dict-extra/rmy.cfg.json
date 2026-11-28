@@ -1,0 +1,71 @@
+{
+ "alphabet": "abcdefghijklmnopqrstuvwxyzčšžćśźřŕθʒǧêîâăşţșțàèìòùáéíóúäëïöüñ",
+ "min_freq": 2,
+ "en_dic": "/home/claude/erata/dict/en.dic",
+ "out_dic": "/home/claude/erata/dict-extra/rmy/rmy.dic",
+ "holdout": {
+  "path": "/home/claude/erata/tools/dict-extra/tests/rmy-tatoeba-heldout.txt",
+  "every": 5
+ },
+ "sources": [
+  {
+   "label": "unilex data/frequency/rom.txt (Unicode-DFS-2016)",
+   "type": "freqlist",
+   "path": "/tmp/dl/unicode-org_unilex/repo/data/frequency/rom.txt"
+  },
+  {
+   "label": "fineweb-2 wordlists-0.85/rmy_Latn.txt (Apache-2.0)",
+   "type": "wordlist",
+   "path": "/tmp/dl/huggingface_fineweb-2/repo/misc/precision_filtering/wordlists-0.85/rmy_Latn.txt"
+  },
+  {
+   "label": "Wiktionary via iwsfutcmd/wiktionary_extract wordlists/rmy + rom (CC BY-SA 4.0)",
+   "type": "wordlist",
+   "path": [
+    "/tmp/dl/iwsfutcmd_wiktionary_extract/repo/wordlists/rmy",
+    "/tmp/dl/iwsfutcmd_wiktionary_extract/repo/wordlists/rom"
+   ]
+  },
+  {
+   "label": "Wiktionary via CUNY-CL/wikipron rom_latn_broad.tsv (CC BY-SA)",
+   "type": "wordlist",
+   "path": "/tmp/dl/CUNY-CL_wikipron/repo/data/scrape/tsv/rom_latn_broad.tsv"
+  },
+  {
+   "label": "MediaWiki i18n rmy (GPL-2.0-or-later)",
+   "type": "mw",
+   "path": [
+    "/tmp/dl/mw-i18n/rmy/*.json",
+    "/tmp/dl/wikimedia_mediawiki/repo/**/rmy.json"
+   ],
+   "en_filter": true,
+   "min_freq": 1
+  },
+  {
+   "label": "rmy.wikipedia.org sample via InputNeuron/langcat train2/rmy.txt (CC BY-SA 3.0)",
+   "type": "text",
+   "path": "/tmp/dl/InputNeuron_langcat/repo/lang-core/src/main/resources/train2/rmy.txt",
+   "en_filter": true
+  },
+  {
+   "label": "Tatoeba rom via Helsinki-NLP/Tatoeba-Challenge data/test (CC BY 2.0 FR)",
+   "type": "tatoeba",
+   "lang": "rom",
+   "path": "/tmp/dl/Helsinki-NLP_Tatoeba-Challenge/repo/data/test/*rom*/test.txt",
+   "min_freq": 1
+  },
+  {
+   "label": "rmy.wikipedia.org sample via jlapeyra/language-recognition training_272L/rmy.txt (text CC BY-SA 4.0)",
+   "type": "text",
+   "en_filter": true,
+   "path": "/tmp/dl/jlapeyra_language-recognition/repo/training_272L/rmy.txt"
+  },
+  {
+   "label": "rmy.wikipedia.org definitions via alcideslopes/DE2TLO-DLPDatasets definition/RMY/WIKI.csv (text CC BY-SA 4.0)",
+   "type": "text",
+   "en_filter": true,
+   "path": "/tmp/dl/alcideslopes_DE2TLO-DLPDatasets/repo/definition/RMY/WIKI.csv"
+  }
+ ],
+ "en_stop": true
+}

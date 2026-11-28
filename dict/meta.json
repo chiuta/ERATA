@@ -1,0 +1,594 @@
+{
+ "ro": {
+  "lang": "ro",
+  "name": "Română",
+  "source": "LibreOffice/dictionaries@79195b017e ro/ (Rospell)",
+  "version": "3.3.10",
+  "date": "2026-07-27",
+  "license": "GPL-2.0 OR LGPL-2.1 OR MPL-1.1",
+  "chosen": "MPL-1.1",
+  "quality": "full",
+  "sha256": {
+   "aff": "0c83a02f0ac5202c068e60e1aef5ce99e13d7f6c92ae8e68ca8b9e06829edfd1",
+   "dic": "c26a9356f598a0ae89e7be650f6bdd9ba70acce66b41d7ab14c0c68639b6ed33"
+  },
+  "bytes": 2257589,
+  "files": {
+   "aff": "0c83a02f0ac5202c068e60e1aef5ce99e13d7f6c92ae8e68ca8b9e06829edfd1",
+   "dic": "c26a9356f598a0ae89e7be650f6bdd9ba70acce66b41d7ab14c0c68639b6ed33"
+  }
+ },
+ "en": {
+  "lang": "en",
+  "name": "English (US)",
+  "source": "LibreOffice/dictionaries@79195b017e en/en_US (SCOWL)",
+  "version": "2020.12.07",
+  "date": "2021-05-12",
+  "license": "MIT AND BSD (SCOWL)",
+  "chosen": "MIT AND BSD",
+  "quality": "full",
+  "sha256": {
+   "aff": "e746c882dd6f303c2c46e7452804b9201115a6942cfeb15f18f8edf774d2e24e",
+   "dic": "f0b1a234bd178bdd01875b2a392a9647f888b8fe879f79c52aae62c2759b3647"
+  },
+  "bytes": 554967,
+  "files": {
+   "aff": "e746c882dd6f303c2c46e7452804b9201115a6942cfeb15f18f8edf774d2e24e",
+   "dic": "f0b1a234bd178bdd01875b2a392a9647f888b8fe879f79c52aae62c2759b3647"
+  }
+ },
+ "en-GB": {
+  "lang": "en",
+  "name": "English (GB)",
+  "source": "LibreOffice/dictionaries@79195b017e en/en_GB (Marco A.G. Pinto)",
+  "version": "2025-03 (3.2.x)",
+  "date": "2025-03-31",
+  "license": "LGPL-3.0",
+  "chosen": "LGPL-3.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "0fd6ed120ef28957847d98ba5149b117e27116cf81b5aa36208453f6755a36fd",
+   "dic": "04e90f34f5263bf26780e9c4a442e9ad16584e227af49ddd1b3b21b01df5b29c"
+  },
+  "bytes": 1274723,
+  "files": {
+   "aff": "0ec0f143e1644209849259d386b71214499615c3ba1501be6e95788300851d5e",
+   "dic": "1de4577bfc06ba5650fe9bd0af4563ae50e97a793a45216686bd769f9b285316"
+  }
+ },
+ "fr": {
+  "lang": "fr",
+  "name": "Français",
+  "source": "LibreOffice/dictionaries@79195b017e fr_FR/ (Grammalecte, « classique »)",
+  "version": "7.7",
+  "date": "2026-07-04",
+  "license": "MPL-2.0",
+  "chosen": "MPL-2.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "c176610cd5dc4846806a65ddd029f422d87978bf58f224aa44222662a16a2de5",
+   "dic": "b78a868e31dd6e373b6c3217969afb898a9acde828a5e7ef97308da42218c88c"
+  },
+  "bytes": 1436360,
+  "files": {
+   "aff": "c176610cd5dc4846806a65ddd029f422d87978bf58f224aa44222662a16a2de5",
+   "dic": "b78a868e31dd6e373b6c3217969afb898a9acde828a5e7ef97308da42218c88c"
+  }
+ },
+ "es": {
+  "lang": "es",
+  "name": "Español",
+  "source": "LibreOffice/dictionaries@79195b017e es/es_ES (RLA-ES)",
+  "version": "2.9",
+  "date": "2025-02-13",
+  "license": "GPL-3.0 OR LGPL-3.0 OR MPL-1.1",
+  "chosen": "MPL-1.1",
+  "quality": "full",
+  "sha256": {
+   "aff": "e73a9bf8e1383f4986a5dc9e2fbed49371c0c61f511c626d15586bd433c1cad9",
+   "dic": "6975dddec3d5d2c676069537bc67b4b5f786c65c5d4cf6703a82acf779ac9ec1"
+  },
+  "bytes": 885191,
+  "files": {
+   "aff": "e73a9bf8e1383f4986a5dc9e2fbed49371c0c61f511c626d15586bd433c1cad9",
+   "dic": "6975dddec3d5d2c676069537bc67b4b5f786c65c5d4cf6703a82acf779ac9ec1"
+  }
+ },
+ "pt": {
+  "lang": "pt",
+  "name": "Português (Brasil)",
+  "source": "LibreOffice/dictionaries@79195b017e pt_BR/ (VERO)",
+  "version": "3.2 (2021-11)",
+  "date": "2021-11-12",
+  "license": "LGPL-3.0 OR MPL-2.0",
+  "chosen": "MPL-2.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "21d8ad2a769a60e17e2b5ea4ef11d4d593a58b9e2a82d642ef82d6a4c5523865",
+   "dic": "a38bfb26b68ece2834e79fe83e48d5792652970ace12db89d1b9674bf9933183"
+  },
+  "bytes": 5457491,
+  "files": {
+   "aff": "a999cf2aaabc0761a7220f7651f989f5c0f1dbef2ee28d9dd5372ba27032687d",
+   "dic": "32e2edd83541d58613bcc83ef731a79aadf85ed57e977a16c6b5f711a7a36cee"
+  }
+ },
+ "pt-PT": {
+  "lang": "pt",
+  "name": "Português (Portugal)",
+  "source": "LibreOffice/dictionaries@79195b017e pt_PT/ (Projecto Natura, U. Minho)",
+  "version": "2025-10",
+  "date": "2025-10-23",
+  "license": "GPL-2.0 OR LGPL-2.1 OR MPL-1.1",
+  "chosen": "MPL-1.1",
+  "quality": "full",
+  "sha256": {
+   "aff": "975a209fcc892cb382fa5f34a28c391a39668661ce373ae071287809c5fcae24",
+   "dic": "e29ba2d7aa8a2ad43e9cb46ac6473064b661545c87002aea90e18899d98d3cc9"
+  },
+  "bytes": 1581066,
+  "files": {
+   "aff": "975a209fcc892cb382fa5f34a28c391a39668661ce373ae071287809c5fcae24",
+   "dic": "e29ba2d7aa8a2ad43e9cb46ac6473064b661545c87002aea90e18899d98d3cc9"
+  }
+ },
+ "de": {
+  "lang": "de",
+  "name": "Deutsch",
+  "source": "LibreOffice/dictionaries@79195b017e de/de_DE_frami (igerman98 + frami)",
+  "version": "2017-01-12 + completări 2024",
+  "date": "2024-12-09",
+  "license": "GPL-2.0 OR GPL-3.0",
+  "chosen": "GPL-3.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "646bf3333ac69c23e9d794533ee5241d6f755c359e8fe10a648f87613743d594",
+   "dic": "4ca3c958b0e5545910999bc246f668840bf8ede3df8e5e6790d05edd5a586c38"
+  },
+  "bytes": 4439275,
+  "files": {
+   "aff": "c7a7d49f73394c8ffd189e9ebec065ad63f6a3feb15417dbf90b2dc68760227e",
+   "dic": "98ebd2e9ff49dcac16316acaa47763768b25c378e66e8f6e5843138fe1482843"
+  }
+ },
+ "it": {
+  "lang": "it",
+  "name": "Italiano",
+  "source": "LibreOffice/dictionaries@79195b017e it_IT/ (LibreItalia)",
+  "version": "5.1.1",
+  "date": "2022-11-11",
+  "license": "GPL-3.0",
+  "chosen": "GPL-3.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "951afaa19272f13555b8823e8bcf9ccf78f8fe1a07835bdfb912ab3e4d537c2b",
+   "dic": "bae1e3501dcd2a923669592493b3fde6c02aae7c7aab83bf5e5b49077e73dd64"
+  },
+  "bytes": 1365137,
+  "files": {
+   "aff": "951afaa19272f13555b8823e8bcf9ccf78f8fe1a07835bdfb912ab3e4d537c2b",
+   "dic": "bae1e3501dcd2a923669592493b3fde6c02aae7c7aab83bf5e5b49077e73dd64"
+  }
+ },
+ "hu": {
+  "lang": "hu",
+  "name": "Magyar",
+  "source": "LibreOffice/dictionaries@79195b017e hu_HU/ (Magyar Ispell, Németh L.)",
+  "version": "1.9",
+  "date": "2025-12-16",
+  "license": "LGPL-3.0 OR MPL-2.0",
+  "chosen": "MPL-2.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "f3a2748dd535cfde2142ab17d0f7f8e4787b03fb25a60829c69ac8d493db4802",
+   "dic": "97293d670ad4a3b8e7eebef7e25c6e8e939b914c64b6b4672b2bf416b768f990"
+  },
+  "bytes": 4125298,
+  "files": {
+   "aff": "d47e51ce686f6670be07017869026ccb8afe86b4d41308cefa8c7bdbe2ee9fe1",
+   "dic": "97293d670ad4a3b8e7eebef7e25c6e8e939b914c64b6b4672b2bf416b768f990"
+  }
+ },
+ "tr": {
+  "lang": "tr",
+  "name": "Türkçe",
+  "source": "tdd-ai/hunspell-tr@7302eca5f3 (Turkish Data Depository)",
+  "version": "1.1.1",
+  "date": "2023-12-30",
+  "license": "MPL-2.0",
+  "chosen": "MPL-2.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "a04a227b2ee45574000b876a1afa982e3436d49ebb97a7a796ddc5ec0cc8191b",
+   "dic": "48e5352c5770956b24f355265aef7649b25bcb4d933c0b254ea8b419c241f4bd"
+  },
+  "bytes": 38420593,
+  "files": {
+   "aff": "a04a227b2ee45574000b876a1afa982e3436d49ebb97a7a796ddc5ec0cc8191b",
+   "dic": "48e5352c5770956b24f355265aef7649b25bcb4d933c0b254ea8b419c241f4bd"
+  }
+ },
+ "ru": {
+  "lang": "ru",
+  "name": "Русский",
+  "source": "Goudron/ru-spelling-dictionary@69a18ae079",
+  "version": "1.0.9",
+  "date": "2026-08-19",
+  "license": "MPL-2.0",
+  "chosen": "MPL-2.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "e8dc652231a2c0c34b04d9c9acc63f801c20111865f05e57091c3dc81c786136",
+   "dic": "b565654f9942fea6c5a7ac0f748e2fb0e33b49eff5f951720d5f7b0350d65b77"
+  },
+  "bytes": 11618703,
+  "files": {
+   "aff": "662e83882953d6da145d27b99af624b02ee195f81beb8bd93d50d6642e5ff478",
+   "dic": "b977215b9a93c4b379bdd9b5beb9b375c9ed9e3a4f9056a3a3dfb8985cce6921"
+  }
+ },
+ "sr": {
+  "lang": "sr",
+  "name": "Српски (ћирилица)",
+  "source": "LibreOffice/dictionaries@79195b017e sr/ (Milutin Smiljanić)",
+  "version": "2019-04",
+  "date": "2019-04-20",
+  "license": "LGPL-3.0 OR MPL-2.0 OR GPL-3.0",
+  "chosen": "MPL-2.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "068bd94a48136ceb577a5a794097024af6ab7fbd82a6f75cad0531cc3bb92e0a",
+   "dic": "48f4590eb63c2337a53c5a3b89b9071a80ee0d13d786c639a66744ce53803c20"
+  },
+  "bytes": 6490734,
+  "files": {
+   "aff": "16bda6364f148cabdc153eed38f5c24ca40d0bd6450907dce7a6ae99f02fd4f0",
+   "dic": "9a72ce7cda99dd761868446c2ad5146756afbfe413ff304c54cf8140adab4327"
+  }
+ },
+ "sr-latn": {
+  "lang": "sr",
+  "name": "Srpski (latinica)",
+  "source": "LibreOffice/dictionaries@79195b017e sr/ (Milutin Smiljanić)",
+  "version": "2019-04",
+  "date": "2019-04-20",
+  "license": "LGPL-3.0 OR MPL-2.0 OR GPL-3.0",
+  "chosen": "MPL-2.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "38b99cae0005ff20b015d829580a0f3533ffabc1f889a54144a74e90069548e6",
+   "dic": "f51950195e5bd0aaf155d3488517d4dbc4c8fbc772ecbafbf9131e69a257b1ff"
+  },
+  "bytes": 4212974,
+  "files": {
+   "aff": "dfacfc51b1db7deb84186180f7c60519d19a1b3400f95efc73dc5a8ff278fb57",
+   "dic": "ad8f044bc8024b056a6c9d4759e996fe1c6c34425dd72f1fa72866030e55512b"
+  }
+ },
+ "sk": {
+  "lang": "sk",
+  "name": "Slovenčina",
+  "source": "LibreOffice/dictionaries@79195b017e sk_SK/ (sk-spell)",
+  "version": "2.4.8",
+  "date": "2024-09-13",
+  "license": "GPL-2.0 OR LGPL-2.1 OR MPL-1.1",
+  "chosen": "MPL-1.1",
+  "quality": "full",
+  "sha256": {
+   "aff": "af67bbe8ea9dea74968ec01acd266b3f74177ca087ee6eb7898c576e0aef7a3d",
+   "dic": "3e3dbd5c6af8431a3a47652c69692f3f86d0cd82deb4418e49a057a33ef56063"
+  },
+  "bytes": 3587483,
+  "files": {
+   "aff": "af67bbe8ea9dea74968ec01acd266b3f74177ca087ee6eb7898c576e0aef7a3d",
+   "dic": "3e3dbd5c6af8431a3a47652c69692f3f86d0cd82deb4418e49a057a33ef56063"
+  }
+ },
+ "bg": {
+  "lang": "bg",
+  "name": "Български",
+  "source": "LibreOffice/dictionaries@79195b017e bg_BG/ (bgoffice)",
+  "version": "4.x",
+  "date": "2018-06-29",
+  "license": "GPL-2.0 OR LGPL-2.1 OR MPL-1.1",
+  "chosen": "MPL-1.1",
+  "quality": "full",
+  "sha256": {
+   "aff": "cb6bfc56d6b1e70c812061086d7ec5ad6aaf6d35acd927a035f1cee0188ea477",
+   "dic": "416f956a6e8f607565113eafc8bd35a4a5720df28c100b20e023845868b963cb"
+  },
+  "bytes": 1624520,
+  "files": {
+   "aff": "cb6bfc56d6b1e70c812061086d7ec5ad6aaf6d35acd927a035f1cee0188ea477",
+   "dic": "416f956a6e8f607565113eafc8bd35a4a5720df28c100b20e023845868b963cb"
+  }
+ },
+ "el": {
+  "lang": "el",
+  "name": "Ελληνικά",
+  "source": "npm dictionary-el (wooorm/dictionaries; elspell)",
+  "version": "dictionary-el@4.0.0",
+  "date": "2019-05-05",
+  "license": "GPL-2.0 OR LGPL-2.1 OR MPL-1.1",
+  "chosen": "MPL-1.1",
+  "quality": "full",
+  "sha256": {
+   "aff": "5d2e3580af6d3523ac4470335a4b05968e59dddc58e1a7f2b260c81342e80063",
+   "dic": "f08daefb302600beb1b345e4fd77f4ecf6617aa080a72efe6ae7eec0ad5b2ac7"
+  },
+  "bytes": 19442025,
+  "files": {
+   "aff": "5d2e3580af6d3523ac4470335a4b05968e59dddc58e1a7f2b260c81342e80063",
+   "dic": "f08daefb302600beb1b345e4fd77f4ecf6617aa080a72efe6ae7eec0ad5b2ac7"
+  }
+ },
+ "hr": {
+  "lang": "hr",
+  "name": "Hrvatski",
+  "source": "npm dictionary-hr (wooorm/dictionaries; krunose/hr-hunspell)",
+  "version": "dictionary-hr@2.0.0",
+  "date": "2023-11-03",
+  "license": "LGPL-2.1 OR SISSL",
+  "chosen": "LGPL-2.1",
+  "quality": "full",
+  "sha256": {
+   "aff": "230a7f0ca65159ecf8f3eea4afd79f7436415e83129b1d6b2424892074d8194d",
+   "dic": "fb436f3a758cd4faf9ef4cd5c2e6e2a1e3abe535ee183095a2f59fd18dad0731"
+  },
+  "bytes": 828688,
+  "files": {
+   "aff": "230a7f0ca65159ecf8f3eea4afd79f7436415e83129b1d6b2424892074d8194d",
+   "dic": "fb436f3a758cd4faf9ef4cd5c2e6e2a1e3abe535ee183095a2f59fd18dad0731"
+  }
+ },
+ "pl": {
+  "lang": "pl",
+  "name": "Polski",
+  "source": "LibreOffice/dictionaries@79195b017e pl_PL/ (sjp.pl)",
+  "version": "20260511",
+  "date": "2026-06-10",
+  "license": "GPL-2.0 OR LGPL-2.1 OR MPL-1.1 OR Apache-2.0 OR CC-BY-4.0",
+  "chosen": "MPL-1.1",
+  "quality": "full",
+  "sha256": {
+   "aff": "82973651651aa930335c865b339b98db376ca3dbf3a661b70b9eeb71fdf41dca",
+   "dic": "c0848440599eb88e5aca500418d5f389e562ec2c157b63dbe39d354658ffba49"
+  },
+  "bytes": 5720170,
+  "files": {
+   "aff": "73504f75d7cb729a85dc06bcc0f31db68bbf348b98adcfc4048ee51cc27797f7",
+   "dic": "e85533bd3f4dc4d34f59aa34fb7279e29f1d74a73b65b430fb594883bfd8c0af"
+  }
+ },
+ "hy": {
+  "lang": "hy",
+  "name": "Հայերեն",
+  "source": "npm dictionary-hy (wooorm/dictionaries; hyspell)",
+  "version": "dictionary-hy@2.0.0",
+  "date": "2022-02-05",
+  "license": "GPL-2.0 OR LGPL-2.1 OR MPL-1.1",
+  "chosen": "MPL-1.1",
+  "quality": "full",
+  "sha256": {
+   "aff": "aa8b49f32350a0136d112f62ee697c87cdc452256d12a70ef1fea2e7a13b32fb",
+   "dic": "53530792b4937e4b8cd387e28ff45884e42742c8218d8ba4510804efcfb81084"
+  },
+  "bytes": 2236399,
+  "files": {
+   "aff": "aa8b49f32350a0136d112f62ee697c87cdc452256d12a70ef1fea2e7a13b32fb",
+   "dic": "53530792b4937e4b8cd387e28ff45884e42742c8218d8ba4510804efcfb81084"
+  }
+ },
+ "uk": {
+  "lang": "uk",
+  "name": "Українська",
+  "source": "LibreOffice/dictionaries@79195b017e uk_UA/ (brown-uk/dict_uk)",
+  "version": "6.7.5",
+  "date": "2026-02-25",
+  "license": "MPL-1.1",
+  "chosen": "MPL-1.1",
+  "quality": "full",
+  "sha256": {
+   "aff": "2219dd15e9802adebc45722c60943b1472640260491af38dd3e43b07e75585e6",
+   "dic": "2e5a9e67be63bdb089b3459addb5d71113319d13768e277bcae20f3cc1ad5a93"
+  },
+  "bytes": 9131083,
+  "files": {
+   "aff": "2219dd15e9802adebc45722c60943b1472640260491af38dd3e43b07e75585e6",
+   "dic": "2e5a9e67be63bdb089b3459addb5d71113319d13768e277bcae20f3cc1ad5a93"
+  },
+  "note": "În amonte există dict_uk v6.8.6 (2026-11), dar fără fișiere Hunspell gata construite în depozit."
+ },
+ "cs": {
+  "lang": "cs",
+  "name": "Čeština",
+  "source": "npm dictionary-cs (wooorm/dictionaries; Czech-Hunspell)",
+  "version": "dictionary-cs@4.0.0",
+  "date": "2022-02-06",
+  "license": "GPL-2.0",
+  "chosen": "GPL-2.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "175e02acb4786042a9c87e3cb6d3746e3a5b3079752118c2d4f0bb2c756ce72b",
+   "dic": "bbc0a495671c29337279182799e171c173a21ae8968c89dd0fb7c713b40c7832"
+  },
+  "bytes": 3760848,
+  "files": {
+   "aff": "175e02acb4786042a9c87e3cb6d3746e3a5b3079752118c2d4f0bb2c756ce72b",
+   "dic": "bbc0a495671c29337279182799e171c173a21ae8968c89dd0fb7c713b40c7832"
+  }
+ },
+ "mk": {
+  "lang": "mk",
+  "name": "Македонски",
+  "source": "npm dictionary-mk (wooorm/dictionaries)",
+  "version": "dictionary-mk@2.0.0",
+  "date": "2017-08-08",
+  "license": "GPL-3.0",
+  "chosen": "GPL-3.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "4774871b7cafa2d59bd2f539be7a2293f4aa2b2e2a331f1d11f8bcb849b4105e",
+   "dic": "5008053d3b4e4be163c32b23a9d0551ae7aefceaa7d0760c07f2ebc10af7afb5"
+  },
+  "bytes": 2461397,
+  "files": {
+   "aff": "4774871b7cafa2d59bd2f539be7a2293f4aa2b2e2a331f1d11f8bcb849b4105e",
+   "dic": "5008053d3b4e4be163c32b23a9d0551ae7aefceaa7d0760c07f2ebc10af7afb5"
+  }
+ },
+ "eo": {
+  "lang": "eo",
+  "name": "Esperanto",
+  "source": "LibreOffice/dictionaries@79195b017e eo/ (Esperantilo)",
+  "version": "2021-04",
+  "date": "2021-04-11",
+  "license": "GPL-2.0-or-later",
+  "chosen": "GPL-2.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "28d48b2d17c9fd20ae9924f14dc2832c8277c9d03715f939957e2c93bcd767b1",
+   "dic": "d3d8f84c7b5d6fcb348ce8c11b07c70e007c4b0075350d6bd796196419d42ac4"
+  },
+  "bytes": 397118,
+  "files": {
+   "aff": "28d48b2d17c9fd20ae9924f14dc2832c8277c9d03715f939957e2c93bcd767b1",
+   "dic": "d3d8f84c7b5d6fcb348ce8c11b07c70e007c4b0075350d6bd796196419d42ac4"
+  }
+ },
+ "la": {
+  "lang": "la",
+  "name": "Latina",
+  "source": "npm dictionary-la (wooorm/dictionaries; Karl Zeiler, Latin spelling dictionary)",
+  "version": "dictionary-la@2.0.0",
+  "date": "2017-08-08",
+  "license": "GPL-2.0",
+  "chosen": "GPL-2.0",
+  "quality": "full",
+  "sha256": {
+   "aff": "6d78952f21ddd6158227544d573958a3d05b759c6219a2e1ac924daf24210e71",
+   "dic": "8e0910e623800110cf9cc70b6adaea813857d02916b7c9a7dd9d9e9dd72a98ef"
+  },
+  "bytes": 2152063,
+  "files": {
+   "aff": "6d78952f21ddd6158227544d573958a3d05b759c6219a2e1ac924daf24210e71",
+   "dic": "8e0910e623800110cf9cc70b6adaea813857d02916b7c9a7dd9d9e9dd72a98ef"
+  }
+ },
+ "crh": {
+  "lang": "crh",
+  "name": "Qırımtatarca (latin)",
+  "source": "listă construită cu analizorul apertium/apertium-crh@10156a7f60 din texte și liste libere (Firefox l10n, MediaWiki, Tatoeba, Wikipedia, Wikționar, fineweb-2)",
+  "version": "construit 2026-11-28",
+  "date": "2026-11-28",
+  "license": "GPL-3.0 (derivat din apertium-crh; surse de text: MPL-2.0, GPL-2.0-or-later, CC BY 2.0 FR, CC BY-SA 3.0/4.0, Apache-2.0)",
+  "quality": "wordlist",
+  "extra": true,
+  "entries": 349058,
+  "coverageNote": "92,1 % pe text din același domeniu; 43,6–67 % pe text tehnic",
+  "bytes": 4550852,
+  "sha256": {
+   "aff": "45dcb9e71fa0fb009dfcf0a76eec935140b78cdde2b81b1450ae2ee70d29e1aa",
+   "dic": "b08cbbac01b9e8ca98909424be2aa8c0b6f05fe037cf3198fa9ac14c5728c533"
+  },
+  "files": {
+   "aff": "45dcb9e71fa0fb009dfcf0a76eec935140b78cdde2b81b1450ae2ee70d29e1aa",
+   "dic": "b08cbbac01b9e8ca98909424be2aa8c0b6f05fe037cf3198fa9ac14c5728c533"
+  },
+  "licenseFile": "licenses/crh.txt",
+  "coverage": "92,1 % pe text din același domeniu; 43,6–67 % pe text tehnic",
+  "sourceFile": "licenses/crh-SOURCE.md"
+ },
+ "rmy": {
+  "lang": "rmy",
+  "name": "Romani",
+  "source": "listă construită din unicode-org/unilex rom, fineweb-2, Wikționar, MediaWiki, Wikipedia, Tatoeba",
+  "version": "construit 2026-11-28",
+  "date": "2026-11-28",
+  "license": "Unicode-DFS-2016 + Apache-2.0 + CC BY-SA 3.0/4.0 + GPL-2.0-or-later + CC BY 2.0 FR (agregat; vezi SOURCE)",
+  "quality": "wordlist",
+  "extra": true,
+  "entries": 7738,
+  "coverageNote": "93,6 % pe propoziții din același domeniu; 43,6 % pe text tehnic",
+  "bytes": 61580,
+  "sha256": {
+   "aff": "b45d7ccc2a44c2554d23fc1f00c31788fc64eda0d31ec05b59a7d7e0808a7e5b",
+   "dic": "c8af4ad32c1d94e43375ced9ceb7a67b3c23191e891e8ead1d25473055034483"
+  },
+  "files": {
+   "aff": "b45d7ccc2a44c2554d23fc1f00c31788fc64eda0d31ec05b59a7d7e0808a7e5b",
+   "dic": "c8af4ad32c1d94e43375ced9ceb7a67b3c23191e891e8ead1d25473055034483"
+  },
+  "licenseFile": "licenses/rmy.txt",
+  "coverage": "93,6 % pe propoziții din același domeniu; 43,6 % pe text tehnic",
+  "sourceFile": "licenses/rmy-SOURCE.md"
+ },
+ "rue": {
+  "lang": "rue",
+  "name": "Русиньскый",
+  "source": "listă construită din lemkotools.rue.lemko 0.3.0 (keymanapp/lexical-models@1935a2e538), MediaWiki, Wikipedia, Wikționar, fineweb-2",
+  "version": "construit 2026-11-28",
+  "date": "2026-11-28",
+  "license": "MIT + GPL-2.0-or-later + CC BY-SA 3.0/4.0 + Apache-2.0 (agregat; vezi SOURCE)",
+  "quality": "wordlist",
+  "extra": true,
+  "entries": 230129,
+  "coverageNote": "91,5 % pe text din același domeniu; 67,3 % pe text tehnic",
+  "bytes": 4226724,
+  "sha256": {
+   "aff": "f02eb1af1c957a5b6b93e7006c6e4833b7d8002d7915769a15fadc9e29b044e3",
+   "dic": "08d7dfb3b1d38bd0730474abab6c3c4853e4e046f463013ad597e4314a90c0fe"
+  },
+  "files": {
+   "aff": "f02eb1af1c957a5b6b93e7006c6e4833b7d8002d7915769a15fadc9e29b044e3",
+   "dic": "08d7dfb3b1d38bd0730474abab6c3c4853e4e046f463013ad597e4314a90c0fe"
+  },
+  "licenseFile": "licenses/rue.txt",
+  "coverage": "91,5 % pe text din același domeniu; 67,3 % pe text tehnic",
+  "sourceFile": "licenses/rue-SOURCE.md"
+ },
+ "sq": {
+  "lang": "sq",
+  "name": "Shqip",
+  "source": "bgodole/korrektor@d938b148eb („Korrektor i gjuhës shqipe”)",
+  "version": "1.26.11",
+  "date": "2026-11-06",
+  "license": "GPL-3.0",
+  "quality": "full",
+  "extra": true,
+  "entries": 109685,
+  "bytes": 3054265,
+  "sha256": {
+   "aff": "443384561453b598642811698eeb6e5cf57624e9bc1b6acc66638d06f5691a61",
+   "dic": "6aece5ee9cab76d293e29b2cc9395c81fbd02a463071f5c3deda016caf033ed3"
+  },
+  "files": {
+   "aff": "9c4b7dcf5d12aa745f1483f5bb067cb41e8e1ebd07f8dcf653050c64ac9d30cf",
+   "dic": "01d41ff99544828d9b0fd02f6e56da3cb70e3faba3b5575ea2d0c2f44d9988b1"
+  },
+  "licenseFile": "licenses/sq.txt",
+  "sourceFile": "licenses/sq-SOURCE.md"
+ },
+ "yi": {
+  "lang": "yi",
+  "name": "ייִדיש",
+  "source": "alephreish/hunspell-yi@9f537e5a46 + bloc ICONV propriu (acceptă și ortografia YIVO punctată)",
+  "version": "9f537e5",
+  "date": "2017-05-11",
+  "license": "GPL-3.0",
+  "quality": "full",
+  "extra": true,
+  "entries": 107937,
+  "bytes": 2401461,
+  "sha256": {
+   "aff": "58a62f14eff75aa09cb5abb6e2787c9bb843c3827484e7f4ca3862f7e4def0b9",
+   "dic": "7c122babdcb20c47a87459ab3192c4c2f35900420b84bca35960a1a48de82ee0"
+  },
+  "files": {
+   "aff": "58a62f14eff75aa09cb5abb6e2787c9bb843c3827484e7f4ca3862f7e4def0b9",
+   "dic": "7c122babdcb20c47a87459ab3192c4c2f35900420b84bca35960a1a48de82ee0"
+  },
+  "licenseFile": "licenses/yi.txt",
+  "sourceFile": "licenses/yi-SOURCE.md"
+ }
+}

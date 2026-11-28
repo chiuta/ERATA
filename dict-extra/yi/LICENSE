@@ -1,0 +1,8 @@
+# yi — Yiddish (ייִדיש)
+
+`yi.dic`, `yi.aff`: **hunspell-yi** by Andrey Rozenberg (alephreish) — https://github.com/alephreish/hunspell-yi
+Licence **GPL-3.0** (full text: `COPYING`, copied from upstream; upstream README: “Inherits the GPL v.3 License”).
+Credits (upstream README, `README-upstream.md`): word lists collected by Raphael A. Finkel, Simche Taub and Andrey Rozenberg.
+
+`yi.dic` is unmodified. `yi.aff` is the upstream file **plus an `ICONV` block added for ERATA on 2026-11-28**
+(clearly marked in the file); this modification is likewise under GPL-3.0.

@@ -1,18 +1,24 @@
 // Biblioteca de evaluare: precision/recall/F1 pe seturi etichetate, alarme false pe corpusuri corecte.
 // ATENȚIE: seturile sunt scrise de autorul motorului; nu sunt un etalon independent.
 import { createEngine, loadCorpus, countWords, applyEdits } from './lib.mjs';
-import { CASE_LANGS, loadCases } from './cases/index.mjs';
+import { CASE_LANGS, CORE_CASE_LANGS, loadCases } from './cases/index.mjs';
 
 export const CORPUS_LANGS = ['ro', 'en', 'fr', 'es', 'pt'];
-export { CASE_LANGS };
+export { CASE_LANGS, CORE_CASE_LANGS };
 
-const nthIndexOf = (text, at, nth = 0) => {
+/**
+ * Poziția apariției `nth` a lui `at`. Convenția numărării depinde de set: implicit de la 0 (primul = 0 sau lipsă), iar seturile care
+ * declară `nth1: true` (cs, crh, el, hu, hy, pl, sk, tr — ca testele lor rules-*.test.mjs) numără de la 1.
+ */
+export const nthIndexOf = (text, at, nth, base = 0) => {
+  const k = nth === undefined || nth === null ? 0 : nth - base;
+  if (!(k >= 0)) throw new Error(`apariția ${nth} nu are sens (numărare de la ${base}) pentru „${at}” în: ${text}`);
   let i = -1;
   const hay = text.toLowerCase();
   const needle = at.toLowerCase();
-  for (let k = 0; k <= nth; k++) {
+  for (let j = 0; j <= k; j++) {
     i = hay.indexOf(needle, i + 1);
-    if (i < 0) throw new Error(`fragmentul „${at}” (apariția ${nth}) lipsește din: ${text}`);
+    if (i < 0) throw new Error(`fragmentul „${at}” (apariția ${nth ?? 'prima'}) lipsește din: ${text}`);
   }
   return i;
 };
@@ -23,18 +29,26 @@ const f1 = (p, r) => (p === null || r === null || p + r === 0 ? null : (2 * p * 
 /** Evaluează toate regulile unei limbi. Întoarce { rules: {id: stats}, total: stats, failures: [] }. */
 export async function evalCases(engine, lang) {
   const spec = await loadCases(lang);
+  const base = spec.nth1 ? 1 : 0;
   const rules = {};
   const failures = [];
   const collateral = [];
   const tot = { tp: 0, fp: 0, fn: 0, bad: 0, good: 0, fixOk: 0, fixTried: 0, sugTop1: 0, sugTop5: 0, sugN: 0 };
   for (const [id, r] of Object.entries(spec.rules)) {
     const s = { tp: 0, fp: 0, fn: 0, bad: r.bad?.length || 0, good: r.good?.length || 0, fixOk: 0, fixTried: 0, sugTop1: 0, sugTop5: 0, sugN: 0, na: r.na || null };
-    for (const [text, at, fixed, nth = 0] of r.bad || []) {
+    // același text etichetat de mai multe ori (ex. ghilimelele de deschidere și de închidere, câte o intrare): toate pozițiile etichetate
+    // ale textului contează ca ținte, deci a doua potrivire nu este o alarmă falsă
+    const spans = new Map();
+    for (const [text, at, , nth] of r.bad || []) {
+      const p0 = nthIndexOf(text, at, nth, base);
+      (spans.get(text) || spans.set(text, []).get(text)).push([p0, p0 + at.length]);
+    }
+    for (const [text, at, fixed, nth] of r.bad || []) {
       const res = await engine.check(text, { lang, ui: 'en' });
       const M = res.matches.filter((m) => m.id === id);
-      const pos = nthIndexOf(text, at, nth);
+      const pos = nthIndexOf(text, at, nth, base);
       const hit = M.filter((m) => m.o < pos + at.length && m.o + m.l > pos);
-      const extra = M.length - hit.length;
+      const extra = M.filter((m) => !spans.get(text).some(([a, b]) => m.o < b && m.o + m.l > a)).length;
       s.fp += extra;
       if (extra) failures.push({ rule: id, kind: 'FP-extra', text, got: M.map((m) => `${text.slice(m.o, m.o + m.l)}→${JSON.stringify(m.r)}`) });
       if (!hit.length) {
@@ -53,8 +67,10 @@ export async function evalCases(engine, lang) {
         else failures.push({ rule: id, kind: 'SUGGEST', text, at, expected, got: sg });
       } else if (fixed !== undefined) {
         s.fixTried++;
-        const usable = M.filter((m) => m.r && m.r.length);
-        const out = usable.length === M.length ? applyEdits(text, M.map((m) => ({ offset: m.o, length: m.l, replacement: m.r[0] }))) : null;
+        // se aplică potrivirile din jurul poziției etichetate (celelalte, etichetate de alte intrări ale aceluiași text, au corecția lor)
+        const own = spans.get(text).length > 1 ? hit : M;
+        const usable = own.filter((m) => m.r && m.r.length);
+        const out = usable.length === own.length ? applyEdits(text, own.map((m) => ({ offset: m.o, length: m.l, replacement: m.r[0] }))) : null;
         if (out === fixed) s.fixOk++;
         else failures.push({ rule: id, kind: 'FIX', text, expected: fixed, got: out });
       }

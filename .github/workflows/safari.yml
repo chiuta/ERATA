@@ -10,7 +10,7 @@ jobs:
         with:
           node-version: latest
       - run: npm ci
-      - run: npm run dicts
+      - run: node scripts/fetch-dicts.mjs --verify
       - run: npm run build
       - run: xcrun safari-web-extension-converter dist/safari --project-location build/safari --app-name ERATA --bundle-identifier tf.trom.erata --no-open --no-prompt
       - uses: actions/upload-artifact@v4

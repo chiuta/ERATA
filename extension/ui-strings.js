@@ -24,13 +24,15 @@ import rue from './i18n/rue.js';
 import sq from './i18n/sq.js';
 import mk from './i18n/mk.js';
 import rmy from './i18n/rmy.js';
+import eo from './i18n/eo.js';
+import la from './i18n/la.js';
 
-const S = { en, ro, fr, it, es, pt, de, hu, uk, tr, crh, ru, sr, sk, bg, hr, el, yi, cs, pl, hy, rue, sq, mk, rmy };
+const S = { en, ro, fr, it, es, pt, de, hu, uk, tr, crh, ru, sr, sk, bg, hr, el, yi, cs, pl, hy, rue, sq, mk, rmy, eo, la };
 
-export const UI_LANGS = {"en":"English","ro":"Română","fr":"Français","it":"Italiano","es":"Español","pt":"Português","de":"Deutsch","hu":"Magyar","uk":"Українська","tr":"Türkçe","crh":"Qırımtatarca","ru":"Русский","sr":"Српски","sk":"Slovenčina","bg":"Български","hr":"Hrvatski","el":"Ελληνικά","yi":"ייִדיש","cs":"Čeština","pl":"Polski","hy":"Հայերեն","rue":"Русиньскый","sq":"Shqip","mk":"Македонски","rmy":"Romani"};
+export const UI_LANGS = {"en":"English","ro":"Română","fr":"Français","it":"Italiano","es":"Español","pt":"Português","de":"Deutsch","hu":"Magyar","uk":"Українська","tr":"Türkçe","crh":"Qırımtatarca","ru":"Русский","sr":"Српски","sk":"Slovenčina","bg":"Български","hr":"Hrvatski","el":"Ελληνικά","yi":"ייִדיש","cs":"Čeština","pl":"Polski","hy":"Հայերեն","rue":"Русиньскый","sq":"Shqip","mk":"Македонски","rmy":"Romani","eo":"Esperanto","la":"Latina"};
 export const UI_RTL = ["yi"];
 // Limbi noi, traduse automat și nerevizuite de vorbitori nativi.
-export const UI_MACHINE = ["uk","tr","crh","ru","sr","sk","bg","hr","el","yi","cs","pl","hy","rue","sq","mk","rmy"];
+export const UI_MACHINE = ["uk","tr","crh","ru","sr","sk","bg","hr","el","yi","cs","pl","hy","rue","sq","mk","rmy","eo","la"];
 const ALIAS = { rom: 'rmy', ydd: 'yi', ji: 'yi', iw: 'he', sh: 'sr' };
 
 export function uiDir(lang) { return UI_RTL.includes(lang) ? 'rtl' : 'ltr'; }

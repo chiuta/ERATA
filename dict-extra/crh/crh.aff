@@ -1,0 +1,28 @@
+# ERATA – Crimean Tatar (Qırımtatarca), Latin script. Plain word list, no affix rules.
+# Built 2026-11-28 by tools/dict-extra/crh_build.py – see SOURCE.md and LICENSE in this directory.
+SET UTF-8
+TRY aeiınrlmdtsküoyşbqzçğvñcpöhfgjâAEİINRLMDTSKÜOYŞBQZÇĞVÑCPÖHFGJÂ
+WORDCHARS -'
+REP 22
+REP i ı
+REP ı i
+REP g ğ
+REP ğ g
+REP n ñ
+REP ñ n
+REP s ş
+REP ş s
+REP c ç
+REP ç c
+REP o ö
+REP ö o
+REP u ü
+REP ü u
+REP a â
+REP k q
+REP q k
+REP h x
+REP kh h
+REP sh ş
+REP ch ç
+REP gh ğ

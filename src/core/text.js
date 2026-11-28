@@ -1,7 +1,7 @@
 // Tokenizare, împărțire în paragrafe și propoziții. Implementare proprie.
 
 export const TOKEN_RE =
-  /(?<url>(?:https?:\/\/|ftp:\/\/|www\.)[^\s<>"')\]]+)|(?<email>(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]{1,64}@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+)|(?<tag>[@#][\p{L}\p{N}_]+)|(?<word>[\p{L}\p{M}\p{N}]+(?:['’ʼ\-][\p{L}\p{M}\p{N}]+)*)|(?<space>\s+)|(?<punct>[\s\S])/gu;
+  /(?<url>(?:https?:\/\/|ftp:\/\/|www\.)[^\s<>"')\]]+)|(?<email>(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]{1,64}@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+)|(?<tag>[@#][\p{L}\p{N}_]+)|(?<word>[\p{L}\p{M}\p{N}]+(?:(?:['’ʼ\-\u05BE\u05F3\u05F4\u058A]|(?<=\p{Script=Armenian})[\u055B\u055C\u055E])[\p{L}\p{M}\p{N}]+)*(?:(?<=\p{Script=Armenian})[\u055B\u055C\u055E])?)|(?<space>\s+)|(?<punct>[\s\S])/gu;
 
 /** @returns {{text:string,start:number,end:number,type:string}[]} */
 export function tokenize(text) {
@@ -56,7 +56,7 @@ export function splitSentences(text, abbr = new Set()) {
   const out = [];
   let start = 0;
   // lookbehind-ul împiedică reluarea căutării din interiorul unui șir lung de semne (altfel ar fi pătratic)
-  const re = new RegExp(`(?<![.!?…])([.!?…]+)([${CLOSERS}]*)(\\s+)`, 'gu');
+  const re = new RegExp(`(?<![.!?…\u0589])([.!?…\u0589]+)([${CLOSERS}]*)(\\s+)`, 'gu'); // U+0589: punctul armean
   for (const m of text.matchAll(re)) {
     const punctEnd = m.index + m[1].length + m[2].length;
     const after = text[m.index + m[0].length];
@@ -113,20 +113,33 @@ export function chunkRanges(text, max = 20000) {
   return out;
 }
 
-export function caseShape(w) {
-  const lower = w.toLowerCase();
-  const upper = w.toUpperCase();
-  if (w === lower) return 'lower';
-  if (w === upper) return w.length > 1 ? 'upper' : 'title';
-  if (w[0] === upper[0] && w.slice(1) === lower.slice(1)) return 'title';
+/** Limbi cu i/İ/ı/I (turcă, azeră, tătară crimeeană): majusculele/minusculele se fac cu regulile locale. */
+export const TURKIC_CASE = new Set(['tr', 'az', 'crh', 'tt']);
+export const caseLocale = (lang) => (typeof lang === 'string' && TURKIC_CASE.has(lang.toLowerCase().split(/[-_]/)[0]) ? 'tr' : undefined);
+export const lower = (w, loc) => (loc ? w.toLocaleLowerCase(loc) : w.toLowerCase());
+export const upper = (w, loc) => (loc ? w.toLocaleUpperCase(loc) : w.toUpperCase());
+
+/** Forma de majuscule a unui cuvânt: lower | title | upper | mixed. Scripturile fără majuscule (ebraic) dau „lower”. */
+export function caseShape(w, loc) {
+  const lo = lower(w, loc);
+  const up = upper(w, loc);
+  if (w === lo) return 'lower';
+  if (w === up) return Array.from(w).length > 1 ? 'upper' : 'title';
+  const first = String.fromCodePoint(w.codePointAt(0));
+  const rest = w.slice(first.length);
+  if (first === upper(first, loc) && rest === lower(rest, loc)) return 'title';
   return 'mixed';
 }
 
-export const title = (w) => (w ? w[0].toUpperCase() + w.slice(1) : w);
+export const title = (w, loc) => {
+  if (!w) return w;
+  const first = String.fromCodePoint(w.codePointAt(0));
+  return upper(first, loc) + w.slice(first.length);
+};
 
-export function applyShape(s, shape) {
-  if (shape === 'upper') return s.toUpperCase();
-  if (shape === 'title') return title(s);
+export function applyShape(s, shape, loc) {
+  if (shape === 'upper') return upper(s, loc);
+  if (shape === 'title') return title(s, loc);
   return s;
 }
 
@@ -145,6 +158,67 @@ export function isCodeLike(text, tok) {
 
 export function isLatin(word) {
   return /^[\p{Script=Latin}\p{M}\p{N}'’ʼ\-]+$/u.test(word);
+}
+
+// ---- scripturi ----
+const SCRIPT_RES = [
+  ['Latn', /\p{Script=Latin}/u],
+  ['Cyrl', /\p{Script=Cyrillic}/u],
+  ['Grek', /\p{Script=Greek}/u],
+  ['Armn', /\p{Script=Armenian}/u],
+  ['Hebr', /\p{Script=Hebrew}/u],
+];
+const ASCII_WORD = /^[A-Za-z'’\-]+$/;
+
+/**
+ * Scriptul unui cuvânt: 'Latn' | 'Cyrl' | 'Grek' | 'Armn' | 'Hebr' | 'Mixed' (litere din mai multe scripturi)
+ * | 'Other' (alt script) | '' (fără litere).
+ */
+export function scriptOf(word) {
+  if (ASCII_WORD.test(word)) return 'Latn';
+  let found = '';
+  for (const ch of word) {
+    const c = ch.codePointAt(0);
+    if (c < 0x41) continue;
+    let sc = '';
+    if (c < 0x250) sc = /\p{L}/u.test(ch) ? 'Latn' : '';
+    else {
+      for (const [name, re] of SCRIPT_RES) {
+        if (re.test(ch)) {
+          sc = name;
+          break;
+        }
+      }
+      if (!sc) {
+        if (/\p{M}/u.test(ch) || !/\p{L}/u.test(ch)) continue; // semne combinate, apostrofuri, cratime
+        sc = 'Other';
+      }
+    }
+    if (!sc) continue;
+    if (!found) found = sc;
+    else if (found !== sc) return 'Mixed';
+  }
+  return found;
+}
+
+/** Numără literele pe scripturi într-un text (pentru detecția limbii). */
+export function scriptCounts(text, max = 20000) {
+  const out = { Latn: 0, Cyrl: 0, Grek: 0, Armn: 0, Hebr: 0, Other: 0 };
+  const n = Math.min(text.length, max);
+  for (let i = 0; i < n; i++) {
+    const c = text.charCodeAt(i);
+    if (c < 0x41) continue;
+    if (c < 0x250) {
+      if ((c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a) || (c >= 0xc0 && c !== 0xd7 && c !== 0xf7)) out.Latn++;
+    } else if (c >= 0x370 && c <= 0x3ff) out.Grek++;
+    else if (c >= 0x400 && c <= 0x52f) out.Cyrl++;
+    else if (c >= 0x531 && c <= 0x587) out.Armn++;
+    else if ((c >= 0x5d0 && c <= 0x5f2) || (c >= 0xfb1d && c <= 0xfb4f)) out.Hebr++;
+    else if (c >= 0x1f00 && c <= 0x1fff) out.Grek++;
+    else if (c >= 0x1e00 && c <= 0x1eff) out.Latn++;
+    else if (c >= 0x2e80) out.Other++;
+  }
+  return out;
 }
 
 export const NBSP = ' ';

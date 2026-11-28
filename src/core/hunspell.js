@@ -2,15 +2,40 @@
 // parser, verificare cu prefixe/sufixe (inclusiv două niveluri), compuse simple
 // și generare de sugestii. Scrisă pornind de la descrierea publică a formatului.
 
-import { caseShape, applyShape, title } from './text.js';
+import { caseShape, applyShape, title, lower as lowerCase, caseLocale } from './text.js';
 
+// Flagurile sunt internate ca numere întregi (1..n) per dicționar; listele lungi stau în Uint16Array/Uint32Array.
 const hasFlag = (flags, f) => !!f && !!flags && flags.includes(f);
+
+// Litere care nu se descompun prin NFD, dar sunt „aceeași literă de bază” la tastare (diacritice pe script).
+const BASE_EXTRA = {
+  ł: 'l', đ: 'd', ı: 'i', ø: 'o', ß: 's', ħ: 'h', æ: 'a', œ: 'o',
+  ґ: 'г', є: 'е', і: 'и', ї: 'и', ў: 'у', ђ: 'д', ћ: 'ч', ѕ: 'з', љ: 'л', њ: 'н', џ: 'ц', ј: 'й', ъ: 'ь', ы: 'и', э: 'е',
+  ς: 'σ',
+  ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ', 'װ': 'ו', 'ױ': 'ו', 'ײ': 'י',
+};
+const baseOf = (c) => {
+  const b = BASE_EXTRA[c] || c.normalize('NFD')[0];
+  return BASE_EXTRA[b] || b;
+};
+/** `longer` este `shorter` cu o literă dublată (o literă egală cu vecina ei în plus)? */
+function dupOf(longer, shorter) {
+  let i = 0;
+  while (i < shorter.length && longer[i] === shorter[i]) i++;
+  // litera în plus este longer[i]; trebuie să fie egală cu vecina din stânga sau din dreapta
+  if (longer.slice(i + 1) !== shorter.slice(i)) return false;
+  return longer[i] === longer[i - 1] || longer[i] === longer[i + 1];
+}
+const GREEK_RE = /[\u0370-\u03ff\u1f00-\u1fff]/;
+const GREEK_TONOS = { α: 'ά', ε: 'έ', η: 'ή', ι: 'ί', ο: 'ό', υ: 'ύ', ω: 'ώ' };
+const escRe = (x) => x.replace(/[.*+?^${}()|[\]\\\-]/g, '\\$&');
 
 export const HUNSPELL_LIMITS = {
   maxWordLength: 128, // cuvintele mai lungi nu se caută în dicționar
   maxRules: 400000, // reguli de afix acceptate dintr-un .aff
   maxEntries: 8_000_000, // intrări acceptate dintr-un .dic
-  maxLineLength: 2000,
+  maxLineLength: 2000, // .aff (×4)
+  maxDicLine: 400000, // tr (tdd-ai): o rădăcină poate avea mii de flaguri numerice
   maxIconv: 5000,
   maxRep: 5000,
   cacheEntries: 60000,
@@ -42,6 +67,8 @@ const NAMED = {
   COMPOUNDMIDDLE: 'compoundMiddle',
   COMPOUNDEND: 'compoundEnd',
   COMPOUNDPERMITFLAG: 'compoundPermit',
+  COMPOUNDFORBIDFLAG: 'compoundForbid',
+  CIRCUMFIX: 'circumfix',
 };
 
 /** Etichetă TextDecoder pentru valoarea directivei SET (sau null dacă nu o recunoaștem). */
@@ -138,8 +165,19 @@ export class Hunspell {
    * @param {string|Uint8Array|ArrayBuffer} dic
    * Nu aruncă niciodată: problemele din fișiere se găsesc în `this.warnings`.
    */
-  constructor(aff, dic, { name = '' } = {}) {
+  constructor(aff, dic, { name = '', lang = '' } = {}) {
     this.name = name;
+    this.lang = lang;
+    this.loc = caseLocale(lang || name);
+    this._fid = new Map();
+    this.ignore = '';
+    this._ignoreRe = null;
+    this.fullStrip = false;
+    this.compoundWordMax = 0;
+    this.compoundSyllable = null;
+    this.compoundPatterns = [];
+    this.compoundDup = false;
+    this.unsupported = [];
     this.warnings = [];
     this.flagMode = 'ascii';
     this.tryChars = '';
@@ -168,6 +206,29 @@ export class Hunspell {
     }
     this._alphabet = this._buildAlphabet();
     this._neighbors = this._buildNeighbors();
+    this._greek = GREEK_RE.test(this.tryChars) || /^el\b/i.test(this.lang || this.name);
+  }
+
+  /** Numărul de intrări (rădăcini) din .dic. */
+  get size() {
+    return this.dict.size;
+  }
+
+  _lc(w) {
+    return lowerCase(w, this.loc);
+  }
+
+  _id(flag) {
+    let id = this._fid.get(flag);
+    if (!id) this._fid.set(flag, (id = this._fid.size + 1));
+    return id;
+  }
+
+  _ids(list) {
+    if (!list.length) return EMPTY;
+    const out = new Array(list.length);
+    for (let i = 0; i < list.length; i++) out[i] = this._id(list[i]);
+    return out;
   }
 
   _text(x, what, label) {
@@ -190,9 +251,9 @@ export class Hunspell {
     if (!str) return EMPTY;
     if (this.af.length && /^\d+$/.test(str)) {
       const a = this.af[+str - 1];
-      return a ? parseFlags(a, this.flagMode) : EMPTY;
+      return a ? this._ids(parseFlags(a, this.flagMode)) : EMPTY;
     }
-    return parseFlags(str, this.flagMode);
+    return this._ids(parseFlags(str, this.flagMode));
   }
 
   // ---------- AFF ----------
@@ -221,7 +282,22 @@ export class Hunspell {
         if (this.iconv.length < HUNSPELL_LIMITS.maxIconv && t[1]) this.iconv.push([t[1], t[2]]);
       } else if (k === 'MAP' && t.length === 2 && !/^\d+$/.test(t[1])) this.maps.push(Array.from(t[1]));
       else if (k === 'COMPOUNDMIN') this.compoundMin = Math.max(1, Math.min(20, parseInt(t[1], 10) || 3));
-      else if (NAMED[k] && t[1]) this.flag[NAMED[k]] = parseFlags(t[1], this.flagMode)[0];
+      else if (k === 'LANG' && t[1] && !this.lang) {
+        this.lang = t[1];
+        this.loc = caseLocale(t[1]);
+      } else if (k === 'IGNORE' && t[1]) {
+        this.ignore = t[1];
+        this._ignoreRe = new RegExp('[' + escRe(t[1]) + ']', 'gu');
+      } else if (k === 'FULLSTRIP') this.fullStrip = true;
+      else if (k === 'COMPOUNDWORDMAX') this.compoundWordMax = Math.max(0, Math.min(20, parseInt(t[1], 10) || 0));
+      else if (k === 'COMPOUNDSYLLABLE' && t[2]) this.compoundSyllable = { max: parseInt(t[1], 10) || 0, vowels: new Set(Array.from(t[2])) };
+      else if (k === 'CHECKCOMPOUNDDUP') this.compoundDup = true;
+      else if (k === 'CHECKCOMPOUNDPATTERN') {
+        if (t.length >= 3 && this.compoundPatterns.length < 500) this.compoundPatterns.push([t[1].split('/')[0], t[2].split('/')[0]]);
+      } else if (k === 'COMPOUNDRULE' || k === 'CHECKCOMPOUNDREP' || k === 'CHECKCOMPOUNDTRIPLE' || k === 'CHECKCOMPOUNDCASE' || k === 'CHECKSHARPS' || k === 'AM' || k === 'COMPLEXPREFIXES' || k === 'OCONV') {
+        // recunoscute, dar neimplementate (vezi docs/raport): se rețin pentru diagnostic
+        if (!this.unsupported.includes(k)) this.unsupported.push(k);
+      } else if (NAMED[k] && t[1]) this.flag[NAMED[k]] = this._id(parseFlags(t[1], this.flagMode)[0]);
       else if (k === 'PFX' || k === 'SFX') {
         const isHeader = t.length >= 4 && /^[YN]$/.test(t[2]) && /^\d+$/.test(t[3]) && t.length <= 5;
         if (isHeader) {
@@ -239,6 +315,7 @@ export class Hunspell {
         let add = sl < 0 ? addFull : addFull.slice(0, sl);
         const contStr = sl < 0 ? '' : addFull.slice(sl + 1);
         if (add === '0') add = '';
+        else if (this._ignoreRe) add = add.replace(this._ignoreRe, '');
         const strip = strip0 === '0' ? '' : strip0;
         const re = conditionToRegex(cond, k === 'SFX');
         if (re === false) {
@@ -246,12 +323,14 @@ export class Hunspell {
           continue;
         }
         const rule = {
-          flag: t[1],
+          flag: this._id(t[1]),
           cross: blocks.get(k + t[1]) ?? true,
           strip,
           add,
           cond: re,
           cont: contStr ? new Set(this._flags(contStr)) : null,
+          circ: false, // CIRCUMFIX: valabil doar împreună cu un afix-pereche
+          need: false, // NEEDAFFIX pe afix: forma cere încă un afix
         };
         (k === 'SFX' ? this.suffixes : this.prefixes).push(rule);
       }
@@ -259,6 +338,9 @@ export class Hunspell {
   }
 
   _buildIndex() {
+    const f = this.flag;
+    for (const r of this.prefixes) if (r.cont) { r.circ = !!f.circumfix && r.cont.has(f.circumfix); r.need = !!f.needAffix && r.cont.has(f.needAffix); }
+    for (const r of this.suffixes) if (r.cont) { r.circ = !!f.circumfix && r.cont.has(f.circumfix); r.need = !!f.needAffix && r.cont.has(f.needAffix); }
     // indexare după șirul exact `add` (nu doar după ultima literă): dicționarele mari (fr: 5000 de reguli de sufix,
     // pt: 25 000) altfel testează sute de reguli pentru fiecare cuvânt verificat.
     const build = (rules, key) => {
@@ -278,45 +360,66 @@ export class Hunspell {
 
   // ---------- DIC ----------
   _parseDic(dic) {
+    // listele de flaguri se internează după textul lor brut (multe intrări au exact aceeași listă)
     const interned = new Map();
-    const intern = (arr) => {
-      if (!arr.length) return EMPTY;
-      const key = arr.join('\u0001');
-      let v = interned.get(key);
-      if (!v) interned.set(key, (v = arr));
-      return v;
+    const pack = (arr) => {
+      if (arr.length <= 12) return arr;
+      return this._fid.size < 65536 ? Uint16Array.from(arr) : Uint32Array.from(arr);
     };
+    const ign = this._ignoreRe;
     const lines = dic.split(/\r\n|\n|\r/);
     let i = /^\d+\s*$/.test(lines[0] || '') ? 1 : 0;
     let entries = 0;
+    const dict = this.dict;
     for (; i < lines.length; i++) {
       const line = lines[i];
       if (!line || line[0] === '\t' || line[0] === '#') continue;
-      if (line.length > HUNSPELL_LIMITS.maxLineLength) {
+      if (line.length > HUNSPELL_LIMITS.maxDicLine) {
         if (this.warnings.length < 200) this.warnings.push(`dic:${i + 1}: linie prea lungă; se omite`);
         continue;
       }
-      const tok = line.split(/[ \t]/, 1)[0];
+      // primul câmp: până la spațiu/tab (datele morfologice de după se ignoră)
+      let end = line.length;
+      for (let k = 0; k < end; k++) {
+        const c = line.charCodeAt(k);
+        if (c === 9 || c === 32) {
+          end = k;
+          break;
+        }
+      }
+      const tok = end === line.length ? line : line.slice(0, end);
       if (!tok) continue;
       let slash = -1;
       for (let k = 1; k < tok.length; k++) {
-        if (tok[k] === '/' && tok[k - 1] !== '\\') {
+        if (tok.charCodeAt(k) === 47 && tok.charCodeAt(k - 1) !== 92) {
           slash = k;
           break;
         }
       }
-      const word = (slash < 0 ? tok : tok.slice(0, slash)).replace(/\\\//g, '/').normalize('NFC');
+      let word = slash < 0 ? tok : tok.slice(0, slash);
+      if (word.includes('\\/')) word = word.replace(/\\\//g, '/');
+      word = word.normalize('NFC');
+      if (ign) word = word.replace(ign, '');
       if (!word || word.length > HUNSPELL_LIMITS.maxWordLength) continue;
-      const flags = slash < 0 ? EMPTY : this._flags(tok.slice(slash + 1));
-      const prev = this.dict.get(word);
-      if (prev) {
-        this.dict.set(word, intern(Array.from(new Set([...prev, ...flags]))));
+      let flags = EMPTY;
+      if (slash >= 0) {
+        const raw = tok.slice(slash + 1);
+        flags = interned.get(raw);
+        if (!flags) interned.set(raw, (flags = pack(this._flags(raw))));
+      }
+      const prev = dict.get(word);
+      if (prev !== undefined) {
+        // omonime (de: „gehen/DIVXW” și „gehen/Sozm”): fiecare intrare își păstrează propriile flaguri
+        if (prev === flags) continue;
+        if (prev.h) {
+          if (prev.h.length < 8 && !prev.h.includes(flags)) prev.h.push(flags);
+        } else dict.set(word, { h: [prev, flags] });
       } else {
         if (++entries > HUNSPELL_LIMITS.maxEntries) {
           this.warnings.push('dic: prea multe intrări; restul se ignoră');
           break;
         }
-        this.dict.set(word, intern(flags.slice ? flags.slice() : flags));
+        dict.set(word, flags);
       }
     }
   }
@@ -335,16 +438,49 @@ export class Hunspell {
     return true;
   }
 
+  /** Vreun omonim al intrării `e` satisface predicatul? (`e` = listă de flaguri sau { h: [liste] }) */
+  _some(e, pred) {
+    if (e === undefined) return false;
+    if (e.h) {
+      for (const fl of e.h) if (pred(fl)) return true;
+      return false;
+    }
+    return pred(e);
+  }
+
   _stemOk(root, needFlag, folded) {
     const e = this.dict.get(root);
-    return !!e && hasFlag(e, needFlag) && this._entryOk(e, folded) && !this._isForbidden(root);
+    if (e === undefined) return false;
+    if (e.h) {
+      for (const fl of e.h) if (hasFlag(fl, needFlag) && this._entryOk(fl, folded)) return true;
+      return false;
+    }
+    return hasFlag(e, needFlag) && this._entryOk(e, folded);
+  }
+
+  /** Rădăcină cu ambele flaguri (prefix + sufix); flagul prefixului poate veni și din continuarea sufixului. */
+  _crossOk(stem, pFlag, sFlag, sCont, folded) {
+    const e = this.dict.get(stem);
+    if (e === undefined) return false;
+    const ok = (fl) => hasFlag(fl, sFlag) && (hasFlag(fl, pFlag) || (!!sCont && sCont.has(pFlag))) && this._entryOk(fl, folded);
+    if (e.h) {
+      for (const fl of e.h) if (ok(fl)) return true;
+      return false;
+    }
+    return ok(e);
   }
 
   _isForbidden(w) {
     const ff = this.flag.forbidden;
     if (!ff) return false;
     const e = this.dict.get(w);
-    return !!e && e.includes(ff);
+    if (e === undefined) return false;
+    if (e.h) {
+      // interzis doar dacă toate omonimele sunt interzise
+      for (const fl of e.h) if (!fl.includes(ff)) return false;
+      return true;
+    }
+    return e.includes(ff);
   }
 
   /** Reguli de sufix al căror `add` este un sufix al lui `w` (cu `contOnly`: doar cele cu continuări). */
@@ -375,28 +511,38 @@ export class Hunspell {
   /** Verifică dacă `w` (deja normalizat la un caz) este formă validă din dicționar. */
   _stem(w, folded) {
     const e = this.dict.get(w);
-    if (e && this._entryOk(e, folded) && !hasFlag(e, this.flag.needAffix)) return true;
-    if (e && this._isForbidden(w)) return false;
+    if (e !== undefined) {
+      const na = this.flag.needAffix;
+      if (e.h) {
+        for (const fl of e.h) if (this._entryOk(fl, folded) && !hasFlag(fl, na)) return true;
+      } else if (this._entryOk(e, folded) && !hasFlag(e, na)) return true;
+      if (this._isForbidden(w)) return false;
+    }
+    const fs = this.fullStrip;
+    const onlyC = this.flag.onlyCompound;
     // sufix (+ opțional prefix, + opțional sufix intern)
     for (const sr of this._sfxCandidates(w)) {
+      if (onlyC && sr.cont && sr.cont.has(onlyC)) continue; // formă valabilă doar în compuse
       const root = w.slice(0, w.length - sr.add.length) + sr.strip;
-      if (!root || (sr.cond && !sr.cond.test(root))) continue;
-      if (this._stemOk(root, sr.flag, folded)) return true;
+      if ((!root && !fs) || (sr.cond && !sr.cond.test(root))) continue;
+      if (!sr.circ && !sr.need && this._stemOk(root, sr.flag, folded)) return true;
       // al doilea nivel de sufix: root = stem + sufix2, iar sufix2 permite sr.flag
-      for (const s2 of this._sfxCandidates(root, true)) {
-        if (!s2.cont.has(sr.flag)) continue;
-        const stem = root.slice(0, root.length - s2.add.length) + s2.strip;
-        if (!stem || (s2.cond && !s2.cond.test(stem))) continue;
-        if (this._stemOk(stem, s2.flag, folded)) return true;
+      if (!sr.circ) {
+        for (const s2 of this._sfxCandidates(root, true)) {
+          if (!s2.cont.has(sr.flag)) continue;
+          const stem = root.slice(0, root.length - s2.add.length) + s2.strip;
+          if (!stem || (s2.cond && !s2.cond.test(stem))) continue;
+          if (this._stemOk(stem, s2.flag, folded)) return true;
+        }
       }
-      // prefix + sufix (produs încrucișat)
+      // prefix + sufix (produs încrucișat); CIRCUMFIX: ambele afixe sau niciunul
       if (sr.cross) {
         for (const pr of this._pfxCandidates(root)) {
-          if (!pr.cross) continue;
+          if (!pr.cross || pr.circ !== sr.circ) continue;
           const stem = pr.strip + root.slice(pr.add.length);
           if (!stem || (pr.cond && !pr.cond.test(stem))) continue;
-          const se = this.dict.get(stem);
-          if (se && hasFlag(se, pr.flag) && hasFlag(se, sr.flag) && this._entryOk(se, folded)) return true;
+          // flagul prefixului poate veni de la rădăcină sau din continuarea sufixului (hu: leg- + -bb)
+          if (this._crossOk(stem, pr.flag, sr.flag, sr.cont, folded)) return true;
         }
       }
     }
@@ -404,7 +550,7 @@ export class Hunspell {
     for (const pr of this._pfxCandidates(w)) {
       const root = pr.strip + w.slice(pr.add.length);
       if (!root || (pr.cond && !pr.cond.test(root))) continue;
-      if (this._stemOk(root, pr.flag, folded)) return true;
+      if (!pr.circ && !pr.need && this._stemOk(root, pr.flag, folded)) return true;
       for (const p2 of this._pfxCandidates(root, true)) {
         if (!p2.cont.has(pr.flag)) continue;
         const stem = p2.strip + root.slice(p2.add.length);
@@ -413,50 +559,127 @@ export class Hunspell {
       }
       // prefix → sufix intern (prefix aplicat peste o formă cu sufix)
       for (const sr of this._sfxCandidates(root)) {
-        if (!pr.cross || !sr.cross) continue;
+        if (!pr.cross || !sr.cross || pr.circ !== sr.circ) continue;
         const stem = root.slice(0, root.length - sr.add.length) + sr.strip;
         if (!stem || (sr.cond && !sr.cond.test(stem))) continue;
-        const se = this.dict.get(stem);
-        if (se && hasFlag(se, pr.flag) && hasFlag(se, sr.flag) && this._entryOk(se, folded)) return true;
+        if (this._crossOk(stem, pr.flag, sr.flag, null, folded)) return true;
       }
     }
     return false;
   }
 
   _checkVariants(w) {
-    const shape = caseShape(w);
-    const lower = w.toLowerCase();
-    if (shape === 'lower') return this._stem(w, false);
-    if (shape === 'title') return this._stem(w, false) || this._stem(lower, true);
-    if (shape === 'upper') return this._stem(w, false) || this._stem(title(lower), true) || this._stem(lower, true);
-    return this._stem(w, false);
+    const loc = this.loc;
+    const shape = caseShape(w, loc);
+    if (shape === 'lower' || shape === 'mixed') return this._stem(w, false);
+    const lower = this._lc(w);
+    if (shape === 'title') return this._stem(w, false) || this._stem(lower, true) || (this._greek && this._greekUpper(lower, true));
+    // upper
+    return this._stem(w, false) || this._stem(title(lower, loc), true) || this._stem(lower, true) || (this._greek && this._greekUpper(lower, false));
   }
 
-  _compound(w) {
+  /**
+   * Greacă: majusculele se scriu fără tonos („ΑΘΗΝΑ”), iar dicționarul are „Αθήνα”. Încercăm tonosul pe fiecare vocală
+   * (cel mult ~15 variante). `titleOnly`: cuvânt cu inițială majusculă și tonos pe prima literă omis nu se acceptă aici.
+   */
+  _greekUpper(lower, titleOnly) {
+    if (titleOnly || !GREEK_RE.test(lower) || /[άέήίόύώΐΰ]/.test(lower)) return false;
+    const c = Array.from(lower);
+    if (c.length > 30) return false;
+    for (let i = 0; i < c.length; i++) {
+      const acc = GREEK_TONOS[c[i]];
+      if (!acc) continue;
+      const orig = c[i];
+      c[i] = acc;
+      const v = c.join('');
+      c[i] = orig;
+      if (this._stem(v, true) || this._stem(title(v), true)) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Un fragment poate fi parte de compus în rolul dat ('b' început, 'm' mijloc, 'e' sfârșit)?
+   * Întoarce 0 (nu), 1 (da), 2 (da, dar doar forma cu majusculă există în dicționar — substantiv german).
+   */
+  _compoundPart(s, role) {
+    const f = this.flag;
+    const roleFlag = role === 'b' ? f.compoundBegin : role === 'm' ? f.compoundMiddle : f.compoundEnd;
+    const okEntry = (e) => !!e && !hasFlag(e, f.forbidden) && !hasFlag(e, f.compoundForbid) && (hasFlag(e, f.compoundFlag) || hasFlag(e, roleFlag));
+    const direct = (x) => this._some(this.dict.get(x), (e) => okEntry(e) && !hasFlag(e, f.needAffix));
+    // formă cu sufix: la sfârșit orice sufix; în interior numai cu COMPOUNDPERMITFLAG
+    const affixed = (x) => {
+      for (const sr of this._sfxCandidates(x)) {
+        const c = sr.cont;
+        if (c && f.compoundForbid && c.has(f.compoundForbid)) continue;
+        if (role !== 'e' && !(c && f.compoundPermit && c.has(f.compoundPermit))) continue;
+        if (role === 'e' && c && f.onlyCompound && c.has(f.onlyCompound)) continue;
+        const root = x.slice(0, x.length - sr.add.length) + sr.strip;
+        if (!root || (sr.cond && !sr.cond.test(root))) continue;
+        const viaCont = !!c && ((!!f.compoundFlag && c.has(f.compoundFlag)) || (!!roleFlag && c.has(roleFlag)));
+        if (this._some(this.dict.get(root), (e) => hasFlag(e, sr.flag) && !hasFlag(e, f.forbidden) && !hasFlag(e, f.compoundForbid) && (viaCont || hasFlag(e, f.compoundFlag) || hasFlag(e, roleFlag)))) return true;
+      }
+      return false;
+    };
+    if (direct(s) || affixed(s)) return 1;
+    const t = title(s, this.loc);
+    if (t !== s && (direct(t) || affixed(t))) return 2;
+    return 0;
+  }
+
+  /** Compus din părți marcate cu COMPOUNDFLAG / COMPOUNDBEGIN·MIDDLE·END. `capOk`: cuvântul original începe cu majusculă. */
+  _compound(w, capOk = true) {
     const f = this.flag;
     if (!f.compoundFlag && !f.compoundBegin) return false;
-    const min = this.compoundMin;
-    if (w.length < min * 2 || w.length > 100) return false;
-    const part = (s, role) => {
-      const e = this.dict.get(s) || this.dict.get(s.toLowerCase());
-      if (!e) return false;
-      if (hasFlag(e, f.compoundFlag)) return true;
-      return hasFlag(e, role === 'b' ? f.compoundBegin : role === 'm' ? f.compoundMiddle : f.compoundEnd);
+    const min = Math.max(2, this.compoundMin);
+    if (w.length < min * 2 || w.length > 60) return false;
+    let maxParts = 6;
+    if (this.compoundWordMax) {
+      maxParts = this.compoundWordMax;
+      // COMPOUNDSYLLABLE: mai multe părți sunt permise dacă întregul are puține silabe
+      const sy = this.compoundSyllable;
+      if (sy && sy.max) {
+        let n = 0;
+        for (const ch of w) if (sy.vowels.has(ch)) n++;
+        if (n <= sy.max) maxParts = 6;
+      }
+    }
+    const pats = this.compoundPatterns;
+    const badJoin = (left, rest) => {
+      for (const [a, b] of pats) if (left.endsWith(a) && rest.startsWith(b)) return true;
+      return false;
     };
-    // programare dinamică pe poziții: O(n²) căutări, nu exponențial
+    const partMemo = new Map();
+    const part = (s, role) => {
+      const k = role + s;
+      let v = partMemo.get(k);
+      if (v === undefined) partMemo.set(k, (v = this._compoundPart(s, role)));
+      return v;
+    };
+    // programare dinamică pe (poziție, număr de părți): O(n²) căutări, nu exponențial
     const failed = new Set();
-    const rec = (pos, first) => {
-      const key = pos * 2 + (first ? 1 : 0);
-      if (failed.has(key)) return false;
+    let budget = 4000;
+    const rec = (pos, count, prev) => {
+      const key = pos * 16 + count;
+      if (failed.has(key) || --budget < 0) return false;
       const rest = w.slice(pos);
-      if (!first && rest.length >= min && part(rest, 'e')) return true;
-      for (let i = min; i <= rest.length - min; i++) {
-        if (part(rest.slice(0, i), first ? 'b' : 'm') && rec(pos + i, false)) return true;
+      if (count > 0 && rest.length >= min) {
+        const r = part(rest, 'e');
+        if (r && (r === 1 || capOk) && !(this.compoundDup && rest === prev)) return true;
+      }
+      if (count + 2 <= maxParts) {
+        for (let i = min; i <= rest.length - min; i++) {
+          const head = rest.slice(0, i);
+          if (pats.length && badJoin(head, rest.slice(i))) continue;
+          const r = part(head, count === 0 ? 'b' : 'm');
+          // prima parte găsită doar cu majusculă (substantiv german): compusul trebuie scris cu majusculă
+          if (r && (r === 1 || count > 0 || capOk) && rec(pos + i, count + 1, head)) return true;
+        }
       }
       failed.add(key);
       return false;
     };
-    return rec(0, true);
+    return rec(0, 0, '');
   }
 
   /** Cuvântul este corect? */
@@ -465,20 +688,25 @@ export class Hunspell {
     if (word.length > HUNSPELL_LIMITS.maxWordLength) return false;
     const hit = this._cache.get(word);
     if (hit !== undefined) return hit;
-    const w = this._applyIconv(word.normalize('NFC'));
-    const ok = this._spell(w, 0);
+    let ok;
+    if (/\p{N}/u.test(word)) ok = true;
+    else {
+      let w = word.normalize('NFC');
+      if (this._ignoreRe) w = w.replace(this._ignoreRe, '');
+      ok = this._spell(this._applyIconv(w), 0);
+    }
     if (this._cache.size > HUNSPELL_LIMITS.cacheEntries) this._cache.clear();
     this._cache.set(word, ok);
     return ok;
   }
 
   _spell(w, depth = 0) {
-    if (!w || /\p{N}/u.test(w)) return true;
+    if (!w) return true;
     if (this._isForbidden(w)) return false;
     if (this._checkVariants(w)) return true;
     if (depth > 4) return false;
-    if (w.includes('-')) {
-      const parts = w.split('-').filter(Boolean);
+    if (/[-־֊–]/.test(w)) {
+      const parts = w.split(/[-־֊–]/).filter(Boolean);
       if (parts.length > 1 && parts.length <= 12 && parts.every((p) => this._spell(p, depth + 1))) return true;
     }
     // elidare: l'homme, c'est, qu'il -> „l'” + „homme” (dicționarul franceză le tratează separat)
@@ -488,14 +716,16 @@ export class Hunspell {
       const right = w.slice(ap + 1);
       if (this._spell(left, depth + 1) && this._spell(right, depth + 1)) return true;
     }
-    return this._compound(w.toLowerCase());
+    const lw = this._lc(w);
+    const first = String.fromCodePoint(w.codePointAt(0));
+    return this._compound(lw, first !== this._lc(first));
   }
 
   // ---------- Sugestii ----------
   _buildAlphabet() {
     const s = new Set();
-    for (const c of Array.from(this.tryChars.toLowerCase())) s.add(c);
-    for (const row of this.keyRows) for (const c of Array.from(row.toLowerCase())) s.add(c);
+    for (const c of Array.from(this._lc(this.tryChars))) if (!/[\s|]/.test(c)) s.add(c);
+    for (const row of this.keyRows) for (const c of Array.from(this._lc(row))) s.add(c);
     if (!s.size) for (const c of 'abcdefghijklmnopqrstuvwxyz') s.add(c);
     return Array.from(s);
   }
@@ -507,7 +737,7 @@ export class Hunspell {
       n.get(a).add(b);
     };
     this.keyRows.forEach((row, r) => {
-      const chars = Array.from(row.toLowerCase());
+      const chars = Array.from(this._lc(row));
       chars.forEach((c, i) => {
         if (chars[i + 1]) {
           add(c, chars[i + 1]);
@@ -516,7 +746,7 @@ export class Hunspell {
         for (const dr of [-1, 1]) {
           const other = this.keyRows[r + dr];
           if (!other) continue;
-          const oc = Array.from(other.toLowerCase());
+          const oc = Array.from(this._lc(other));
           for (const j of [i - 1, i, i + 1]) if (oc[j]) add(c, oc[j]);
         }
       });
@@ -527,15 +757,20 @@ export class Hunspell {
   /** Aceeași literă de bază (diferă doar prin diacritice)? */
   static sameBase(a, b) {
     if (a === b) return true;
-    return a.normalize('NFD')[0] === b.normalize('NFD')[0];
+    return baseOf(a) === baseOf(b);
   }
 
   _altChars(c) {
-    const base = c.normalize('NFD')[0];
+    let m = this._altMemo;
+    if (!m) m = this._altMemo = new Map();
+    const hit = m.get(c);
+    if (hit) return hit;
+    const base = baseOf(c);
     const out = [];
-    for (const a of this._alphabet) if (a !== c && a.normalize('NFD')[0] === base) out.push(a);
+    for (const a of this._alphabet) if (a !== c && baseOf(a) === base) out.push(a);
     // include litera de bază, chiar dacă nu apare în TRY
     if (base !== c && !out.includes(base)) out.push(base);
+    m.set(c, out);
     return out;
   }
 
@@ -613,14 +848,16 @@ export class Hunspell {
 
   _validSurface(c) {
     if (this.spell(c)) return c;
-    const t = title(c);
+    const t = title(c, this.loc);
     if (t !== c && this.spell(t)) return t;
     return null;
   }
 
   _suggestible(s) {
-    const e = this.dict.get(s) || this.dict.get(s.toLowerCase());
-    return !(e && hasFlag(e, this.flag.noSuggest));
+    const ns = this.flag.noSuggest;
+    if (!ns) return true;
+    const e = this.dict.get(s) ?? this.dict.get(this._lc(s));
+    return !this._some(e, (fl) => hasFlag(fl, ns));
   }
 
   /**
@@ -634,7 +871,7 @@ export class Hunspell {
    */
   nearMiss(word) {
     if (typeof word !== 'string' || word.length < 3 || word.length > 40) return false;
-    const lw = word.toLowerCase();
+    const lw = this._lc(word);
     for (const v of this._diacriticVariants(lw, 2, 40)) if (this._validSurface(v)) return true;
     return false;
   }
@@ -645,32 +882,41 @@ export class Hunspell {
    */
   suggest(word, max = 8) {
     if (typeof word !== 'string' || !word || word.length > HUNSPELL_LIMITS.cacheKeyLength) return [];
-    const w = this._applyIconv(word.normalize('NFC'));
+    let w0 = word.normalize('NFC');
+    if (this._ignoreRe) w0 = w0.replace(this._ignoreRe, '');
+    const w = this._applyIconv(w0);
+    const loc = this.loc;
     const ap = w.search(/'/u);
     if (ap > 0 && ap < w.length - 1 && this.spell(w.slice(0, ap + 1)) && !this.spell(w.slice(ap + 1))) {
       const head = w.slice(0, ap + 1);
       return this.suggest(w.slice(ap + 1), max).map((x) => ({ text: head + x.text, cost: x.cost }));
     }
-    const lw = w.toLowerCase();
-    const shape = caseShape(w);
+    const lw = this._lc(w);
+    const shape = caseShape(w, loc);
     const found = new Map(); // surface -> cost
 
     const consider = (cand, bonus = 0, cap = Infinity) => {
       if (!cand || cand === lw || cand === w) return;
       const surface = this._validSurface(cand);
       if (!surface || !this._suggestible(surface)) return;
-      let cost = this._dist(lw, cand.toLowerCase()) + bonus;
+      const lc = this._lc(cand);
+      let cost = this._dist(lw, lc) + bonus;
+      // literă dublată din greșeală (școalla → școala) sau dublare uitată (zusamen → zusammen): greșeli foarte frecvente
+      if (lc.length === lw.length - 1 && dupOf(lw, lc)) cost = Math.min(cost, 0.5 + bonus);
+      else if (lc.length === lw.length + 1 && dupOf(lc, lw)) cost = Math.min(cost, 0.6 + bonus);
+      // o cratimă introdusă de editare (z-samen) este rareori corecția dorită
+      if (lc.includes('-') && !lw.includes('-')) cost += 0.6;
       if (cand[0] !== lw[0] && !Hunspell.sameBase(cand[0], lw[0])) cost += 0.3;
       cost = Math.min(cost, cap);
-      const out = applyShape(surface, shape === 'upper' || (shape === 'title' && surface === cand) ? shape : 'lower');
-      const final = shape === 'title' && out === cand ? title(out) : out;
+      const out = applyShape(surface, shape === 'upper' || (shape === 'title' && surface === cand) ? shape : 'lower', loc);
+      const final = shape === 'title' && out === cand ? title(out, loc) : out;
       const prev = found.get(final);
       if (prev === undefined || prev > cost) found.set(final, cost);
     };
 
     // 0. aceeași literă mică, dar cuvântul există doar cu majusculă (nume proprii: pérez → Pérez, madrid → Madrid)
     if (shape === 'lower') {
-      const t = title(lw);
+      const t = title(lw, loc);
       if (t !== lw && this.spell(t) && !this.spell(lw)) found.set(t, 0.15);
     }
     // 1. diacritice (cel mai frecvent caz în română/franceză)
@@ -719,7 +965,7 @@ export class Hunspell {
         const a = lw.slice(0, i);
         const b = lw.slice(i);
         if (this.spell(a) && this.spell(b)) {
-          const s = applyShape(a, shape === 'title' ? 'title' : 'lower') + ' ' + b;
+          const s = applyShape(a, shape === 'title' ? 'title' : 'lower', loc) + ' ' + b;
           if (!found.has(s)) found.set(s, 1.4 + (i < 3 ? 0.4 : 0));
         }
       }

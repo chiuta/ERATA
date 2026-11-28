@@ -1,0 +1,49 @@
+{
+ "alphabet": "абвгґдеєёжзиіїыйклмнопрстуфхцчшщьъюяэ",
+ "min_freq": 2,
+ "en_dic": null,
+ "out_dic": "/home/claude/erata/dict-extra/rue/rue.dic",
+ "sources": [
+  {
+   "label": "lemkotools.rue.lemko 0.3.0 (keymanapp/lexical-models, MIT)",
+   "type": "wordlist",
+   "path": "/tmp/dl/keymanapp_lexical-models/repo/release/lemkotools/lemkotools.rue.lemko/source/wordlist.tsv"
+  },
+  {
+   "label": "fineweb-2 wordlists-0.85/rue_Cyrl.txt (Apache-2.0)",
+   "type": "wordlist",
+   "path": "/tmp/dl/huggingface_fineweb-2/repo/misc/precision_filtering/wordlists-0.85/rue_Cyrl.txt"
+  },
+  {
+   "label": "Wiktionary via iwsfutcmd/wiktionary_extract wordlists/rue (CC BY-SA 4.0)",
+   "type": "wordlist",
+   "path": "/tmp/dl/iwsfutcmd_wiktionary_extract/repo/wordlists/rue"
+  },
+  {
+   "label": "MediaWiki i18n rue (GPL-2.0-or-later)",
+   "type": "mw",
+   "path": [
+    "/tmp/dl/mw-i18n/rue/*.json",
+    "/tmp/dl/wikimedia_mediawiki/repo/**/rue.json"
+   ],
+   "min_freq": 1
+  },
+  {
+   "label": "rue.wikipedia.org sample via InputNeuron/langcat train2/rue.txt (CC BY-SA 3.0)",
+   "type": "text",
+   "path": "/tmp/dl/InputNeuron_langcat/repo/lang-core/src/main/resources/train2/rue.txt"
+  },
+  {
+   "label": "rue.wikipedia.org sample via jlapeyra/language-recognition training_272L/rue.txt (text CC BY-SA 4.0)",
+   "type": "text",
+   "en_filter": true,
+   "path": "/tmp/dl/jlapeyra_language-recognition/repo/training_272L/rue.txt"
+  },
+  {
+   "label": "rue.wikipedia.org definitions via alcideslopes/DE2TLO-DLPDatasets definition/RUE/WIKI.csv (text CC BY-SA 4.0)",
+   "type": "text",
+   "en_filter": true,
+   "path": "/tmp/dl/alcideslopes_DE2TLO-DLPDatasets/repo/definition/RUE/WIKI.csv"
+  }
+ ]
+}

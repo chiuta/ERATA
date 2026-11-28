@@ -11,7 +11,10 @@ const ext = resolve(root, 'extension');
 const zip = process.argv.includes('--zip');
 const base = JSON.parse(readFileSync(resolve(ext, 'manifest.base.json'), 'utf8'));
 
-if (!existsSync(resolve(root, 'dict/ro.dic'))) execFileSync(process.execPath, [resolve(root, 'scripts/fetch-dicts.mjs')], { stdio: 'inherit' });
+// dicționarele (toate se livrează în extensie, fiecare sub licența lui: dict/LICENSES.md + dict/licenses/) și indexul regulilor
+execFileSync(process.execPath, [resolve(root, 'scripts/fetch-dicts.mjs'), '--verify'], { stdio: 'inherit' });
+execFileSync(process.execPath, [resolve(root, 'scripts/gen-rules-index.mjs')], { stdio: 'inherit' });
+for (const f of ['LICENSES.md', 'meta.json']) if (!existsSync(resolve(root, 'dict', f))) throw new Error(`lipsește dict/${f}: rulează npm run dicts`);
 if (!existsSync(resolve(ext, 'icons/128.png'))) execFileSync('python3', [resolve(root, 'scripts/make-icons.py')], { stdio: 'inherit' });
 
 const ENTRIES = ['background', 'content', 'popup', 'options', 'studio'];

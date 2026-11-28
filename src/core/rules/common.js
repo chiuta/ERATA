@@ -13,6 +13,20 @@ const QUOTES = {
   nl: { open: '“', close: '”' },
 };
 
+// Convenții tipografice pe limbă. Un pachet de reguli le poate declara (sau înlocui) prin câmpurile
+//   typo: { dash: '—', quotes: ['„', '“'] }   (quotes: null = regula comună de ghilimele nu se aplică limbii)
+// Câmpurile `dash`/`quotes` ale pachetelor existente sunt mesaje ale regulilor proprii și nu se citesc aici.
+const DASH = { ru: '—', uk: '—', bg: '—', rue: '—' };
+const dashOf = (ctx) => {
+  const d = ctx.pack?.typo?.dash;
+  return typeof d === 'string' && d ? d : DASH[ctx.lang] || '–';
+};
+const quotesOf = (ctx) => {
+  const t = ctx.pack?.typo;
+  if (t && 'quotes' in t) return Array.isArray(t.quotes) && t.quotes.length === 2 ? { open: t.quotes[0], close: t.quotes[1] } : null;
+  return QUOTES[ctx.lang] || null;
+};
+
 export const commonRules = [
   rule('DOUBLE_SPACE', 'typography', (ctx) => {
     scan(ctx, /(?<=\S) {2,}(?=\S)/g, (m) => ({
@@ -99,6 +113,8 @@ export const commonRules = [
   }),
 
   rule('SENTENCE_CAPITAL', 'grammar', (ctx) => {
+    // armeană: punctul „.” (mijaket) desparte părți de frază, nu propoziții (sfârșitul este „։”)
+    if (ctx.lang === 'hy') return;
     const abbr = ctx.pack?.abbr || new Set();
     scan(ctx, /(?<!\p{L})(\p{L}{3,64})\.( {1,8})(\p{Ll}{2,64}|\p{Ll}(?=[ '’]))/gu, (m) => {
       const prev = m[1].toLowerCase();
@@ -143,7 +159,7 @@ export const commonRules = [
   }),
 
   rule('TYPOGRAPHIC_QUOTES', 'typography', (ctx) => {
-    const q = QUOTES[ctx.lang];
+    const q = quotesOf(ctx);
     if (!q || ['en', 'pt', 'nl'].includes(ctx.lang)) return; // ghilimelele drepte sunt acceptate curent în aceste limbi
     const idx = [];
     for (let i = 0; i < ctx.text.length; i++) if (ctx.text[i] === '"') idx.push(i);
@@ -169,7 +185,8 @@ export const commonRules = [
   rule('WRONG_OPEN_QUOTE', 'typography', (ctx) => {
     const target = { ro: '„', de: '„', fr: '«' + NNBSP, es: '«' }[ctx.lang];
     if (!target) return;
-    scan(ctx, /“(?=\S)/g, (m) => ({
+    // doar “ în poziție de DESCHIDERE (început, după spațiu, paranteză, linie de dialog): în germană/română „…“ închide cu “, iar acolo nu se atinge
+    scan(ctx, /(?<=^|[\s(\[{\u2014\u2013-])“(?=[^\s])/gmu, (m) => ({
       offset: m.index,
       length: 1,
       rep: [target],
@@ -181,8 +198,10 @@ export const commonRules = [
     scan(ctx, /(?<=\p{L}) - (?=\p{L})/gu, (m) => ({
       offset: m.index,
       length: 3,
-      rep: [' – '],
-      msg: M('Folosiți linia de pauză (–) cu spații', 'Use an en dash (–) with spaces', { fr: 'Utilisez le tiret demi-cadratin (–)', es: 'Use la raya o el guion largo (–)' }),
+      rep: [` ${dashOf(ctx)} `],
+      msg: dashOf(ctx) === '—'
+        ? M('Folosiți linia de pauză (—) cu spații', 'Use an em dash (—) with spaces', { ru: 'Используйте тире (—) с пробелами', uk: 'Використовуйте тире (—) з пробілами', bg: 'Използвайте тире (—) с интервали' })
+        : M('Folosiți linia de pauză (–) cu spații', 'Use an en dash (–) with spaces', { fr: 'Utilisez le tiret demi-cadratin (–)', es: 'Use la raya o el guion largo (–)' }),
     }));
   }),
 

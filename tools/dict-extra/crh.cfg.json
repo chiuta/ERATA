@@ -1,0 +1,33 @@
+{
+ "firefox": "/tmp/dl/mozilla-l10n_firefox-l10n/repo/crh",
+ "mw_dir": "/tmp/dl/mw-i18n/crh-latn",
+ "mw_core": "/tmp/dl/wikimedia_mediawiki/repo",
+ "tatoeba": "/tmp/dl/Helsinki-NLP_Tatoeba-Challenge/repo/data/test",
+ "validation_files": [
+  "/tmp/dl/apertium_apertium-crh/repo/texts/*.txt",
+  "/tmp/dl/prosvita_QIRIMTATARTILI/repo/text/**/*.crh.md"
+ ],
+ "fst": "/tmp/work/crh/crh.RL.hfst",
+ "lexc": "/tmp/dl/apertium_apertium-crh/repo/apertium-crh.crh.lexc",
+ "en_dic": "/home/claude/erata/dict/en.dic",
+ "min_freq": 3,
+ "template_min": 2,
+ "template_limits": {
+  "default": 12,
+  "<n>": 60,
+  "<adj>": 25,
+  "<v><iv>": 100,
+  "<v><tv>": 100,
+  "<adv>": 4
+ },
+ "out_dic": "/home/claude/erata/dict-extra/crh/crh.dic",
+ "wiki_text": [
+  "/tmp/dl/InputNeuron_langcat/repo/lang-core/src/main/resources/train2/crh.txt",
+  "/tmp/dl/jlapeyra_language-recognition/repo/training_272L/crh.txt",
+  "/tmp/dl/alcideslopes_DE2TLO-DLPDatasets/repo/definition/CRH/WIKI.csv"
+ ],
+ "lexicon_lists": [
+  "/tmp/dl/iwsfutcmd_wiktionary_extract/repo/wordlists/crh",
+  "/tmp/dl/huggingface_fineweb-2/repo/misc/precision_filtering/wordlists-0.85/crh_Latn.txt"
+ ]
+}

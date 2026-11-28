@@ -2,37 +2,152 @@
 // regulile gramaticale/tipografice/de stil și sugestiile. Funcționează în orice mediu JS.
 
 import { Hunspell } from './hunspell.js';
-import { tokenize, splitParagraphs, chunkRanges, isCodeLike, isLatin, caseShape } from './text.js';
+import { tokenize, splitParagraphs, chunkRanges, isCodeLike, caseShape, scriptOf } from './text.js';
 import { detectLanguage, detectParagraphLanguage, analysisText, scoreLanguages, foreignQuoteSpans, STOPWORDS } from './langid.js';
 import { commonRules } from './rules/common.js';
-import { roPack, roRules } from './rules/ro.js';
-import { enPack, enRules } from './rules/en.js';
-import { frPack, frRules } from './rules/fr.js';
-import { esPack, esRules } from './rules/es.js';
+import { RULE_PACKS } from './rules/index.js';
 import { styleRules, readability } from './style.js';
 import { M } from './rules/util.js';
 import { lexiconHas } from './lexicon.js';
 import { compileUserRule, expandReplacement } from './userrules.js';
 
-import { ptPack, ptRules } from './rules/pt.js';
-import { dePack, deRules } from './rules/de.js';
-import { itPack, itRules } from './rules/it.js';
-
-export const LANGUAGES = {
-  ro: { name: 'Română', pack: roPack, rules: roRules, dicts: ['ro'] },
-  en: { name: 'English', pack: enPack, rules: enRules, dicts: ['en', 'en-GB'] },
-  fr: { name: 'Français', pack: frPack, rules: frRules, dicts: ['fr'] },
-  es: { name: 'Español', pack: esPack, rules: esRules, dicts: ['es'] },
-  pt: { name: 'Português', pack: ptPack, rules: ptRules, dicts: ['pt'] },
-  de: { name: 'Deutsch', pack: dePack, rules: deRules, dicts: ['de'] },
-  it: { name: 'Italiano', pack: itPack, rules: itRules, dicts: ['it'] },
+// ---- registrul limbilor ----
+// cod: [nume, scripturi, dicționare]. Un dicționar poate fi legat de un script (sr: chirilică / latină):
+// se încarcă doar dacă paragraful conține acel script. Regulile vin din indexul generat (rules/index.js).
+const REGISTRY = {
+  en: ['English', 'Latn', ['en', 'en-GB']],
+  ro: ['Română', 'Latn', ['ro']],
+  fr: ['Français', 'Latn', ['fr']],
+  it: ['Italiano', 'Latn', ['it']],
+  es: ['Español', 'Latn', ['es']],
+  pt: ['Português', 'Latn', ['pt', 'pt-PT']],
+  de: ['Deutsch', 'Latn', ['de']],
+  hu: ['Magyar', 'Latn', ['hu']],
+  uk: ['Українська', 'Cyrl', ['uk']],
+  tr: ['Türkçe', 'Latn', ['tr']],
+  crh: ['Qırımtatarca', 'Latn Cyrl', ['crh']],
+  ru: ['Русский', 'Cyrl', ['ru']],
+  sr: ['Српски / Srpski', 'Cyrl Latn', [{ name: 'sr', script: 'Cyrl' }, { name: 'sr-latn', script: 'Latn' }]],
+  sk: ['Slovenčina', 'Latn', ['sk']],
+  bg: ['Български', 'Cyrl', ['bg']],
+  hr: ['Hrvatski', 'Latn', ['hr']],
+  el: ['Ελληνικά', 'Grek', ['el']],
+  yi: ['ייִדיש', 'Hebr', ['yi']],
+  cs: ['Čeština', 'Latn', ['cs']],
+  pl: ['Polski', 'Latn', ['pl']],
+  hy: ['Հայերեն', 'Armn', ['hy']],
+  rue: ['Русиньскый', 'Cyrl', ['rue']],
+  sq: ['Shqip', 'Latn', ['sq']],
+  mk: ['Македонски', 'Cyrl', ['mk']],
+  rmy: ['Romani', 'Latn', ['rmy']],
+  eo: ['Esperanto', 'Latn', ['eo']],
+  la: ['Latina', 'Latn', ['la']],
 };
+// dicționare livrate implicit (starea reală vine din dict/meta.json prin registerDictMeta)
+const DEFAULT_BUNDLED = new Set(['en', 'en-GB', 'ro', 'fr', 'it', 'es', 'pt', 'pt-PT', 'de', 'hu', 'uk', 'tr', 'ru', 'sr', 'sr-latn', 'sk', 'bg', 'hr', 'el', 'cs', 'pl', 'hy', 'mk', 'eo', 'la']);
+
+const stripMarks = (w, re) => {
+  const d = w.normalize('NFD');
+  const x = d.replace(re, '');
+  return x.length === d.length ? w : x.normalize('NFC');
+};
+// Ajustări ortografice care țin de scriere, nu de gramatică (pachetul de reguli al limbii le poate înlocui).
+const TWEAKS = {
+  // turcă/tătară crimeeană: sufixele numelor proprii se despart cu apostrof (Ankara'ya, Qırım'da)
+  tr: { aposSuffix: true },
+  crh: { aposSuffix: true },
+  la: {
+    // macronurile și brevele sunt opționale: se ignoră la verificare
+    normalize: (w) => stripMarks(w, /[̄̆]/g),
+    // u/v și i/j sunt variante ortografice: se acceptă ambele dacă dicționarul are doar una
+    altSpell(w, spell) {
+      const l = w.toLowerCase();
+      if (!/[jvu]/.test(l)) return false;
+      const cap = w[0] !== l[0];
+      const up = (x) => (cap ? x[0].toUpperCase() + x.slice(1) : x);
+      const cands = new Set();
+      const ij = l.replace(/j/g, 'i');
+      cands.add(ij);
+      cands.add(ij.replace(/v/g, 'u'));
+      // u consonantic → v: la început de cuvânt înainte de vocală și între vocale
+      cands.add(ij.replace(/^u(?=[aeiou])/, 'v').replace(/(?<=[aeiou])u(?=[aeiou])/g, 'v'));
+      cands.add(ij.replace(/(?<![q])u(?=[aeiou])/g, 'v'));
+      cands.delete(l);
+      for (const c of cands) if (spell(up(c)) || (cap && spell(c))) return true;
+      return false;
+    },
+  },
+  yi: {
+    // ligaturile װ ױ ײ și digrafele וו וי יי sunt echivalente; dicționarul poate folosi oricare convenție
+    altSpell(w, spell) {
+      const a = w.replace(/װ/g, 'וו').replace(/ױ/g, 'וי').replace(/ײ/g, 'יי');
+      if (a !== w && spell(a)) return true;
+      const b = w.replace(/וו/g, 'װ').replace(/וי/g, 'ױ').replace(/יי/g, 'ײ');
+      if (b !== w && spell(b)) return true;
+      // YIVO „וווּ” (vu) ↔ ortografia nepunctată „וואו” a unor dicționare
+      const c = w.replace(/וו(?:וּ|ו(?!ו))/g, 'וואו');
+      return c !== w && spell(c);
+    },
+  },
+  hy: {
+    altSpell(w, spell) {
+      const a = w.replace(/եւ/g, 'և');
+      if (a !== w && spell(a)) return true;
+      const b = w.replace(/և/g, 'եւ');
+      return b !== w && spell(b);
+    },
+  },
+  sk: {
+    // superlativul cu „naj-” lipsește parțial din dicționar (najkrajší)
+    altSpell: (w, spell) => /^naj\p{L}{4,}/iu.test(w) && spell(w.slice(3)),
+  },
+  ru: {
+    // „ё” se scrie curent „е”
+    altSpell: (w, spell) => /ё/i.test(w) && spell(w.replace(/ё/g, 'е').replace(/Ё/g, 'Е')),
+  },
+};
+
+/** @type {Record<string, {name:string, scripts:string[], dir:'ltr'|'rtl', dicts:string[], dictSpecs:{name:string,script?:string}[], bundled:boolean, quality:'full'|'wordlist'|null, pack:object, rules:object[], tweak:object}>} */
+export const LANGUAGES = {};
+for (const [code, [name, scripts, dicts]] of Object.entries(REGISTRY)) {
+  const specs = dicts.map((d) => (typeof d === 'string' ? { name: d } : d));
+  const rp = Object.prototype.hasOwnProperty.call(RULE_PACKS, code) ? RULE_PACKS[code] : null;
+  LANGUAGES[code] = {
+    name,
+    scripts: scripts.split(' '),
+    dir: code === 'yi' ? 'rtl' : 'ltr',
+    dicts: specs.map((d) => d.name),
+    dictSpecs: specs,
+    bundled: specs.some((d) => DEFAULT_BUNDLED.has(d.name)),
+    quality: specs.some((d) => DEFAULT_BUNDLED.has(d.name)) ? 'full' : null,
+    pack: rp?.pack || {},
+    rules: rp?.rules || [],
+    tweak: TWEAKS[code] || {},
+  };
+}
+
+/**
+ * Actualizează starea dicționarelor din registru după dict/meta.json (generat de scripts/fetch-dicts.mjs):
+ * o limbă are dicționar inclus dacă cel puțin unul dintre dicționarele ei există în pachet; `quality` este
+ * 'wordlist' dacă toate cele găsite sunt simple liste de cuvinte (acoperire parțială).
+ */
+export function registerDictMeta(meta) {
+  if (!meta || typeof meta !== 'object') return;
+  for (const def of Object.values(LANGUAGES)) {
+    const found = def.dicts.filter((n) => Object.prototype.hasOwnProperty.call(meta, n) && meta[n]);
+    def.bundled = found.length > 0;
+    def.quality = found.length ? (found.every((n) => meta[n].quality === 'wordlist') ? 'wordlist' : 'full') : null;
+    def.dictInfo = found.map((n) => ({ name: n, source: meta[n].source, version: meta[n].version, date: meta[n].date, license: meta[n].chosen || meta[n].license }));
+  }
+}
 
 const PRIORITY = { RULE: 4, punctuation: 3.5, DICT: 3, typography: 2, style: 1 };
 const SPELL_MSG = M('Posibilă greșeală de ortografie', 'Possible spelling mistake', {
   fr: 'Faute d’orthographe possible',
   es: 'Posible error ortográfico',
 });
+
+const SPELL_PARTIAL_MSG = M('Posibilă greșeală (dicționar parțial: listă de cuvinte)', 'Possible mistake (partial dictionary: word list)');
 
 const CATS = ['spelling', 'grammar', 'punctuation', 'typography', 'style'];
 export const DEFAULT_OPTS = {
@@ -45,6 +160,7 @@ export const DEFAULT_OPTS = {
   personal: [],
   userRules: [],
   longSentence: 40,
+  partialSpelling: false, // ortografie și cu dicționare „listă de cuvinte” (acoperire parțială: crh, rue, rmy)
 };
 
 // ---- limite de siguranță (timp și memorie) ----
@@ -61,7 +177,11 @@ export const LIMITS = {
   fixSuggestions: 400,
   fixMillis: 6000, // după acest timp, fixAll nu mai calculează sugestii noi
   maxMillis: 15000, // plafon de timp pentru o verificare (la granița bucăților de 20 000 de caractere)
-  nameChecks: 20, langDictCover: 0.85, // cuvinte distincte cu majusculă verificate „aproape corect” pe bucată
+  nameChecks: 20, langDictCover: 0.85,
+  maxDicts: 4, // dicționare ținute simultan în memorie (LRU); en și pt folosesc câte două
+  maxDictsHard: 8, // plafon dur, chiar dacă toate au fost folosite recent
+  maxDictChars: 48_000_000, // buget de memorie: suma caracterelor .aff+.dic încărcate (≈ 5 octeți heap/caracter ⇒ ≈ 300 MB); tr singur are 36 M
+  dictIdleMs: 20000, // un dicționar folosit în ultimele 20 s nu se eliberează sub plafonul dur // cuvinte distincte cu majusculă verificate „aproape corect” pe bucată
 };
 
 const LANG_RE = /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})?$/;
@@ -70,7 +190,10 @@ const hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const cleanLang = (l) => (typeof l === 'string' && LANG_RE.test(l) ? l : null);
 const strList = (x, max = 20000) => (Array.isArray(x) ? x.filter((v) => typeof v === 'string' && v.length < 200).slice(0, max) : []);
 const TITLE_RE = /^\p{Lu}\p{Ll}{2,}$/u;
-const SENT_END = /[.!?…]/;
+const CURLY = /[’ʼ]/;
+const CURLY_G = /[’ʼ]/g;
+const ASCII_WORD = /^[A-Za-z'’\-]+$/;
+const SENT_END = /[.!?…\u0589]/;
 
 /** Normalizează opțiunile primite din exterior: tipuri greșite, limbi inexistente, liste murdare. */
 export function normalizeOptions(options) {
@@ -87,6 +210,7 @@ export function normalizeOptions(options) {
   opts.personal = strList(opts.personal);
   opts.userRules = Array.isArray(opts.userRules) ? opts.userRules.filter((r) => r && typeof r === 'object').slice(0, 200) : [];
   opts.longSentence = Number.isFinite(opts.longSentence) ? Math.max(5, Math.min(1000, opts.longSentence)) : 40;
+  opts.partialSpelling = o.partialSpelling === true;
   opts.maxMs = Number.isFinite(opts.maxMs) ? Math.max(50, Math.min(600000, opts.maxMs)) : LIMITS.maxMillis;
   return opts;
 }
@@ -122,8 +246,11 @@ export class Erata {
   /**
    * @param {{loadDict:(name:string)=>Promise<{aff:string,dic:string}|null>}} deps
    */
-  constructor({ loadDict }) {
+  constructor({ loadDict, maxDicts, maxDictsHard }) {
     this.loadDict = loadDict;
+    // câte dicționare rămân în memorie (LRU); gazdele care lucrează cu multe limbi deodată (evaluarea) pot mări limita
+    this.maxDicts = Number.isFinite(maxDicts) ? Math.max(1, maxDicts) : LIMITS.maxDicts;
+    this.maxDictsHard = Math.max(this.maxDicts, Number.isFinite(maxDictsHard) ? maxDictsHard : LIMITS.maxDictsHard);
     this._dicts = new Map();
     this._cache = new Map();
     this._cacheChars = 0;
@@ -132,18 +259,33 @@ export class Erata {
     this._gen = 0; // crește la fiecare invalidare: rezultatele calculate înainte nu se mai păstrează
     this._nameCache = new Map();
     this.extraLangs = new Set(); // limbi cu dicționar importat
+    this.importedDicts = new Set(); // numele dicționarelor importate de utilizator (setate de gazdă)
+    this._tick = 0;
   }
 
-  async _dict(name) {
+  /**
+   * Încarcă (leneș) un dicționar. Cele încărcate se țin într-un LRU de LIMITS.maxDicts intrări: la depășire se
+   * eliberează cel folosit cel mai demult (se reîncarcă la următoarea folosire a limbii).
+   */
+  async _dict(name, lang, probe = false) {
     if (typeof name !== 'string' || !DICT_NAME_RE.test(name)) return null;
     const hit = this._dicts.get(name);
-    if (hit && (!hit.failedAt || Date.now() - hit.failedAt < 30000)) return hit.p;
-    const entry = { p: null, failedAt: 0 };
+    if (hit && (!hit.failedAt || Date.now() - hit.failedAt < 30000)) {
+      hit.used = ++this._tick;
+      if (!probe) hit.usedAt = Date.now();
+      return hit.p;
+    }
+    const entry = { p: null, failedAt: 0, used: ++this._tick, usedAt: probe ? 0 : Date.now() };
     entry.p = (async () => {
       try {
         const d = await this.loadDict(name);
-        const h = d && d.aff != null && d.dic != null ? new Hunspell(d.aff, d.dic, { name }) : null;
-        if (h) entry.done = true;
+        const t0 = Date.now();
+        const h = d && d.aff != null && d.dic != null ? new Hunspell(d.aff, d.dic, { name, lang }) : null;
+        if (h) {
+          entry.chars = (d.aff?.length || 0) + (d.dic?.length || 0);
+          entry.done = true;
+          entry.loadMs = Date.now() - t0;
+        }
         return h;
       } catch {
         entry.failedAt = Date.now(); // eșec trecător: se reîncearcă după 30 s, iar rezultatele nu intră în cache
@@ -152,6 +294,70 @@ export class Erata {
     })();
     this._dicts.set(name, entry);
     return entry.p;
+  }
+
+  /**
+   * Eliberează dicționarele folosite cel mai demult, păstrând cel mult LIMITS.maxDicts (fără cele din `keep`).
+   * Un dicționar folosit în ultimele LIMITS.dictIdleMs nu se eliberează (un document în 5 limbi nu trebuie să
+   * reîncarce dicționare la fiecare paragraf), cât timp nu se depășește plafonul dur LIMITS.maxDictsHard.
+   */
+  _evict(keep) {
+    const rank = (a, b) => (a[1].usedAt ? 1 : 0) - (b[1].usedAt ? 1 : 0) || a[1].used - b[1].used; // întâi „candidatele” de detecție, apoi cele mai vechi
+    // buget de memorie: dicționarele mari (tr: 36 M caractere) nu se acumulează sub plafonul pe număr, nici dacă au fost folosite recent;
+    // cele din `keep` (limba curentă) nu se eliberează niciodată, chiar dacă singure depășesc bugetul
+    let chars = 0;
+    for (const e of this._dicts.values()) if (e.done) chars += e.chars || 0;
+    if (chars > LIMITS.maxDictChars) {
+      const old = [...this._dicts].filter(([n, e]) => e.done && !keep.includes(n)).sort(rank);
+      for (const [n, e] of old) {
+        if (chars <= LIMITS.maxDictChars) break;
+        this._dicts.delete(n);
+        chars -= e.chars || 0;
+      }
+    }
+    const loaded = [];
+    for (const [n, e] of this._dicts) if (e.done && !keep.includes(n)) loaded.push([n, e]);
+    const total = loaded.length + keep.length;
+    if (total <= this.maxDicts) return;
+    loaded.sort(rank);
+    const now = Date.now();
+    let over = total - this.maxDicts;
+    let hard = total - this.maxDictsHard;
+    for (const [n, e] of loaded) {
+      if (over <= 0) break;
+      if (hard <= 0 && now - (e.usedAt || 0) < LIMITS.dictIdleMs) break;
+      this._dicts.delete(n);
+      over--;
+      hard--;
+    }
+  }
+
+  /** Numele dicționarelor aflate acum în memorie (pentru diagnostic și teste). */
+  loadedDicts() {
+    const out = [];
+    for (const [n, e] of this._dicts) if (e.done) out.push(n);
+    return out;
+  }
+
+  /** Descarcă din memorie dicționarele unei limbi (sau toate). Rezultatele deja calculate rămân valabile. */
+  unload(lang) {
+    if (!lang) {
+      this._dicts.clear();
+      return;
+    }
+    const names = hasOwn(LANGUAGES, lang) ? LANGUAGES[lang].dicts : [lang];
+    for (const n of names) this._dicts.delete(n);
+  }
+
+  /** Starea fiecărei limbi: 'bundled' (dicționar inclus), 'imported' (importat de utilizator), 'none' (doar reguli). */
+  languages() {
+    const out = [];
+    for (const [code, def] of Object.entries(LANGUAGES)) {
+      const imported = def.dicts.some((n) => this.importedDicts.has(n));
+      out.push({ code, name: def.name, dir: def.dir, scripts: def.scripts, dictName: def.dicts[0], dicts: [...def.dicts], status: imported ? 'imported' : def.bundled ? 'bundled' : 'none', quality: imported ? 'full' : def.quality, rules: def.rules.length, loaded: this._loadedDict(code) });
+    }
+    for (const c of this.extraLangs) if (!hasOwn(LANGUAGES, c)) out.push({ code: c, name: c, dir: 'ltr', scripts: [], status: 'imported', quality: 'full', rules: 0, loaded: this._loadedDict(c) });
+    return out;
   }
 
   _hasFailedDict() {
@@ -185,7 +391,7 @@ export class Erata {
   }
 
   _sigId(opts) {
-    const s = JSON.stringify([opts.categories, opts.disabledRules, opts.userRules, opts.enVariant, opts.ui, opts.longSentence, opts.personal]);
+    const s = JSON.stringify([opts.categories, opts.disabledRules, opts.userRules, opts.enVariant, opts.ui, opts.longSentence, opts.personal, opts.partialSpelling]);
     let id = this._sigs.get(s);
     if (!id) {
       if (this._sigs.size >= 64) {
@@ -198,44 +404,80 @@ export class Erata {
     return id;
   }
 
-  /** Întoarce un „verificator”: { spell(w), suggest(w), has } pentru limbă. */
-  async speller(lang, opts = DEFAULT_OPTS) {
+  /**
+   * Întoarce un „verificator”: { spell(w), suggest(w), scripts } pentru limbă. Cu `text`, se încarcă doar
+   * dicționarele legate de scripturile prezente în text (sr: chirilică și/sau latină).
+   */
+  async speller(lang, opts = DEFAULT_OPTS, text = null, probe = false) {
     const lc = cleanLang(lang);
     if (!lc) return null;
     const def = hasOwn(LANGUAGES, lc) ? LANGUAGES[lc] : null;
-    const names = def ? [...def.dicts] : [lc];
-    let use = names;
+    let use = def ? def.dicts : [lc];
     if (lc === 'en') use = opts.enVariant === 'gb' ? ['en-GB'] : opts.enVariant === 'us' ? ['en'] : ['en', 'en-GB'];
-    const dicts = (await Promise.all(use.map((n) => this._dict(n)))).filter(Boolean);
+    else if (def && text != null && def.dictSpecs.some((d) => d.script)) {
+      const has = { Cyrl: /[Ѐ-ԯ]/.test(text), Latn: /[A-Za-zÀ-ɏ]/.test(text) };
+      const sel = def.dictSpecs.filter((d) => !d.script || has[d.script]).map((d) => d.name);
+      if (sel.length) use = sel;
+    }
+    const dicts = (await Promise.all(use.map((n) => this._dict(n, lc, probe)))).filter(Boolean);
+    this._evict(use);
     if (!dicts.length) return null;
     const pack = def?.pack;
-    const norm = pack?.normalize || ((w) => w);
+    const tweak = def?.tweak;
+    const norm = pack?.normalize || tweak?.normalize || ((w) => w);
     const base = (x) => dicts.some((d) => d.spell(x));
+    const alt = pack?.altSpell || tweak?.altSpell;
+    const alt2 = pack?.altSpell && tweak?.altSpell ? tweak.altSpell : null;
+    const apos = !!tweak?.aposSuffix;
     const memo = new Map();
+    let scripts = def?.scripts;
+    if (!scripts) {
+      // limbă necunoscută (dicționar importat): scripturile se deduc din alfabetul dicționarului
+      const set = new Set();
+      for (const d of dicts) for (const ch of d._alphabet) {
+        const sc = scriptOf(ch);
+        if (sc && sc !== 'Mixed' && sc !== 'Other') set.add(sc);
+      }
+      scripts = set.size ? [...set] : ['Latn'];
+    }
+    const spellOne = (x) => {
+      if (base(x)) return true;
+      if (x.length > LIMITS.maxWord) return false;
+      let v = memo.get(x);
+      if (v === undefined) {
+        v = lexiconHas(lc, x) || (alt ? !!alt(x, base) : false) || (alt2 ? !!alt2(x, base) : false);
+        if (!v && apos) {
+          // Ankara'ya: nume propriu corect + sufix scurt după apostrof
+          const i = x.search(/['’ʼ]/);
+          if (i > 1 && x.length - i - 1 <= 10 && /^\p{Lu}/u.test(x) && /^\p{Ll}+$/u.test(x.slice(i + 1))) v = base(x.slice(0, i));
+        }
+        if (memo.size > 5000) memo.clear();
+        memo.set(x, v);
+      }
+      return v;
+    };
     return {
       lang: lc,
       dicts,
+      scripts,
       spell: (w) => {
         const x = norm(w);
-        if (base(x)) return true;
-        if (x.length > LIMITS.maxWord) return false;
-        let v = memo.get(x);
-        if (v === undefined) {
-          v = lexiconHas(lc, x) || (pack?.altSpell ? !!pack.altSpell(x, base) : false);
-          if (memo.size > 5000) memo.clear();
-          memo.set(x, v);
-        }
-        return v;
+        if (spellOne(x)) return true;
+        // apostroful tipografic (’ ʼ) este echivalent cu cel drept (') pe care îl folosesc dicționarele (l’amico, d’Abadia, об’єднані)
+        return CURLY.test(x) ? spellOne(x.replace(CURLY_G, "'")) : false;
       },
       /** Cuvântul este „aproape” corect (diacritice, inversare, tastă vecină)? Folosit pentru a distinge numele proprii de greșeli. */
       nearMiss: (w) => dicts.some((d) => d.nearMiss(norm(w))),
       suggest: (w, max = 8) => {
         if (typeof w !== 'string' || w.length > LIMITS.maxWord) return [];
-        const x = norm(w);
+        const curly = CURLY.test(w);
+        const x = norm(curly ? w.replace(CURLY_G, "'") : w);
         const seen = new Map();
         for (const d of dicts) for (const s of d.suggest(x, max)) if (!seen.has(s.text) || seen.get(s.text) > s.cost) seen.set(s.text, s.cost);
         const boost = pack?.boost;
-        return Array.from(seen, ([text, cost]) => ({ text, cost: boost ? cost - boost(text) : cost }))
+        // dacă cuvântul avea apostrof tipografic, sugestiile îl păstrează (fără a „strica” stilul textului)
+        const style = (t) => (curly ? t.replace(/'/g, w.match(CURLY)[0]) : t);
+        return Array.from(seen, ([text, cost]) => ({ text: style(text), cost: boost ? cost - boost(text) : cost }))
           .sort((a, b) => a.cost - b.cost)
           .slice(0, max);
       },
@@ -254,22 +496,30 @@ export class Erata {
     if (opts.lang && opts.lang !== 'auto') return opts.lang;
     const fallback = docLang || opts.defaultLang || 'ro';
     const at = analysisText(text);
-    const { ranked, words } = scoreLanguages(at);
+    const { ranked, words, certain } = scoreLanguages(at);
     const top = ranked[0];
+    if (certain && top) return top[0]; // scriptul decide singur (greacă, armeană, ebraic)
     if (!top || words < 3) return fallback;
     const conf = top[1] >= 0.9 && ranked[1] ? (top[1] - ranked[1][1]) / top[1] : top[1] >= 0.9 ? 1 : 0;
     if (conf >= 0.5 && top[1] >= 4) return top[0];
     // candidate cu dicționar: primele 3 limbi (după cuvinte funcționale) + cele al căror dicționar e deja încărcat
     const cands = [];
     const seenL = new Set();
+    // încărcare leneșă: un dicționar care nu e deja în memorie se încarcă doar pentru o candidată cu dovezi
+    // comparabile cu prima (≥ 60 % din scorul ei); altfel 27 de limbi ar încărca dicționare la orice text scurt
+    let tried = 0;
     for (const [l, sc] of ranked) {
-      if (cands.length >= 3) break;
-      const sp = await this.speller(l, opts);
+      if (cands.length >= 3 || tried >= 4) break;
+      // un dicționar neîncărcat se aduce doar pentru primele trei candidate
+      if ((sc < 0.6 * top[1] || tried >= 3) && !this._loadedDict(l)) continue;
+      tried++;
+      const sp = await this.speller(l, opts, at, true);
       if (sp) { cands.push([l, sc, sp]); seenL.add(l); }
     }
     for (const [l, sc] of ranked) {
+      if (cands.length >= 6) break;
       if (seenL.has(l) || !hasOwn(LANGUAGES, l) || !this._loadedDict(l)) continue;
-      const sp = await this.speller(l, opts);
+      const sp = await this.speller(l, opts, at, true);
       if (sp) { cands.push([l, sc, sp]); seenL.add(l); }
     }
     const topHasDict = seenL.has(top[0]);
@@ -277,7 +527,7 @@ export class Erata {
     // limbă fără dicționar (de, it, nl) cu dovezi clare: rămâne decizia pe cuvinte funcționale
     if (!topHasDict && conf >= 0.4 && top[1] >= 2) return top[0];
     const toks = [];
-    const re = /\p{L}+(?:['’]\p{L}+)*/gu;
+    const re = /[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu;
     let m;
     while ((m = re.exec(at)) && toks.length < 80) {
       if (m[0].length < 2) continue;
@@ -305,14 +555,21 @@ export class Erata {
     if (dl && dl[1] >= 0.3 && dl[1] >= 0.7 * top[1] && pick.cov < 0.8) return dl[0];
     // egalitate între candidate: nu ghicim; rămâne limba documentului dacă e printre ele
     const tied = scored.filter((x) => x.score >= pick.score - 0.04).map((x) => x.l);
-    if (tied.length > 1) return tied.includes(fallback) ? fallback : conf >= 0.2 ? top[0] : fallback;
+    if (tied.length > 1) {
+      if (tied.includes(fallback)) return fallback;
+      // limbi înrudite acoperite la fel de dicționare (hr/sr, cs/sk, ru/uk): decid cuvintele funcționale și formele,
+      // dacă una dintre ele are un avans clar
+      const byScore = cands.filter(([l]) => tied.includes(l)).sort((a, b) => b[1] - a[1]);
+      if (byScore.length > 1 && byScore[0][1] >= 1.5 && byScore[0][1] >= 1.15 * byScore[1][1]) return byScore[0][0];
+      return conf >= 0.2 ? top[0] : fallback;
+    }
     if (pick.cov >= 0.4) return pick.l;
     return conf >= 0.2 ? top[0] : fallback;
   }
 
   /** Dicționarul limbii este deja încărcat (fără a declanșa încărcarea)? */
   _loadedDict(lang) {
-    const names = lang === 'en' ? ['en', 'en-GB'] : LANGUAGES[lang]?.dicts || [];
+    const names = hasOwn(LANGUAGES, lang) ? LANGUAGES[lang].dicts : [lang];
     return names.some((n) => {
       const e = this._dicts.get(n);
       return e && e.done;
@@ -417,7 +674,7 @@ export class Erata {
   async _checkParagraph(text, lang, opts) {
     const def = hasOwn(LANGUAGES, lang) ? LANGUAGES[lang] : null;
     const pack = def?.pack || {};
-    const sp = await this.speller(lang, opts);
+    const sp = await this.speller(lang, opts, text);
     const tokens = tokenize(text);
     const words = tokens.filter((t) => t.type === 'word');
     const prot = tokens.filter((t) => t.type === 'url' || t.type === 'email' || t.type === 'tag');
@@ -475,18 +732,27 @@ export class Erata {
           af: !!m.autofix,
           sev: m.sev || undefined,
           pr: m.pr ?? undefined,
+          src: ctx.src,
         });
       },
     };
 
     // 1. ortografie
-    if (sp && opts.categories.spelling && !disabled.has('SPELLING')) {
+    // dicționar „listă de cuvinte” (acoperire parțială): ortografia se verifică doar la cerere și ca indiciu discret
+    const partial = !!def && def.quality === 'wordlist' && !def.dicts.some((n) => this.importedDicts.has(n));
+    if (sp && opts.categories.spelling && !disabled.has('SPELLING') && (!partial || opts.partialSpelling)) {
       const abbr = pack.abbr;
+      const latinOk = sp.scripts.includes('Latn');
       const nameMemo = new Map();
       let nameBudget = LIMITS.nameChecks;
       for (const t of words) {
         const w = t.text;
-        if (w.length < 2 || !isLatin(w)) continue;
+        if (w.length < 2) continue;
+        // se verifică doar cuvintele scrise într-un script al limbii paragrafului; restul (alt script, scripturi amestecate) se ignoră
+        if (!ASCII_WORD.test(w) || !latinOk) {
+          const sc = scriptOf(w);
+          if (!sc || !sp.scripts.includes(sc)) continue;
+        }
         if (/^\p{Lu}+$/u.test(w) && w.length <= 6 && !ctx.spell(w)) continue; // acronim
         if (isCodeLike(text, t) || personal.has(w.toLowerCase())) continue;
         if (ctx.spell(w)) continue;
@@ -504,9 +770,27 @@ export class Erata {
           }
           if (nm && !atSentenceStart(text, t.start, abbr)) continue; // nume propriu în interiorul propoziției
         }
-        const rec = { o: t.start, l: w.length, id: 'SPELLING', c: 'spelling', m: pickMsg(SPELL_MSG, ui), r: null, word: w, pr: PRIORITY.DICT };
-        if (nm) rec.nm = true;
-        out.push(rec);
+        const mk = (o, word) => {
+          const rec = { o, l: word.length, id: 'SPELLING', c: 'spelling', m: pickMsg(partial ? SPELL_PARTIAL_MSG : SPELL_MSG, ui), r: null, word, pr: PRIORITY.DICT };
+          if (partial) rec.sev = 'hint';
+          if (nm) rec.nm = true;
+          out.push(rec);
+        };
+        // compus cu cratimă/makef: se semnalează doar părțile necunoscute (regulile tipografice rămân vizibile)
+        if (/[-\u05BE\u058A]/.test(w)) {
+          let pos = 0;
+          let flagged = 0;
+          const parts = w.split(/([-\u05BE\u058A])/);
+          for (const part of parts) {
+            if (part.length >= 2 && !/^[-\u05BE\u058A]$/.test(part) && !ctx.spell(part) && !personal.has(part.toLowerCase())) {
+              mk(t.start + pos, part);
+              flagged++;
+            }
+            pos += part.length;
+          }
+          if (flagged) continue;
+        }
+        mk(t.start, w);
       }
     }
 
@@ -524,9 +808,13 @@ export class Erata {
         }
       }
     };
+    ctx.src = 'common';
     run(commonRules);
+    ctx.src = 'lang';
     if (def) run(def.rules);
+    ctx.src = 'common';
     if (opts.categories.style) run(styleRules);
+    ctx.src = 'lang';
     this._userRules(ctx, opts.userRules, lang, disabled);
 
     // 3. filtrare după categorii + rezolvare suprapuneri
@@ -535,7 +823,14 @@ export class Erata {
     const inForeign = foreign.length
       ? (m) => (m.c === 'spelling' || m.c === 'grammar' || m.c === 'style') && foreign.some((f) => m.o >= f.start && m.o + m.l <= f.end)
       : () => false;
-    const kept = out.filter((m) => opts.categories[m.c] !== false && !disabled.has(m.id) && !inForeign(m));
+    let kept = out.filter((m) => opts.categories[m.c] !== false && !disabled.has(m.id) && !inForeign(m));
+    // o regulă a limbii (sau a utilizatorului) care propune o înlocuire pentru exact același interval câștigă în fața alarmei de ortografie
+    // (un barbarism absent din dicționar își păstrează mesajul util)
+    if (kept.some((m) => m.id === 'SPELLING')) {
+      const ruled = new Set();
+      for (const m of kept) if (m.id !== 'SPELLING' && m.src === 'lang' && m.r && m.r.length) ruled.add(m.o * 4096 + m.l);
+      if (ruled.size) kept = kept.filter((m) => m.id !== 'SPELLING' || !ruled.has(m.o * 4096 + m.l));
+    }
     const prio = (m) => m.pr ?? (m.c === 'style' ? PRIORITY.style : m.c === 'typography' ? PRIORITY.typography : m.c === 'punctuation' ? PRIORITY.punctuation : PRIORITY.RULE);
     const order = kept.slice().sort((a, b) => prio(b) - prio(a) || a.o - b.o || b.l - a.l);
     const taken = []; // disjuncte, sortate după offset
@@ -552,7 +847,7 @@ export class Erata {
       if (next && m.o + m.l > next.o) continue;
       taken.splice(lo, 0, m);
     }
-    return taken.map(({ pr, ...m }) => m);
+    return taken.map(({ pr, src, ...m }) => m);
   }
 
   _userRules(ctx, rules, lang, disabled) {
@@ -630,6 +925,14 @@ export class Erata {
         }
         if (!s) continue;
         const [a, b] = s;
+        // o simplă schimbare de majusculă (sehen → Sehen) nu este niciodată o corecție sigură
+        // (sigur doar pentru un nume propriu care există în dicționar numai cu majusculă: pérez → Pérez; niciodată în germană,
+        // unde majuscula deosebește substantivul de verb, și niciodată dacă forma cu literă mică este ea însăși o intrare)
+        const caseOnly = !!a && a.text.toLowerCase() === w.toLowerCase();
+        if (caseOnly) {
+          const sp = await this.speller(l, opts);
+          if (l === 'de' || !sp || sp.dicts.some((d) => d.dict.has(w) || d.dict.has(w.toLowerCase()))) continue;
+        }
         if (a && !a.text.includes(' ') && (a.cost <= 0.5 || (a.cost <= 1 && (!b || b.cost - a.cost >= 0.5)))) edits.push({ offset: m.o, length: m.l, replacement: a.text, id: m.id });
       }
     }

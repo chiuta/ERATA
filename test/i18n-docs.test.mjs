@@ -34,7 +34,10 @@ for (const l of langs) {
   test(`README ${l.code}: structură identică cu engleza`, () => {
     assert.ok(existsSync(new URL(rf, root)), `lipsește ${rf}`);
     const en = read('README.md'), md = strip(read(rf));
-    assert.equal(md.split('\n')[0], bar(l.code), 'bara de limbi');
+    // ca la celelalte aplicații: titlul pe primul rând, apoi bara de comutare a limbilor
+    const ne = md.split('\n').filter(x => x.trim());
+    assert.match(ne[0], /^# \S/, 'titlul e primul');
+    assert.equal(ne[1], bar(l.code), 'bara de limbi imediat sub titlu');
     const heads = s => s.split('\n').filter(x => /^#{1,3} /.test(x)).map(x => x.match(/^#+/)[0]);
     assert.deepEqual(heads(md), heads(en), 'titluri');
     assert.equal((md.match(/^```/gm) || []).length, (en.match(/^```/gm) || []).length, 'blocuri de cod');
@@ -43,7 +46,7 @@ for (const l of langs) {
     const rows = s => s.split('\n').filter(x => x.startsWith('|')).length;
     assert.equal(rows(md), rows(en), 'rânduri de tabel');
     assert.deepEqual(urls(md).filter(u => /^https?:/.test(u)), urls(en).filter(u => /^https?:/.test(u)), 'URL-uri');
-    assert.match(md, /0\.4\.1/, 'versiunea');
+    assert.match(md, /0\.5\.0/, 'versiunea');
     assert.match(md, /2026/, 'data');
     assert.doesNotMatch(md, /patreon|CNRED/i);
     assert.match(md, /buymeacoffee\.com\/echo\.of\.the\.strings/);
@@ -55,7 +58,7 @@ for (const l of langs) {
     assert.equal(JSON.stringify(shape(t)), JSON.stringify(shape(en)));
     const flat = (v, o = []) => (typeof v === 'string' ? o.push(v) : Object.values(v).forEach(x => flat(x, o)), o);
     for (const s of flat(t)) assert.ok(s.trim().length, 'șir gol');
-    assert.match(JSON.stringify(t), /0\.4\.1/);
+    assert.match(JSON.stringify(t), /0\.5\.0/);
     assert.doesNotMatch(JSON.stringify(t), /patreon|CNRED/i);
   });
 }

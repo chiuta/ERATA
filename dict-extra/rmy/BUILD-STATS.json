@@ -1,0 +1,53 @@
+{
+ "unilex data/frequency/rom.txt (Unicode-DFS-2016)": {
+  "type": "freqlist",
+  "forms": 3717
+ },
+ "fineweb-2 wordlists-0.85/rmy_Latn.txt (Apache-2.0)": {
+  "type": "wordlist",
+  "forms": 1059
+ },
+ "Wiktionary via iwsfutcmd/wiktionary_extract wordlists/rmy + rom (CC BY-SA 4.0)": {
+  "type": "wordlist",
+  "forms": 1480
+ },
+ "Wiktionary via CUNY-CL/wikipron rom_latn_broad.tsv (CC BY-SA)": {
+  "type": "wordlist",
+  "forms": 116
+ },
+ "MediaWiki i18n rmy (GPL-2.0-or-later)": {
+  "type": "mw",
+  "tokens": 2465,
+  "types": 549
+ },
+ "rmy.wikipedia.org sample via InputNeuron/langcat train2/rmy.txt (CC BY-SA 3.0)": {
+  "type": "text",
+  "tokens": 21333,
+  "types": 4358
+ },
+ "Tatoeba rom via Helsinki-NLP/Tatoeba-Challenge data/test (CC BY 2.0 FR)": {
+  "type": "tatoeba",
+  "tokens": 3648,
+  "types": 734
+ },
+ "rmy.wikipedia.org sample via jlapeyra/language-recognition training_272L/rmy.txt (text CC BY-SA 4.0)": {
+  "type": "text",
+  "tokens": 536,
+  "types": 335
+ },
+ "rmy.wikipedia.org definitions via alcideslopes/DE2TLO-DLPDatasets definition/RMY/WIKI.csv (text CC BY-SA 4.0)": {
+  "type": "text",
+  "tokens": 2700,
+  "types": 1040
+ },
+ "holdout_sentences": 149,
+ "_removed_junk": 60,
+ "_total": {
+  "listed": 5672,
+  "text_types": 5561,
+  "text_included": 2625,
+  "text_new": 2126,
+  "entries": 7738,
+  "min_freq": 2
+ }
+}

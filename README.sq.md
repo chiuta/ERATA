@@ -1,8 +1,8 @@
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · **Shqip** · [Македонски](README.mk.md) · [Romani](README.rmy.md)
-
 # ERATA — korrektues pa internet për shfletuesin
 
-Versioni: 0.4.1 · Përditësuar së fundi: 28 nëntor 2026
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · **Shqip** · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
+
+Versioni: 0.5.0 · Përditësuar së fundi: 28 nëntor 2026
 
 ERATA është një shtesë shfletuesi që kontrollon drejtshkrimin, gramatikën, pikësimin dhe tipografinë **tërësisht në pajisjen tuaj**. Nuk ka llogari, server apo telemetri: teksti juaj nuk e lë kurrë kompjuterin tuaj. Është shkruar sipas metodës clean-room (shih [CLEANROOM.md](CLEANROOM.md)) dhe publikohet nën licencën MIT.
 
@@ -15,26 +15,67 @@ ERATA është një shtesë shfletuesi që kontrollon drejtshkrimin, gramatikën,
 - Fjalor personal, rregulla të veta regex, çelës për çdo sajt, importim/eksportim i cilësimeve, importim i çdo fjalori Hunspell.
 - Faqja Studio e tekstit, «Korrigjo të gjitha», tregues lexueshmërie, dy kontrolle stili (fjali shumë të gjata, përsëritje të afërta).
 - Rishkrim opsional përmes një modeli **lokal** (pikë fundore e përputhshme me OpenAI, vetëm në `localhost`), i çaktivizuar si parazgjedhje.
-- Ndërfaqe në 25 gjuhë: rumanisht, anglisht, frëngjisht, italisht, spanjisht, portugalisht, gjermanisht, hungarisht, si dhe gjuhët e tjera të pakicave kombëtare të Rumanisë (ukrainisht, turqisht, tatarishte e Krimesë, rusisht, serbisht, sllovakisht, bullgarisht, kroatisht, greqisht, jidish, çekisht, polonisht, armenisht, rusinisht, shqip, maqedonisht, romani). Gjuha e ndërfaqes është e pavarur nga gjuha që kontrollohet.
+- Ndërfaqe në 27 gjuhë: 8 bazë (ro, en, fr, it, es, pt, de, hu), gjuhët e pakicave kombëtare të Rumanisë dhe, risi e 0.5.0, esperanto dhe latinishtja. Gjuha e ndërfaqes është e pavarur nga gjuha që kontrollohet.
 
 Shkurtore: `Alt+Shift+F` korrigjon gjithçka në fushën aktive, `Alt+Shift+E` aktivizon ose çaktivizon ERATA në sajtin aktual. Tastiera: Alt+Shift+Hapësirë sugjerime · Alt+Shift+M meny · Esc mbyll.
 
-## Gjuhët e mbështetura — çfarë ka realisht
-| Gjuha | Drejtshkrimi | Rregullat |
-|---|---|---|
-| Rumanisht (ro) | fjalor i përfshirë | paketë rregullash e dedikuar, më e thella |
-| Anglisht (en-US, en-GB) | fjalorë të përfshirë | paketë rregullash e dedikuar (e vogël) |
-| Frëngjisht (fr) | fjalor i përfshirë | paketë rregullash e dedikuar (e vogël), hapësira dhe shenja diakritike |
-| Spanjisht (es) | fjalor i përfshirë | paketë rregullash e dedikuar (e vogël), shenja të përmbysura dhe shenja diakritike |
-| Portugalisht (pt) | fjalor i përfshirë | paketë rregullash e dedikuar (e vogël) |
-| Gjermanisht (de) | **nuk përfshihet** (licencim GPL); importoni fjalorin tuaj Hunspell | paketë minimale rregullash |
-| Italisht (it) | **nuk përfshihet** (licencim GPL); importoni fjalorin tuaj Hunspell | paketë minimale rregullash |
-| Hungarisht (hu) | **asnjë në 0.4.1** | **asnjë**: vetëm ndërfaqja është e përkthyer; për hungarishten ende nuk ka kontroll drejtshkrimi |
+## Të gjitha opsionet dhe funksionet
+Gjithçka që mund të rregullosh ose përdorësh, në një vend.
 
-Çdo fjalor tjetër Hunspell (nl, …) mund të importohet, por zbuluesi i gjuhës i njeh vetëm gjuhët e mësipërme.
+- **Kategoritë e kontrollit.** Drejtshkrimi, gramatika, pikësimi, tipografia dhe stili mund të aktivizohen ose çaktivizohen veç e veç.
+- **Gjuhët.** Zbulim automatik për çdo paragraf, ose gjuhë e detyruar për një fushë (menyja e fushës, Studio e tekstit); gjuha kryesore; varianti i anglishtes: US + GB, vetëm US ose vetëm GB.
+- **Ndërfaqja.** 27 gjuhë ndërfaqeje, të pavarura nga gjuha që kontrollohet; shtrirje nga e djathta në të majtë për jidishen.
+- **Këshilla stili.** Pragu për «fjali të gjatë» (15–120 fjalë, parazgjedhja 40) dhe sinjalizime për përsëritje të afërta.
+- **Fjalor personal dhe shpërfillje.** Shto një fjalë, shpërfill një sinjalizim, çaktivizo një rregull (riaktivizohet te cilësimet), çaktivizo ERATA në një sajt; çelës i përgjithshëm.
+- **Rregulla vetjake.** Rregullat e tua regex me model, zëvendësim, mesazh dhe gjuhë; modelet e pasigurta ose shumë të ndërlikuara refuzohen.
+- **Fjalorë.** Gjendja e fjalorit për secilën nga 27 gjuhët; importo një fjalor Hunspell (.aff + .dic ose ZIP/.oxt/.xpi) dhe hiqe më vonë; drejtshkrim opsional me lista të pjesshme fjalësh.
+- **Korrigjo gjithçka dhe diakritikët.** «Korrigjo gjithçka», rikthimi i diakritikëve (ro, fr, es, pt) dhe faqja Studio e tekstit me buton kopjimi.
+- **Rishkrim lokal.** Si parazgjedhje çaktivizuar: emri i modelit dhe një pikë fundore vetëm në localhost; shfletuesi kërkon leje.
+- **Në fushë.** Distinktiv në fushë i aktivizuar ose jo; fshehja e kontrollit të integruar të drejtshkrimit të shfletuesit; fushat e shënuara `data-erata="off"` anashkalohen.
+- **Kopje rezervë.** Eksporto dhe importo të gjitha cilësimet si skedar JSON.
+- **Shkurtore.** Alt+Shift+F korrigjo gjithçka · Alt+Shift+E aktivizo/çaktivizo në këtë sajt · Alt+Shift+Space sugjerime · Alt+Shift+M menu · Esc mbyll.
+- **Qasshmëria.** Shenjat dallojnë nga forma e vijës; ndërfaqja ndjek temën e errët, kontrastin e lartë, ngjyrat e detyruara dhe uljen e lëvizjes të sistemit; përdoret me tastierë; korrigjimet u njoftohen lexuesve të ekranit.
+
+## Gjuhët e mbështetura — çfarë ka realisht
+Nga 0.5.0 secila nga 27 gjuhët ka fjalor të përfshirë, por cilësia, mosha dhe licenca ndryshojnë shumë. Tabela gjenerohet nga `dict/meta.json` (burimi i së vërtetës, bashkë me `dict/LICENSES.md`); „Rregullat“ numëron objektet-rregulla specifike për gjuhën.
+
+| Gjuha | Drejtshkrimi | Versioni i fjalorit | Data në burim | Licenca e përdorur | Cilësia | Rregullat |
+|---|---|---|---|---|---|---|
+| English (en) | i përfshirë | en 2020.12.07 / en-GB 2025-03 (3.2.x) | 2021-05-12 / 2025-03-31 | MIT AND BSD / LGPL-3.0 | i plotë | 5 |
+| Română (ro) | i përfshirë | 3.3.10 | 2026-07-27 | MPL-1.1 | i plotë | 18 |
+| Français (fr) | i përfshirë | 7.7 | 2026-07-04 | MPL-2.0 | i plotë | 5 |
+| Italiano (it) | i përfshirë | 5.1.1 | 2022-11-11 | GPL-3.0 | i plotë | 11 |
+| Español (es) | i përfshirë | 2.9 | 2025-02-13 | MPL-1.1 | i plotë | 3 |
+| Português (pt) | i përfshirë | pt 3.2 (2021-11) / pt-PT 2025-10 | 2021-11-12 / 2025-10-23 | MPL-2.0 / MPL-1.1 | i plotë | 2 |
+| Deutsch (de) | i përfshirë | 2017-01-12 + 2024 | 2024-12-09 | GPL-3.0 | i plotë | 13 |
+| Magyar (hu) | i përfshirë | 1.9 | 2025-12-16 | MPL-2.0 | i plotë | 12 |
+| Українська (uk) | i përfshirë | 6.7.5 | 2026-02-25 | MPL-1.1 | i plotë | 15 |
+| Türkçe (tr) | i përfshirë | 1.1.1 | 2023-12-30 | MPL-2.0 | i plotë | 13 |
+| Qırımtatarca (crh) | i përfshirë, i çaktivizuar si parazgjedhje | build 2026-11-28 | 2026-11-28 | GPL-3.0 (derived from apertium-crh) | listë fjalësh | 6 |
+| Русский (ru) | i përfshirë | 1.0.9 | 2026-08-19 | MPL-2.0 | i plotë | 15 |
+| Српски (sr) | i përfshirë | 2019-04 | 2019-04-20 | MPL-2.0 | i plotë | 13 |
+| Slovenčina (sk) | i përfshirë | 2.4.8 | 2024-09-13 | MPL-1.1 | i plotë | 11 |
+| Български (bg) | i përfshirë | 4.x | 2018-06-29 | MPL-1.1 | i plotë | 14 |
+| Hrvatski (hr) | i përfshirë | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | i plotë | 12 |
+| Ελληνικά (el) | i përfshirë | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | i plotë | 12 |
+| ייִדיש (yi) | i përfshirë | 9f537e5 | 2017-05-11 | GPL-3.0 | i plotë | 6 |
+| Čeština (cs) | i përfshirë | dictionary-cs@4.0.0 | 2022-02-06 | GPL-2.0 | i plotë | 13 |
+| Polski (pl) | i përfshirë | 20260511 | 2026-06-10 | MPL-1.1 | i plotë | 11 |
+| Հայերեն (hy) | i përfshirë | dictionary-hy@2.0.0 | 2022-02-05 | MPL-1.1 | i plotë | 13 |
+| Русиньскый (rue) | i përfshirë, i çaktivizuar si parazgjedhje | build 2026-11-28 | 2026-11-28 | aggregate (MIT, GPL-2.0+, CC BY-SA, Apache-2.0) | listë fjalësh | 6 |
+| Shqip (sq) | i përfshirë | 1.26.11 | 2026-11-06 | GPL-3.0 | i plotë | 9 |
+| Македонски (mk) | i përfshirë | dictionary-mk@2.0.0 | 2017-08-08 | GPL-3.0 | i plotë | 10 |
+| Romani (rmy) | i përfshirë, i çaktivizuar si parazgjedhje | build 2026-11-28 | 2026-11-28 | aggregate (Unicode-DFS-2016, Apache-2.0, CC BY-SA, GPL-2.0+, CC BY 2.0 FR) | listë fjalësh | 5 |
+| Esperanto (eo) | i përfshirë | 2021-04 | 2021-04-11 | GPL-2.0 | i plotë | 11 |
+| Latina (la) | i përfshirë | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | i plotë | 5 |
+
+- **Cilësia.** *I plotë* është një fjalor i vërtetë Hunspell. *Listë fjalësh* (crh, rmy, rue) është një listë e pjesshme që ky projekt e ndërtoi nga burime të lira: mbulon rreth 92–94 % të tekstit nga e njëjta fushë, por vetëm 44–67 % të tekstit teknik. Drejtshkrimi për këto tri është **i çaktivizuar si parazgjedhje**; nëse e aktivizoni te opsionet, shfaq vetëm sugjerime diskrete, me më shumë alarme false.
+- **Licencat.** Fjalorët janë të dhëna të palëve të treta nën licencat e tyre, jo nën MIT. Disa janë vetëm GPL (de, it, cs, mk, eo, la, sq, yi, crh) dhe shpërndahen nën GPL, të pandryshuar përveç kodimit në UTF-8; kur autorët ofrojnë disa licenca, kolona tregon atë nën të cilën i rishpërndan ERATA. Detaje: [dict/LICENSES.md](dict/LICENSES.md).
+- **Rregullat.** Çdo gjuhë merr edhe 12 rregulla të përbashkëta dhe 2 kontrolle stili. Numrat numërojnë objekte-rregulla (shumë bashkojnë disa modele) dhe nuk thonë asgjë për saktësinë; rumanishtja është më e thella, ndërsa en, es, pt, fr, la dhe rmy kanë vetëm pak.
+- Çdo fjalor tjetër Hunspell mund të importohet si çift `.aff` + `.dic` ose si paketë ZIP/`.oxt`/`.xpi` me një çift; zbuluesi i gjuhës njeh vetëm 27 gjuhët më sipër. Në memorie mbeten më së shumti katër fjalorë (LRU); paketa e ngjeshur është rreth 37 MB.
 
 ## Përkthime
-Ndërfaqja, ky README dhe faqja e prezantimit ekzistojnë në 25 gjuhë. Tetë prej tyre (ro, en, fr, it, es, pt, de, hu) janë gjuhët bazë të projektit; shtatëmbëdhjetë të tjerat u shtuan në 0.4.1. **Përkthim automatik, ende i pashqyrtuar nga një folës amtar. Korrigjimet mirëpriten: https://github.com/chiuta/ERATA/issues** (Machine translation, not yet reviewed by a native speaker. Corrections are welcome: https://github.com/chiuta/ERATA/issues) Besueshmëria më e ulët: rusinisht, romani, tatarishte e Krimesë dhe jidish. Përkthimi i ndërfaqes nuk shton kontroll drejtshkrimi për atë gjuhë: shihni tabelën më sipër për atë që kontrollohet realisht.
+Ndërfaqja, ky README dhe faqja e prezantimit ekzistojnë në 27 gjuhë. Tetë prej tyre (ro, en, fr, it, es, pt, de, hu) janë gjuhët bazë të projektit; shtatëmbëdhjetë u shtuan në 0.4.0 dhe dy (esperanto dhe latinishtja) në 0.5.0. **Përkthim automatik, ende i parevizionuar nga një folës amtar. Korrigjimet mirëpriten: https://github.com/chiuta/ERATA/issues** Besueshmëria më e ulët: rusinishtja, romanishtja, tatarishtja e Krimesë, jidishja dhe latinishtja; mesatare: armenishtja dhe shqipja. Dokumentet në `docs/l10n/` janë gjithashtu përkthime automatike dhe teksti anglisht ka përparësi. Përkthimi i ndërfaqes nuk shton kontroll drejtshkrimi: shihni tabelën më sipër për çfarë kontrollohet realisht.
 
 ## Privatësia
 I gjithë kontrolli bëhet brenda shtesës. Nuk ka server ERATA, llogari, telemetri apo analitikë, dhe shtesa nuk kërkon leje rrjeti. I vetmi përjashtim është rishkrimi lokal opsional, i çaktivizuar si parazgjedhje, i cili mund të dërgojë një fjali te një pikë fundore në `localhost`/`127.0.0.1` që e zgjidhni ju. Cilësimet, fjalori personal dhe fjalorët e importuar mbeten në `storage.local` dhe IndexedDB në pajisjen tuaj. Fushat e fjalëkalimit, të e-mailit dhe të kartës, si dhe fushat e shënuara me `data-erata="off"`, shpërfillen. Detaje: [PRIVACY.md](PRIVACY.md).
@@ -59,13 +100,15 @@ Përshkrimi i plotë me burime dhe rezerva: [docs/COMPARISON.md](docs/COMPARISON
 - **Kontrolli i drejtshkrimit i shfletuesit:** lokal në modalitetin bazë, vetëm drejtshkrim, pa gramatikë.
 - **Vale dhe LTeX+:** vegla zhvillimi për redaktues dhe për rreshtin e komandave, jo shtesa shfletuesi.
 - **Ku është e dobishme ERATA:** një shtesë lokale shfletuesi që kombinon drejtshkrimin dhe rregulla të synuara për rumanishten, frëngjishten, spanjishten, portugalishten dhe anglishten, me rikthim të shenjave diakritike, rregulla të veta dhe fjalorë të importuar. Për rumanishten, burimet e gjetura sugjerojnë se zgjidhjet ekzistuese janë relativisht të varfra (vetëm drejtshkrim te Microsoft Editor; LanguageTool e shënon rumanishten si joaktive); kjo pasqyron deklarata publike, jo një matje krahasuese.
-- **Ku humbet:** ERATA ka gjithsej rreth njëqind kontrolle të shkruara me dorë (numërim i përafërt, jo i audituar). Ende nuk ka matje të precizionit dhe recall mbi një korpus. Hungarishtja nuk mbulohet, ndërsa Microsoft Editor e mbulon dhe Grammarly e liston në beta (thellësia e paverifikuar).
+- **Ku humbet:** ERATA ka rreth 270 objekte-rregulla specifike për gjuhët, të shpërndara në 27 gjuhë, plus 12 rregulla të përbashkëta dhe 2 kontrolle stili (numërim i përafërt, i paauditur objektesh), kundrejt mijëra rregullave për gjuhë të madhe në LanguageTool; shumica e gjuhëve të shtuara nga 0.4.0 kanë 5–15 rregulla dhe mbështeten kryesisht te drejtshkrimi nga fjalori. Nuk ka matje të saktësisë/mbulimit në një korpus të pavarur: bashkësitë e vlerësimit i ka shkruar autori.
 
 ## Kufizime të njohura
 - Shumë më pak rregulla gramatike se korrektuesit e vendosur prej kohësh; nuk ka shtresë statistikore për gabimet me fjalë të vlefshme.
 - Pa Google Docs (redaktues canvas), pa celular, pa integrim me desktopin apo me përpunuesit e tekstit.
 - Testet automatike të shfletuesit ekzekutohen vetëm në Chromium. Firefox kalon `web-ext lint`, por këtu nuk është provuar në shfletues. Safari nuk është testuar.
-- Pa kontroll drejtshkrimi për hungarishten; pa fjalor të përfshirë për gjermanishten apo italishten.
+- Tatarishtja e Krimesë, rusinishtja dhe romanishtja kanë vetëm lista fjalësh të pjesshme: drejtshkrimi është i çaktivizuar si parazgjedhje dhe, kur aktivizohet, jep më shumë alarme false. Fjalorët e tjerë ndryshojnë në moshë dhe cilësi (disa janë nga 2017–2019).
+- Fjalorët GPL të përfshirë shpërndahen nën licencat e tyre, jo nën MIT. Paketa është rreth 37 MB e ngjeshur (rreth 145 MB e shpaketuar) sepse përmban 30 fjalorë.
+- Përkthimet e ndërfaqes dhe të dokumenteve janë përkthime automatike të parevizionuara, dhe bashkësitë e vlerësimit i ka shkruar autori, ndaj nuk janë standard i pavarur.
 - Pa auditim të pavarur të qasshmërisë.
 - Projekti është i ri (versionet e para janë datuar më 18 nëntor 2026): ende pa bazë përdoruesish dhe pa histori të provuar.
 

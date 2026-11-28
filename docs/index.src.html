@@ -179,6 +179,14 @@ html.rm #totop{transition:none}
   </div>
  </section>
 
+ <section id="options" aria-labelledby="optH">
+  <div class="wrap">
+   <h2 id="optH" data-i18n="optH"></h2>
+   <p class="intro" data-i18n="optIntro"></p>
+   <div class="cards" id="optCards"></div>
+  </div>
+ </section>
+
  <section id="languages" aria-labelledby="langH">
   <div class="wrap">
    <h2 id="langH" data-i18n="langH"></h2>
@@ -322,19 +330,21 @@ function renderStatic(){
  $('totop').setAttribute('aria-label',S('backTop'));
  $('nav').setAttribute('aria-label',S('navLabel'));
  // nav
- var ids=['features','languages','privacy','compare','install','limits','support'];
+ var ids=['features','options','languages','privacy','compare','install','limits','support'];
  var ul=$('nav').querySelector('ul');ul.textContent='';
- S('nav').forEach(function(t,i){var li=document.createElement('li');var a=el('a',t);a.href='#'+ids[i];li.appendChild(a);ul.appendChild(li);});
+ var navL=S('nav').slice();navL.splice(1,0,S('optH'));navL.forEach(function(t,i){var li=document.createElement('li');var a=el('a',t);a.href='#'+ids[i];li.appendChild(a);ul.appendChild(li);});
  // features
  var fc=$('featCards');fc.textContent='';
  S('feats').forEach(function(f){var c=el('div',undefined,'card');c.appendChild(el('h3',f[0]));c.appendChild(el('p',f[1]));fc.appendChild(c);});
+ var oc=$('optCards');oc.textContent='';
+ S('opts').forEach(function(f){var c=el('div',undefined,'card');c.appendChild(el('h3',f[0]));c.appendChild(el('p',f[1]));oc.appendChild(c);});
  // language table
  setText($('langCap'),S('langCap'));
  var th=$('langTable').querySelector('thead');th.textContent='';
  var hr=document.createElement('tr');[S('th_lang'),S('th_spell'),S('th_rules')].forEach(function(t){var h=el('th',t);h.scope='col';hr.appendChild(h);});th.appendChild(hr);
  var tb=$('langTable').querySelector('tbody');tb.textContent='';
  var sp=S('spell'),ru=S('rules');
- var rows=[['ro',0,1],['en',0,0],['fr',0,1],['es',0,1],['pt',0,1],['de',1,2],['it',1,2],['hu',2,3]];
+ var rows=[['en',0,2],['ro',0,1],['fr',0,1],['it',0,0],['es',0,1],['pt',0,1],['de',0,0],['hu',0,0],['uk',0,0],['tr',0,0],['crh',1,2],['ru',0,0],['sr',0,0],['sk',0,0],['bg',0,0],['hr',0,0],['el',0,0],['yi',0,2],['cs',0,0],['pl',0,0],['hy',0,0],['rue',1,2],['sq',0,0],['mk',0,0],['rmy',1,2],['eo',0,0],['la',0,2]];
  rows.forEach(function(r){var tr=document.createElement('tr');var h=el('th',NAMES[r[0]]+' ('+r[0]+')');h.scope='row';h.setAttribute('lang',r[0]);tr.appendChild(h);tr.appendChild(el('td',sp[r[1]]));tr.appendChild(el('td',ru[r[2]]));tb.appendChild(tr);});
  // privacy
  fillList('privList',S('privItems'));

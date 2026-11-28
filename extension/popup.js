@@ -32,6 +32,13 @@ const $ = (id) => document.getElementById(id);
     try {
       const st = await api.tabs.sendMessage(tab.id, { t: 'status' });
       if (st) $('status').textContent = st.count ? `${t(ui, 'issues', { n: st.count })}${st.lang ? ' · ' + st.lang : ''}` : st.lang ? t(ui, 'none') + ' · ' + st.lang : '';
+      const info = st?.lang && (r.languages || []).find((l) => l.code === st.lang);
+      const POPUP_NOTE = { none: t(ui, 'dict_state_none'), wordlist: t(ui, 'dict_state_wordlist_off') };
+      const note = info ? (info.status === 'none' ? POPUP_NOTE.none : info.quality === 'wordlist' && !S.partialSpelling ? POPUP_NOTE.wordlist : '') : '';
+      if (note) {
+        $('status').textContent += ` (${note})`;
+        $('status').title = info.name;
+      }
     } catch {}
   } else $('site').closest('label').hidden = true;
 

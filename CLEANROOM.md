@@ -1,32 +1,34 @@
-# Metodologie clean-room / Clean-room methodology
+# ERATA — Clean-room methodology
 
-ERATA este scris de la zero. **Nu conține și nu derivă din** codul, regulile (XML/Java),
-datele sau textele de mesaje ale LanguageTool sau ale altui corector.
+**English** · [Română](docs/l10n/ro/CLEANROOM.md) · [Français](docs/l10n/fr/CLEANROOM.md) · [Italiano](docs/l10n/it/CLEANROOM.md) · [Español](docs/l10n/es/CLEANROOM.md) · [Português](docs/l10n/pt/CLEANROOM.md) · [Deutsch](docs/l10n/de/CLEANROOM.md) · [Magyar](docs/l10n/hu/CLEANROOM.md) · [Українська](docs/l10n/uk/CLEANROOM.md) · [Türkçe](docs/l10n/tr/CLEANROOM.md) · [Qırımtatarca](docs/l10n/crh/CLEANROOM.md) · [Русский](docs/l10n/ru/CLEANROOM.md) · [Српски](docs/l10n/sr/CLEANROOM.md) · [Slovenčina](docs/l10n/sk/CLEANROOM.md) · [Български](docs/l10n/bg/CLEANROOM.md) · [Hrvatski](docs/l10n/hr/CLEANROOM.md) · [Ελληνικά](docs/l10n/el/CLEANROOM.md) · [ייִדיש](docs/l10n/yi/CLEANROOM.md) · [Čeština](docs/l10n/cs/CLEANROOM.md) · [Polski](docs/l10n/pl/CLEANROOM.md) · [Հայերեն](docs/l10n/hy/CLEANROOM.md) · [Русиньскый](docs/l10n/rue/CLEANROOM.md) · [Shqip](docs/l10n/sq/CLEANROOM.md) · [Македонски](docs/l10n/mk/CLEANROOM.md) · [Romani](docs/l10n/rmy/CLEANROOM.md) · [Esperanto](docs/l10n/eo/CLEANROOM.md) · [Latina](docs/l10n/la/CLEANROOM.md)
 
-## Ce a fost făcut
-- **Motorul Hunspell** (`src/core/hunspell.js`) este o implementare proprie a formatului `.aff`/`.dic`,
-  scrisă după descrierea publică a formatului (prefixe, sufixe, steaguri de continuare, REP, MAP, KEY, TRY, ICONV).
-- **Regulile** (`src/core/rules/*.js`) au fost redactate original, din cunoștințe generale de gramatică și
-  tipografie (norme de limbă: DOOM3 pentru română etc.), fiecare ca funcție JavaScript sau tabel propriu.
-- **Detecția limbii** (`src/core/langid.js`) folosește liste de cuvinte funcționale redactate manual.
-- **Sugestiile** (distanță Damerau–Levenshtein ponderată, variante de diacritice, REP, separare) sunt algoritmi proprii.
-- **Lista de frecvență** din `rules/ro.js` e alcătuită manual și servește doar la departajarea sugestiilor.
+Version: 0.5.0 · Last updated: 28 November 2026
 
-## Ce NU a fost făcut
-- Nu s-a deschis, copiat sau tradus niciun fișier din depozitul LanguageTool.
-- Nu s-au reprodus identificatori de reguli, formulări de mesaje sau seturi de exemple ale altor proiecte.
-- Nu s-au folosit n-grame/modele de la LanguageTool.
+ERATA is written from scratch. It **does not contain and is not derived from** the code, the rules (XML/Java), the data or the message texts of LanguageTool or of any other proofreader.
 
-## Dicționare
-Dicționarele din `dict/` sunt proiecte Hunspell independente (pachete npm `dictionary-*`), cu licențe proprii
-(vezi `dict/LICENSES.md`). Sunt date, nu cod; ERATA le citește cu parserul propriu.
+## What was done
+- **The Hunspell engine** (`src/core/hunspell.js`) is our own implementation of the `.aff`/`.dic` format, written from the public description of the format (prefixes, suffixes, continuation flags, compounding, REP, MAP, KEY, TRY, ICONV and others).
+- **The rules** (`src/core/rules/*.js`) were written originally, from general knowledge of each language's grammar, spelling and typography (normative grammars and orthographies), each as a JavaScript function or a table of our own.
+- **Language detection** (`src/core/langid.js`) uses script detection and hand-written lists of function words and distinctive letters.
+- **Suggestions** (weighted Damerau–Levenshtein distance, diacritic variants, REP, word splitting) are our own algorithms.
+- **Evaluation data** under `test/eval/` (correct corpora, labelled error sets, detection fragments) was written by the project itself.
 
-## Reguli pentru contribuții
-1. Scrieți regula din cunoștințele dvs. despre limbă, nu după un alt corector.
-2. Adăugați un test pozitiv și unul negativ (text corect care nu trebuie semnalat) în `test/`.
-3. Dacă ați consultat o gramatică sau un dicționar normativ, citați-l în mesajul commit-ului.
+## What was NOT done
+- No file from the LanguageTool repository was opened, copied or translated.
+- No rule identifiers, message wordings or example sets of other projects were reproduced.
+- No n-grams or models from LanguageTool or other proofreaders were used.
+- The comparison in `docs/COMPARISON.md` relies only on public product pages, documentation and store listings.
 
----
-Version note (0.3.0, 2026-11-18): the methodology is unchanged. The `docs/COMPARISON.md` research used only public product pages, documentation and store listings; no LanguageTool source code or rule files were opened. The minimal de/it/pt rule packs and the interface translations were likewise written originally. German and Italian dictionaries are not bundled (GPL licensing); users may import their own.
+## Dictionaries are third-party data
+The dictionaries in `dict/` are **not** part of the clean-room code and are **not** under the MIT licence of ERATA. They are independent Hunspell projects, shipped as separate data files under their own licences (GPL, LGPL, MPL, BSD, MIT and others), and ERATA reads them with its own parser. `dict/LICENSES.md` lists, for every file, the source, the version, the upstream date and the licence.
 
-Version note (0.4.0, 2026-11-27): the methodology is unchanged. The evaluation corpora and labelled sets under `test/eval/` were written by the project itself; no external corpus or third-party rule data was copied. The 17 new interface and documentation translations are original machine translations of the project's own English texts.
+Three dictionaries did not exist as ready-made Hunspell projects and were **built by this project from free sources**, with attribution: Crimean Tatar (forms generated with the free Apertium analyser plus free texts), Rusyn and Romani (word lists from free lexical resources and free texts). Every entry comes from a cited source; no words were invented. They are word lists with partial coverage, and the build scripts are in `tools/dict-extra/`.
+
+## Translations
+The interface, the README, the presentation page and these documents exist in 27 languages. Apart from the eight core languages, the translations are original machine translations of the project's own English texts and have not yet been reviewed by native speakers.
+
+## Rules for contributions
+1. Write the rule from your own knowledge of the language, not by following another proofreader.
+2. Add tests: sentences the rule must flag and correct sentences it must not flag, in `test/`.
+3. If you consulted a grammar or a normative dictionary, cite it in the commit message.
+4. A new dictionary needs a clear free licence and a documented source.

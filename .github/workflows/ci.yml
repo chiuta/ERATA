@@ -17,7 +17,8 @@ jobs:
       - name: Verifică versiunea Node (>= 24)
         run: node -e "if (+process.versions.node.split('.')[0] < 24) { console.error('Node prea vechi'); process.exit(1) }"
       - run: npm ci
-      - run: npm run dicts
+      # dicționarele sunt în depozit (și cele mari, < 100 MB/fișier): verificare locală a SHA-256, FĂRĂ rețea
+      - run: node scripts/fetch-dicts.mjs --verify
       - run: npm test
       - run: npm run build
       - name: Lint manifest Firefox
@@ -28,6 +29,7 @@ jobs:
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* /etc/apt/sources.list.d/*microsoft*
           python3 -m playwright install --with-deps chromium || python3 -m playwright install chromium
           python3 test/e2e/e2e.py
+          python3 test/e2e/options.py
       - name: Audit adversarial (Chromium)
         env:
           ERATA_LAT_MS: '3000'

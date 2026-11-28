@@ -1,0 +1,17 @@
+rmy — Vlax Romani (Latin script) word list for ERATA
+====================================================
+Compiled 2026-11-28 by tools/dict-extra/corpus_build.py from the sources below; each keeps its own licence.
+
+1. Unicode unilex data/frequency/rom.txt — © 2017–2024 Unicode, Inc.; file header: SPDX Unicode-DFS-2016,
+   repository LICENSE: Unicode License V3 (../licenses/Unicode-unilex-LICENSE.txt).
+2. huggingface/fineweb-2 precision word list rmy_Latn. Apache-2.0 (../licenses/Apache-2.0.txt).
+3. Wiktionary Romani headwords (via iwsfutcmd/wiktionary_extract and CUNY-CL/wikipron).
+   © Wiktionary contributors, CC BY-SA 4.0.
+4. MediaWiki core/extension messages “rmy” — translatewiki.net translators (see MEDIAWIKI-MANIFEST.tsv).
+   GPL-2.0-or-later (../licenses/MediaWiki-COPYING.txt).
+5. Romani Wikipedia (rmy) text samples (InputNeuron/langcat, jlapeyra/language-recognition,
+   alcideslopes/DE2TLO-DLPDatasets). © Wikipedia contributors, CC BY-SA 3.0/4.0.
+6. Tatoeba sentences (rom) from Helsinki-NLP/Tatoeba-Challenge data/test. CC BY 2.0 FR, © Tatoeba contributors.
+
+The combined list may be redistributed under these terms taken together (attribution for all;
+share-alike for words coming only from 3, 4, 5: CC BY-SA 4.0 / GPL-2.0-or-later).

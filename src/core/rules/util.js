@@ -7,7 +7,8 @@ export const M = (ro, en, extra = {}) => ({ ro, en, ...extra });
 export const rule = (id, cat, run) => ({ id, cat, run });
 
 // \b din JavaScript recunoaște doar ASCII; aici folosim o limită de cuvânt Unicode.
-const UB = '(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))';
+// semnele combinatorii (\p{M}) fac parte din cuvânt: ebraică punctată, diacritice descompuse
+const UB = '(?:(?<=[\\p{L}\\p{M}\\p{N}_])(?![\\p{L}\\p{M}\\p{N}_])|(?<![\\p{L}\\p{M}\\p{N}_])(?=[\\p{L}\\p{M}\\p{N}_]))';
 export function uni(regex) {
   const src = regex.source.replace(/(?<!\\)\\b/g, UB);
   const flags = (regex.flags.includes('u') ? regex.flags : regex.flags + 'u');
@@ -68,18 +69,35 @@ export function textBefore(text, pos, max = 64) {
   return text.slice(Math.max(0, pos - max), pos).trimEnd();
 }
 
+/** Expandează $1…$99, $&, $<nume> și $$ dintr-un șir de înlocuire, pe baza potrivirii `m` (fără a re-rula regexul). */
+export function expandGroups(repl, m) {
+  return repl.replace(/\$(\$|&|\d{1,2}|<([^>]+)>)/g, (all, k, name) => {
+    if (k === '$') return '$';
+    if (k === '&') return m[0];
+    if (name) return m.groups?.[name] ?? '';
+    const n = +k;
+    if (n >= 1 && n < m.length) return m[n] ?? '';
+    // $10 când există doar grupul 1: „$1” urmat de „0”
+    if (k.length === 2 && +k[0] >= 1 && +k[0] < m.length) return (m[+k[0]] ?? '') + k[1];
+    return all;
+  });
+}
+
 /** Tabel de substituții simple, insensibil la majuscule: [[regex, replacement, message, id?]] */
 export function tableRule(id, cat, table) {
-  return rule(id, cat, (ctx) => {
+  const r = rule(id, cat, (ctx) => {
     for (const [pattern, repl, msg, subId] of table) {
-      const local = uni(pattern);
       scan(ctx, pattern, (m) => ({
         offset: m.index,
         length: m[0].length,
         id: subId || id,
-        rep: [matchCase(m[0], typeof repl === 'function' ? repl(m) : m[0].replace(local, repl))],
+        // înlocuirea se calculează din grupurile potrivirii: un model cu lookahead/lookbehind nu se mai potrivește
+        // pe fragmentul izolat, deci `m[0].replace(model, …)` ar pierde în tăcere semnalarea
+        rep: [matchCase(m[0], typeof repl === 'function' ? repl(m) : expandGroups(repl, m))],
         msg,
       }));
     }
   });
+  r.subIds = [...new Set(table.map((t) => t[3] || id))]; // identificatorii pe care îi emite efectiv (evaluare/acoperire)
+  return r;
 }

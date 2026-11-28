@@ -1,0 +1,43 @@
+{
+ "lemkotools.rue.lemko 0.3.0 (keymanapp/lexical-models, MIT)": {
+  "type": "wordlist",
+  "forms": 219273
+ },
+ "fineweb-2 wordlists-0.85/rue_Cyrl.txt (Apache-2.0)": {
+  "type": "wordlist",
+  "forms": 751
+ },
+ "Wiktionary via iwsfutcmd/wiktionary_extract wordlists/rue (CC BY-SA 4.0)": {
+  "type": "wordlist",
+  "forms": 1392
+ },
+ "MediaWiki i18n rue (GPL-2.0-or-later)": {
+  "type": "mw",
+  "tokens": 50868,
+  "types": 7341
+ },
+ "rue.wikipedia.org sample via InputNeuron/langcat train2/rue.txt (CC BY-SA 3.0)": {
+  "type": "text",
+  "tokens": 36597,
+  "types": 12280
+ },
+ "rue.wikipedia.org sample via jlapeyra/language-recognition training_272L/rue.txt (text CC BY-SA 4.0)": {
+  "type": "text",
+  "tokens": 4758,
+  "types": 2766
+ },
+ "rue.wikipedia.org definitions via alcideslopes/DE2TLO-DLPDatasets definition/RUE/WIKI.csv (text CC BY-SA 4.0)": {
+  "type": "text",
+  "tokens": 22187,
+  "types": 10197
+ },
+ "_removed_junk": 21,
+ "_total": {
+  "listed": 220752,
+  "text_types": 23496,
+  "text_included": 15238,
+  "text_new": 9398,
+  "entries": 230129,
+  "min_freq": 2
+ }
+}

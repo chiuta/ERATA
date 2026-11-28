@@ -1,5 +1,5 @@
 // Fundalul extensiei: găzduiește motorul ERATA (local, fără rețea) și răspunde mesajelor.
-import { Erata, LANGUAGES, DEFAULT_OPTS } from '../src/core/engine.js';
+import { Erata, LANGUAGES, DEFAULT_OPTS, registerDictMeta } from '../src/core/engine.js';
 import { t, guessUiLang } from './ui-strings.js';
 import { isSafePattern } from '../src/core/userrules.js';
 
@@ -17,12 +17,14 @@ export const DEFAULT_SETTINGS = {
   userRules: [],
   disabledSites: [],
   longSentence: 40,
+  partialSpelling: false, // ortografie și cu dicționare „listă de cuvinte” (crh, rue, rmy): dezactivată implicit
   hideNative: true,
   badge: true,
   llm: { enabled: false, endpoint: 'http://127.0.0.1:11434/v1/chat/completions', model: '' },
 };
 
 let settings = { ...DEFAULT_SETTINGS };
+let dictMeta = {};
 const ready = (async () => {
   try {
     const stored = await api.storage.local.get('settings');
@@ -30,6 +32,11 @@ const ready = (async () => {
   } catch {
     settings = { ...DEFAULT_SETTINGS };
   }
+  try {
+    // starea dicționarelor livrate (generată la build din dict/): limbile fără fișiere rămân „fără dicționar”
+    dictMeta = JSON.parse(await fetchText('dict/meta.json'));
+    registerDictMeta(dictMeta);
+  } catch {}
   try {
     await refreshCustomLangs();
   } catch {}
@@ -41,7 +48,7 @@ const strArr = (x, max = 5000) => (Array.isArray(x) ? x.filter((v) => typeof v =
 function sanitize(raw) {
   const o = isObj(raw) ? raw : {};
   const out = {};
-  for (const k of ['enabled', 'hideNative', 'badge']) if (typeof o[k] === 'boolean') out[k] = o[k];
+  for (const k of ['enabled', 'hideNative', 'badge', 'partialSpelling']) if (typeof o[k] === 'boolean') out[k] = o[k];
   for (const k of ['lang', 'defaultLang', 'enVariant', 'ui']) if (typeof o[k] === 'string' && o[k].length < 12) out[k] = o[k];
   if (Number.isFinite(o.longSentence)) out.longSentence = Math.max(15, Math.min(120, o.longSentence));
   for (const k of ['disabledRules', 'personal', 'disabledSites']) {
@@ -86,27 +93,60 @@ api.storage.onChanged.addListener((ch, area) => {
 });
 
 // ---------- dicționare ----------
+// o singură conexiune IndexedDB reutilizată (înainte se deschidea una nouă la fiecare căutare de dicționar și nu se închidea niciodată)
+let idbConn = null;
 const idb = () =>
-  new Promise((res, rej) => {
+  (idbConn ||= new Promise((res, rej) => {
     const r = indexedDB.open('erata', 1);
     r.onupgradeneeded = () => r.result.createObjectStore('dicts', { keyPath: 'name' });
-    r.onsuccess = () => res(r.result);
-    r.onerror = () => rej(r.error);
-  });
+    r.onsuccess = () => {
+      const db = r.result;
+      db.onversionchange = () => {
+        db.close();
+        idbConn = null;
+      };
+      db.onclose = () => (idbConn = null);
+      res(db);
+    };
+    r.onerror = () => {
+      idbConn = null;
+      rej(r.error);
+    };
+  }));
 const idbGet = async (name) => {
-  const db = await idb();
+  let db;
+  try {
+    db = await idb(); // IndexedDB indisponibil (mod privat etc.): se folosește dicționarul livrat, nu eșuează limba
+  } catch {
+    return null;
+  }
   return new Promise((res) => {
-    const q = db.transaction('dicts').objectStore('dicts').get(name);
-    q.onsuccess = () => res(q.result || null);
-    q.onerror = () => res(null);
+    try {
+      const q = db.transaction('dicts').objectStore('dicts').get(name);
+      q.onsuccess = () => res(q.result || null);
+      q.onerror = () => res(null);
+    } catch {
+      idbConn = null; // conexiune închisă între timp: următoarea căutare redeschide
+      res(null);
+    }
   });
 };
 const idbAll = async () => {
-  const db = await idb();
+  let db;
+  try {
+    db = await idb();
+  } catch {
+    return [];
+  }
   return new Promise((res) => {
-    const q = db.transaction('dicts').objectStore('dicts').getAllKeys();
-    q.onsuccess = () => res(q.result || []);
-    q.onerror = () => res([]);
+    try {
+      const q = db.transaction('dicts').objectStore('dicts').getAllKeys();
+      q.onsuccess = () => res(q.result || []);
+      q.onerror = () => res([]);
+    } catch {
+      idbConn = null;
+      res([]);
+    }
   });
 };
 
@@ -131,7 +171,9 @@ const engine = new Erata({
 
 async function refreshCustomLangs() {
   const keys = await idbAll();
-  engine.extraLangs = new Set(keys.filter((k) => !LANGUAGES[k] && k !== 'en-GB'));
+  const known = new Set(Object.values(LANGUAGES).flatMap((d) => d.dicts));
+  engine.importedDicts = new Set(keys);
+  engine.extraLangs = new Set(keys.filter((k) => !known.has(k) && !Object.hasOwn(LANGUAGES, k)));
 }
 
 // ---------- LLM local (opțional) ----------
@@ -165,9 +207,18 @@ function engineOpts(extra = {}) {
   return { ...DEFAULT_OPTS, ...settings, ...extra };
 }
 
+/** Cel mult 80 000 de caractere, fără a tăia o pereche surogat în două. */
+function clip(text) {
+  if (typeof text !== 'string') return '';
+  if (text.length <= 80000) return text;
+  const hi = text.charCodeAt(79999);
+  return text.slice(0, hi >= 0xd800 && hi <= 0xdbff ? 79999 : 80000);
+}
+
 const handlers = {
   async getSettings() {
-    return { settings, languages: [...Object.entries(LANGUAGES).map(([code, v]) => ({ code, name: v.name })), ...[...engine.extraLangs].map((c) => ({ code: c, name: c }))] };
+    // fiecare limbă cu starea ei: status = 'bundled' | 'imported' | 'none'; quality = 'full' | 'wordlist' | null
+    return { settings, languages: engine.languages(), dictMeta };
   },
   async setSettings({ patch }) {
     settings = merge(settings, patch);
@@ -176,8 +227,7 @@ const handlers = {
     return { ok: true };
   },
   async check({ text, lang }) {
-    const t = text.length > 80000 ? text.slice(0, 80000) : text;
-    return engine.check(t, engineOpts(lang ? { lang } : {}));
+    return engine.check(clip(text), engineOpts(lang ? { lang } : {}));
   },
   async suggest({ word, lang, context }) {
     return engine.suggest(word, engineOpts({ lang: lang || settings.lang, context }));
@@ -214,6 +264,14 @@ const handlers = {
     engine.invalidate();
     await refreshCustomLangs();
     return { ok: true };
+  },
+  /** Dicționarele aflate acum în memorie (se încarcă leneș, la prima folosire a limbii; cel mult 4, LRU). */
+  async dictStatus() {
+    return { loaded: engine.loadedDicts(), languages: engine.languages() };
+  },
+  async unloadDicts({ lang }) {
+    engine.unload(typeof lang === 'string' ? lang : undefined);
+    return { loaded: engine.loadedDicts() };
   },
   async rewrite({ text, lang }) {
     return { text: await rewrite(text, lang) };
