@@ -1,7 +1,7 @@
 // Script de conținut ERATA: detectează câmpurile de text, trimite textul către motorul local
 // (fundalul extensiei) și desenează sublinierile într-un strat separat, fără a modifica DOM-ul paginii
 // (singura adăugare este elementul <erata-ui>, mutat în <dialog>/popover doar când câmpul e în „top layer”).
-import { t as tr, guessUiLang, uiDir } from './ui-strings.js';
+import { t as tr, guessUiLang, uiDir, UI_LANGS } from './ui-strings.js';
 
 const api = globalThis.browser ?? globalThis.chrome;
 if (!window.__erataLoaded) {
@@ -100,9 +100,9 @@ function boot() {
     .card .dot{width:8px;height:8px;border-radius:50%}
     .dot.c-spelling{background:var(--c-spelling)}.dot.c-grammar{background:var(--c-grammar)}.dot.c-punctuation{background:var(--c-punctuation)}.dot.c-typography{background:var(--c-typography)}.dot.c-style{background:var(--c-style)}
     .lab.c-spelling{color:var(--c-spelling)}.lab.c-grammar{color:var(--c-grammar)}.lab.c-punctuation{color:var(--c-punctuation)}.lab.c-typography{color:var(--c-typography)}.lab.c-style{color:var(--c-style)}
-    .card .msg{margin:2px 0 8px}
+    .card .msg{margin:2px 0 8px;overflow-wrap:anywhere}
     .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-    button.chip{background:#eef4ff;color:#1849a9;border:1px solid #b2ccff;border-radius:6px;padding:3px 9px;font-size:13px;cursor:pointer}
+    button.chip{background:#eef4ff;color:#1849a9;border:1px solid #b2ccff;border-radius:6px;padding:3px 9px;font-size:13px;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:start}
     button.chip:hover{background:#d1e0ff}
     button.act{background:none;border:0;color:#475467;font-size:12px;padding:2px 4px;cursor:pointer;text-decoration:underline}
     button.act:hover{color:#101828}
@@ -226,7 +226,7 @@ function boot() {
       if (!r?.ok) return false;
       S = r.settings;
       langs = r.languages;
-      ui = S.ui || ui;
+      ui = typeof S.ui === 'string' && Object.hasOwn(UI_LANGS, S.ui) ? S.ui : ui;
       hostDisabled = !S.enabled || S.disabledSites.includes(location.hostname);
       if (hostDisabled) detachAll();
       else if (active) schedule(active, 0);
@@ -266,19 +266,26 @@ function boot() {
   // Semnale reale pentru câmpuri care NU se corectează (nu „orice nume care conține user/email/pass…”):
   // type, autocomplete (token standard), inputmode și nume/id doar când sunt cuvinte întregi (nu subșiruri).
   const AC_SKIP = /^(cc-|tel|one-time-code$|current-password$|new-password$|username$|email$|postal-code$|street-address$|address-line\d$|address-level\d$|country|bday|name$|given-name$|additional-name$|family-name$|honorific-|nickname$|organization|url$|photo$|impp$|sex$|language$|transaction-)/;
-  const SECRET = new Set('password passwd passwort pwd pass passcode passphrase pin otp totp mfa cvv cvc csc iban ssn cnp captcha secret token apikey card cc'.split(' '));
+  const SECRET = new Set(
+    ('password passwd passwort pwd pass passcode passphrase pin otp totp mfa cvv cvc csc iban ssn cnp captcha secret token apikey card cc cardnumber ccnumber cardno creditcard securitycode verificationcode verification code otpcode smscode authcode twofactor 2fa onetimecode ' +
+      'parola contrasena motdepasse mdp kennwort senha haslo heslo jelszo lozinka salasana losenord codice').split(' ')
+  );
   const IDENT = new Set('user username usr login email mail uid userid account phone tel mobile zip postcode postal'.split(' '));
-  const NEUTRAL = new Set('new confirm confirmation current old repeat retype re verify your my the input field txt text box value val code number no num nr id name form data address new1 new2 1 2 3 field1 field2'.split(' '));
+  const NEUTRAL = new Set('new confirm confirmation current old repeat retype re verify your my the input field txt text box value val code number no num nr id name form data address new1 new2 1 2 3 field1 field2 enter please type insert'.split(' '));
+  // fără diacritice (parolă → parola, contraseña → contrasena): același cuvânt, indiferent de scriere
   const tokens = (s) =>
     String(s || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
       .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
       .toLowerCase()
       .split(/[^a-z0-9]+/)
       .filter(Boolean);
   function sensitiveName(s) {
     const tk = tokens(s);
-    if (!tk.length) return false;
+    if (!tk.length || tk.length > 4) return false; // propoziții/etichete lungi nu sunt nume de câmp
     const rest = (set) => tk.every((x) => set.has(x) || NEUTRAL.has(x) || /^\d+$/.test(x));
+    if (SECRET.has(tk.join(''))) return true; // expresii: „mot de passe”, „credit card”, „security code”, „one time code”
     if (tk.some((x) => SECRET.has(x)) && tk.every((x) => SECRET.has(x) || NEUTRAL.has(x) || /^\d+$/.test(x))) return true;
     if (tk.some((x) => IDENT.has(x)) && rest(IDENT)) return true;
     return false;
@@ -289,12 +296,21 @@ function boot() {
       const ty = (el.getAttribute('type') || 'text').toLowerCase();
       if (ty === 'password') secret.add(el);
       if (secret.has(el) || !['text', 'search', ''].includes(ty)) return false;
+      if (/^(numeric|decimal|tel|email|url)$/i.test(el.getAttribute('inputmode') || '')) return false;
+      if (sensitiveName(el.getAttribute('name')) || sensitiveName(el.id) || sensitiveName(el.getAttribute('aria-label')) || sensitiveName(el.getAttribute('placeholder'))) return false;
+      const ml = el.maxLength; // câmpuri scurte (PIN, cod poștal, OTP): identificatori, nu proză
+      if (ml > 0 && ml <= 8) return false;
+    }
+    if (el.matches?.('input,textarea')) {
       const ac = (el.getAttribute('autocomplete') || '').toLowerCase().split(/\s+/).filter(Boolean);
       if (ac.length && AC_SKIP.test(ac[ac.length - 1])) return false;
-      if (/^(numeric|decimal|tel|email|url)$/i.test(el.getAttribute('inputmode') || '')) return false;
-      if (sensitiveName(el.getAttribute('name')) || sensitiveName(el.id)) return false;
     }
-    if (el.readOnly || el.disabled) return false;
+    if (el.readOnly || el.disabled || el.getAttribute?.('aria-readonly') === 'true' || el.getAttribute?.('aria-disabled') === 'true') return false;
+    try {
+      // câmp mascat prin CSS (-webkit-text-security): parolă „deghizată” în type=text
+      const ts = getComputedStyle(el).webkitTextSecurity;
+      if (ts && ts !== 'none') return false;
+    } catch {}
     // „hideNative” setează noi înșine spellcheck=false: pentru verificare contează valoarea originală a paginii
     const sp = st && st.spell !== undefined ? st.spell : el.getAttribute?.('spellcheck');
     if (sp === 'false' && !el.matches?.('[contenteditable]')) return false;
@@ -314,13 +330,17 @@ function boot() {
     }
     if (!st) {
       if (!eligible(el)) return null;
-      st = { el, kind: kindOf(el), text: '', matches: [], version: 0, timer: 0, ignored: new Set(), lang: null, stats: null, geo: null, map: null, dirty: true, busy: false, langOverride: null, composing: false, sel: null, mo: null, spell: undefined };
+      st = { el, kind: kindOf(el), text: '', matches: [], version: 0, timer: 0, ignored: new Set(), lang: null, stats: null, geo: null, map: null, dirty: true, busy: false, langOverride: null, composing: false, sel: null, mo: null, moT: 0, spell: undefined };
       if (S.hideNative && st.kind === 'text') {
         st.spell = el.getAttribute('spellcheck'); // valoarea atributului înainte (null = absent), pentru restaurare exactă
         el.spellcheck = false;
       }
       if (st.kind === 'ce') {
-        st.mo = new MutationObserver(() => (st.dirty = true));
+        // editoarele care gestionează singure „beforeinput” (Draft/Lexical/Slate) nu emit niciun „input”: mutațiile DOM declanșează reverificarea
+        st.mo = new MutationObserver(() => {
+          st.dirty = true;
+          if (!st.moT) st.moT = setTimeout(() => ((st.moT = 0), domChanged(st)), 150);
+        });
         st.mo.observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['contenteditable'] });
       }
       states.set(el, st);
@@ -336,8 +356,17 @@ function boot() {
     else st.el.setAttribute('spellcheck', st.spell);
     st.spell = undefined;
   }
+  function domChanged(st) {
+    if (dead || states.get(st.el) !== st || st.composing || (active !== st && focusedSt !== st)) return;
+    if (getText(st) === st.text) return; // „input” a reconciliat deja (sau mutație fără efect asupra textului)
+    reconcile(st);
+    if (cardSt === st) closeCard();
+    if (active === st) requestRender();
+    schedule(st, st.text.length > 20000 ? 1200 : 450);
+  }
   function detach(st) {
     clearTimeout(st.timer);
+    clearTimeout(st.moT);
     st.mo?.disconnect();
     st.mo = null;
     restoreSpell(st);
@@ -391,7 +420,7 @@ function boot() {
       if (dead || !active || document.visibilityState === 'hidden') return;
       const r = active.el.getBoundingClientRect();
       const key = `${r.left | 0}|${r.top | 0}|${r.width | 0}|${r.height | 0}`;
-      const stale = active.kind === 'text' && active.el.value.length !== active.text.length;
+      const stale = active.kind === 'text' && active.el.value !== active.text; // și înlocuiri de aceeași lungime făcute de pagină fără evenimente
       if (key !== lastKey || stale) {
         lastKey = key;
         if (stale && !active.composing) {
@@ -461,12 +490,29 @@ function boot() {
         if (cardSt === st) closeCard(); // decalajele s-au schimbat: cardul ar aplica pe poziții vechi
         reconcile(st);
         if (active !== st) setActive(st);
-        render();
+        if (st.text.length > BIG_LIVE) deferRender();
+        else render();
         if (!st.composing) schedule(st, st.text.length > 20000 ? 1200 : 450);
       } else if (el) attach(el);
     },
     true
   );
+  // câmpuri mari: recalcularea geometriei (aranjarea întregului text în oglindă) costă zeci de ms la fiecare tastă;
+  // cât timp se tastează, stratul de sublinieri se ascunde și se redesenează o singură dată, la pauză
+  const BIG_LIVE = 12000;
+  let quiet = 0;
+  let quietT = 0;
+  function deferRender() {
+    quiet = performance.now() + 220;
+    layer.style.visibility = 'hidden';
+    hits = [];
+    clearTimeout(quietT);
+    quietT = setTimeout(() => {
+      quiet = 0;
+      layer.style.visibility = '';
+      render();
+    }, 230);
+  }
   /** Mută sublinierile existente după editare: păstrează ce e înaintea/după zona modificată. */
   function reconcile(st) {
     const oldT = st.text;
@@ -509,7 +555,21 @@ function boot() {
     },
     true
   );
-  on(window, 'scroll', () => requestRender(), { capture: true, passive: true });
+  // derularea unui container străin de câmpul activ (carusel, listă) nu mută sublinierile: nu redesenăm
+  const inChain = (top, n) => {
+    for (let i = 0; n && i < 80; n = composedParent(n), i++) if (n === top) return true;
+    return false;
+  };
+  on(
+    window,
+    'scroll',
+    (e) => {
+      const t = e.target;
+      if (active && t && t.nodeType === 1 && t !== active.el && !inChain(t, active.el)) return;
+      requestRender();
+    },
+    { capture: true, passive: true }
+  );
   on(window, 'resize', () => requestRender(), { passive: true });
   try {
     on(window.visualViewport, 'resize', () => requestRender(), { passive: true });
@@ -551,9 +611,18 @@ function boot() {
   }
   function rangeFor(map, a, b) {
     if (!map) return null;
+    const segs = map.segs;
+    // segmentele sunt ordonate și disjuncte: căutare binară (la 20 000 de potriviri într-un câmp de 1 MB, scanarea liniară costa ~1 s pe cadru)
     const find = (pos, end) => {
-      for (const s of map.segs) if (pos >= s.start && (end ? pos <= s.end : pos < s.end)) return [s.node, pos - s.start];
-      return null;
+      let lo = 0;
+      let hi = segs.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (end ? segs[mid].end >= pos : segs[mid].end > pos) hi = mid;
+        else lo = mid + 1;
+      }
+      const s = segs[lo];
+      return s && s.start <= pos ? [s.node, pos - s.start] : null;
     };
     const s = find(a, false) || find(a, true);
     const e = find(b, true);
@@ -873,7 +942,12 @@ function boot() {
       spans.push([i, sp]);
       pos = m.o + m.l;
     }
-    mirror.append('​'); // textul de după ultima problemă nu influențează poziția celor dinainte
+    // restul paragrafului (până la 2000 de caractere) rămâne în oglindă: cuvântul care conține ultima problemă se rupe la rând
+    // după întregul lui text („scoala.” e un singur cuvânt, nu „scoala” + „.”), iar ordinea bidi depinde de ce urmează;
+    // restul documentului nu influențează poziția cuvintelor dinainte
+    const nl = st.text.indexOf('\n', pos);
+    mirror.append(st.text.slice(pos, Math.min(nl < 0 ? st.text.length : nl, pos + 2000)));
+    mirror.append('​');
     const mr = mirror.getBoundingClientRect();
     geo.items = spans.map(([i, sp]) => ({
       mi: i,
@@ -885,14 +959,40 @@ function boot() {
     return geo;
   }
 
-  function ceItems(st) {
+  /** Intervalul de text (în coordonate text) aflat în zona vizibilă a câmpului; null când nu se poate afla (atunci se iau toate potrivirile). */
+  function visibleSpan(st, map, vis) {
+    try {
+      const at = (x, y) => {
+        if (document.caretPositionFromPoint) {
+          const p = document.caretPositionFromPoint(x, y);
+          return p && [p.offsetNode, p.offset];
+        }
+        const r = document.caretRangeFromPoint?.(x, y);
+        return r && [r.startContainer, r.startOffset];
+      };
+      const a = at(vis.l + 2, vis.t + 2);
+      const b = at(vis.r - 2, vis.b - 2);
+      if (!a || !b || !st.el.contains(a[0]) || !st.el.contains(b[0])) return null;
+      const lo = offsetOf(map, a[0], a[1]);
+      const hi = offsetOf(map, b[0], b[1]);
+      return lo == null || hi == null ? null : [Math.min(lo, hi) - 3000, Math.max(lo, hi) + 3000];
+    } catch {
+      return null;
+    }
+  }
+  function ceItems(st, vis) {
     // validare: textul curent al DOM-ului trebuie să corespundă cu cel verificat
     const map = freshMap(st);
     if (map.text !== st.text) return null;
-    return st.matches.map((m, i) => {
+    // doar potrivirile din zona vizibilă primesc dreptunghiuri (nu și cele 20 000 din restul documentului)
+    const span = st.matches.length > 60 && vis ? visibleSpan(st, map, vis) : null;
+    const out = [];
+    st.matches.forEach((m, i) => {
+      if (span && (m.o + m.l < span[0] || m.o > span[1])) return;
       const r = rangeFor(map, m.o, m.o + m.l);
-      return { mi: i, rects: r ? [...r.getClientRects()].map((c) => ({ x: c.left, y: c.top, w: c.width, h: c.height })) : [] };
+      out.push({ mi: i, rects: r ? [...r.getClientRects()].map((c) => ({ x: c.left, y: c.top, w: c.width, h: c.height })) : [] });
     });
+    return out;
   }
 
   const bbox = (pts) => {
@@ -904,6 +1004,7 @@ function boot() {
 
   function render() {
     if (dead) return;
+    if (quiet && performance.now() < quiet) return; // câmp mare în curs de tastare: redesenarea vine la pauză
     mount();
     calib();
     const st = active;
@@ -959,7 +1060,7 @@ function boot() {
         }
       } else if (!M.rot && !M.bad) {
         const vertical = isVertical(getComputedStyle(st.el));
-        const items = ceItems(st) || [];
+        const items = ceItems(st, vis) || [];
         for (const it of items) {
           const m = st.matches[it.mi];
           for (const r of it.rects) {
@@ -1042,7 +1143,8 @@ function boot() {
         f[n].focus();
         e.preventDefault();
       } else if (/^Arrow(Left|Right|Up|Down)$/.test(e.key) && shadow.activeElement?.tagName === 'BUTTON') {
-        const back = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
+        // în interfața RTL (idiș) „înapoi” vizual e săgeata dreapta: ordinea butoanelor e inversată
+        const back = e.key === 'ArrowUp' || e.key === (node.dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft');
         f[back ? (i <= 0 ? f.length - 1 : i - 1) : i === f.length - 1 ? 0 : i + 1].focus();
         e.preventDefault();
       }
@@ -1238,6 +1340,7 @@ function boot() {
     const addChip = (txt, show = txt) => {
       const b = el('button', 'chip', show === '' ? '⌫' : show.replace(/ /g, '·').replace(/ | /g, '␣'));
       b.type = 'button';
+      b.dir = 'auto'; // sugestia e în limba textului (poate fi RTL într-o interfață LTR și invers)
       const label = txt === '' ? T('remove') : txt;
       b.title = label;
       b.setAttribute('aria-label', label);
@@ -1368,7 +1471,11 @@ function boot() {
     lrow.append(el('span', '', T('language')));
     const sel = el('select');
     sel.append(new Option(`${T('auto')}${st.lang ? ' (' + st.lang + ')' : ''}`, 'auto'));
-    for (const l of langs) sel.append(new Option(l.name, l.code));
+    for (const l of langs) {
+      const o = new Option(l.name, l.code);
+      o.lang = l.code;
+      sel.append(o);
+    }
     sel.value = st.langOverride || 'auto';
     sel.addEventListener('change', () => {
       st.langOverride = sel.value;
@@ -1409,12 +1516,25 @@ function boot() {
   }
 
   // ---------- aplicare corecții ----------
+  /**
+   * „beforeinput” (anulabil) înaintea editării: Chrome nu-l emite pentru execCommand, iar editoarele care își țin singure starea
+   * (Draft, Slate, Lexical) îl folosesc ca să aplice modificarea în modelul lor. Dacă pagina îl anulează, a preluat ea editarea
+   * (sau a refuzat-o, ex. mască de intrare): nu mai modificăm DOM-ul pe lângă ea.
+   */
+  const pageTakesOver = (el_, rep) => {
+    try {
+      return !el_.dispatchEvent(new InputEvent('beforeinput', { bubbles: true, cancelable: true, composed: true, inputType: 'insertReplacementText', data: rep }));
+    } catch {
+      return false;
+    }
+  };
   function replaceRange(st, off, len, rep) {
     const el_ = st.el;
     let ok = false;
     if (st.kind === 'text') {
       el_.focus({ preventScroll: true });
       el_.setSelectionRange(off, off + len);
+      if (pageTakesOver(el_, rep)) return;
       try {
         ok = document.execCommand('insertText', false, rep); // păstrează istoricul nativ de undo
       } catch {}
@@ -1432,6 +1552,10 @@ function boot() {
     const sel = getSelection();
     sel.removeAllRanges();
     sel.addRange(r);
+    if (pageTakesOver(el_, rep)) {
+      st.dirty = true;
+      return;
+    }
     try {
       ok = document.execCommand('insertText', false, rep);
     } catch {}
@@ -1573,8 +1697,10 @@ function boot() {
     cancelAnimationFrame(raf);
     clearTimeout(cardTimer);
     clearTimeout(closeTimer);
+    clearTimeout(quietT);
     for (const s of states.values()) {
       clearTimeout(s.timer);
+      clearTimeout(s.moT);
       s.mo?.disconnect();
       restoreSpell(s);
     }

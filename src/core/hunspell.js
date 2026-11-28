@@ -177,6 +177,8 @@ export class Hunspell {
     this.compoundSyllable = null;
     this.compoundPatterns = [];
     this.compoundDup = false;
+    this.checkSharps = false; // CHECKSHARPS: în cuvintele scrise cu majuscule „SS” poate fi „ß” (STRASSE → Straße)
+    this.compoundTriple = false; // CHECKCOMPOUNDTRIPLE: nu se acceptă compuse cu trei litere identice la îmbinare
     this.unsupported = [];
     this.warnings = [];
     this.flagMode = 'ascii';
@@ -294,7 +296,9 @@ export class Hunspell {
       else if (k === 'CHECKCOMPOUNDDUP') this.compoundDup = true;
       else if (k === 'CHECKCOMPOUNDPATTERN') {
         if (t.length >= 3 && this.compoundPatterns.length < 500) this.compoundPatterns.push([t[1].split('/')[0], t[2].split('/')[0]]);
-      } else if (k === 'COMPOUNDRULE' || k === 'CHECKCOMPOUNDREP' || k === 'CHECKCOMPOUNDTRIPLE' || k === 'CHECKCOMPOUNDCASE' || k === 'CHECKSHARPS' || k === 'AM' || k === 'COMPLEXPREFIXES' || k === 'OCONV') {
+      } else if (k === 'CHECKSHARPS') this.checkSharps = true;
+      else if (k === 'CHECKCOMPOUNDTRIPLE') this.compoundTriple = true;
+      else if (k === 'COMPOUNDRULE' || k === 'CHECKCOMPOUNDREP' || k === 'CHECKCOMPOUNDCASE' || k === 'AM' || k === 'COMPLEXPREFIXES' || k === 'OCONV') {
         // recunoscute, dar neimplementate (vezi docs/raport): se rețin pentru diagnostic
         if (!this.unsupported.includes(k)) this.unsupported.push(k);
       } else if (NAMED[k] && t[1]) this.flag[NAMED[k]] = this._id(parseFlags(t[1], this.flagMode)[0]);
@@ -575,7 +579,31 @@ export class Hunspell {
     const lower = this._lc(w);
     if (shape === 'title') return this._stem(w, false) || this._stem(lower, true) || (this._greek && this._greekUpper(lower, true));
     // upper
-    return this._stem(w, false) || this._stem(title(lower, loc), true) || this._stem(lower, true) || (this._greek && this._greekUpper(lower, false));
+    return this._stem(w, false) || this._stem(title(lower, loc), true) || this._stem(lower, true) || (this._greek && this._greekUpper(lower, false)) || (this.checkSharps && this._sharps(lower));
+  }
+
+  /** CHECKSHARPS: variantele lui „strasse” (din STRASSE) cu fiecare combinație „ss” → „ß” (cel mult 5 apariții). */
+  _sharpVariants(lower) {
+    const idx = [];
+    for (let i = lower.indexOf('ss'); i >= 0 && idx.length < 5; i = lower.indexOf('ss', i + 2)) idx.push(i);
+    const n = idx.length;
+    const out = [];
+    for (let mask = 1; mask < 1 << n; mask++) {
+      let v = '';
+      let last = 0;
+      for (let k = 0; k < n; k++) {
+        if (!(mask & (1 << k))) continue;
+        v += lower.slice(last, idx[k]) + 'ß';
+        last = idx[k] + 2;
+      }
+      out.push(v + lower.slice(last));
+    }
+    return out;
+  }
+
+  _sharps(lower) {
+    for (const v of this._sharpVariants(lower)) if (this._stem(v, true) || this._stem(title(v, this.loc), true)) return true;
+    return false;
   }
 
   /**
@@ -645,7 +673,12 @@ export class Hunspell {
       }
     }
     const pats = this.compoundPatterns;
+    const triple = this.compoundTriple;
     const badJoin = (left, rest) => {
+      if (triple && left.length >= 2 && rest.length >= 2) {
+        const l1 = left[left.length - 1];
+        if ((left[left.length - 2] === l1 && rest[0] === l1) || (rest[0] === l1 && rest[1] === l1)) return true;
+      }
       for (const [a, b] of pats) if (left.endsWith(a) && rest.startsWith(b)) return true;
       return false;
     };
@@ -670,7 +703,7 @@ export class Hunspell {
       if (count + 2 <= maxParts) {
         for (let i = min; i <= rest.length - min; i++) {
           const head = rest.slice(0, i);
-          if (pats.length && badJoin(head, rest.slice(i))) continue;
+          if ((pats.length || triple) && badJoin(head, rest.slice(i))) continue;
           const r = part(head, count === 0 ? 'b' : 'm');
           // prima parte găsită doar cu majusculă (substantiv german): compusul trebuie scris cu majusculă
           if (r && (r === 1 || count > 0 || capOk) && rec(pos + i, count + 1, head)) return true;
@@ -718,7 +751,13 @@ export class Hunspell {
     }
     const lw = this._lc(w);
     const first = String.fromCodePoint(w.codePointAt(0));
-    return this._compound(lw, first !== this._lc(first));
+    const capOk = first !== this._lc(first);
+    if (this._compound(lw, capOk)) return true;
+    // CHECKSHARPS: compuse scrise cu majuscule (STRASSENBAHN, FUSSBALL)
+    if (this.checkSharps && lw.includes('ss') && w === w.toUpperCase() && w.length <= 40) {
+      for (const v of this._sharpVariants(lw)) if (this._compound(v, true)) return true;
+    }
+    return false;
   }
 
   // ---------- Sugestii ----------

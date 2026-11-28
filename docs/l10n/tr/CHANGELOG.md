@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · **Türkçe** · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Sürüm: 0.5.0 · Son güncelleme: 28 Kasım 2026
+Sürüm: 0.5.1 · Son güncelleme: 28 Kasım 2026
+
+## 0.5.1 — 2026-11-28
+### Değiştirildi
+- **Güvenlik denetimi.** Sayfa betiği ile arka plan betiği arasındaki mesajlaşma kısıtlandı; bir içerik güvenliği ilkesi eklenti sayfalarını kilitler (uzak betik, çerçeve veya veri yok); isteğe bağlı yerel modelle yeniden yazma yalnızca `localhost` / `127.0.0.1` üzerindeki düz http adreslerini, kimlik bilgisi olmadan kabul eder ve yönlendirmeleri reddeder; derleme yeniden üretilebilirdir ve başka herhangi bir ağ çağrısı, eval veya HTML enjeksiyonunda başarısız olur; `LICENSE` ve `NOTICE` pakete dahildir; CI eylemleri commit SHA’larına sabitlenmiştir.
+- **Sözlük lisansları.** Her sözlük için lisans bildirimleri sunulur; Bulgarca artık GPL-2.0 altında dağıtılır (sabitlenen kaynak sürümü yalnızca bu metni içerir; üçlü lisans yalnızca npm üst verisiyle doğrulanır) ve “yalnızca GPL” listesine girer; Hırvatça için README, LGPL sürümünün kaynakta belirtilmediğini not eder.
+
+### Düzeltildi
+- **Belgeler, çeviriler ve site:** Safari kurulum komutu (`dist/safari`), karşılaştırmalardaki eski veya doğrulanmamış iddialar, boyutlar ve sürümler, bir gereksinim satırı, arayüz ve README’lerde karışık alfabe ve terim düzeltmeleri, gerçek izinlerle uyumlu gizlilik metni, sitenin meta etiketleri, sağdan sola düzen ve küçük ekranlarda taşma.
+- Motor ve eklenti denetimlerinden çeşitli düzeltmeler.
 
 ## 0.5.0 — 2026-11-28
 ### Eklendi
 - **27 dil**: Esperanto ve Latince, 0.4.0 sürümündeki 25 dile katılıyor (arayüz, README, tanıtım sayfası, kural paketleri, sözlükler). Çevirileri, ana dili konuşanlar tarafından henüz gözden geçirilmemiş makine çevirileridir (en düşük güven: Latince, ayrıca rue, rmy, crh, yi; orta: hy, sq).
-- **27 dilin tümü için pakete dahil Hunspell sözlükleri** (30 sözlük dosyası: en-GB, pt-PT ve Latin alfabeli Sırpça varyanttır). Önceden yalnızca ro, en, fr, es ve pt pakete dahildi. Her sözlük kendi lisansını korur; lisans, sürüm, kaynak tarihi ve SHA-256 ile birlikte `dict/LICENSES.md` ve `dict/meta.json` dosyalarında listelenir; birkaçı yalnızca GPL'dir (de, it, cs, mk, eo, la, sq, yi, crh) ve MIT altında değil, GPL altında dağıtılır.
+- **27 dilin tümü için pakete dahil Hunspell sözlükleri** (30 sözlük dosyası: en-GB, pt-PT ve Latin alfabeli Sırpça varyanttır). Önceden yalnızca ro, en, fr, es ve pt pakete dahildi. Her sözlük kendi lisansını korur; lisans, sürüm, kaynak tarihi ve SHA-256 ile birlikte `dict/LICENSES.md` ve `dict/meta.json` dosyalarında listelenir; birkaçı yalnızca GPL'dir (de, it, cs, bg, mk, eo, la, sq, yi, crh) ve MIT altında değil, GPL altında dağıtılır.
 - Kırım Tatarcası, Rusinca ve Romanice için proje tarafından özgür kaynaklardan oluşturulan **kısmi sözcük listeleri** (aynı alandaki metnin yaklaşık %92–94'ü, teknik metnin %44–67'si kapsanır). Bunlarla yazım denetimi **varsayılan olarak kapalıdır**; bir seçenek onu açar ve yalnızca gösterişsiz ipuçları gösterir.
 - 27 dilin tümü için kendi kural paketleri (yaklaşık 270 dile özgü kural nesnesi, ayrıca 12 ortak ve 2 üslup denetimi); Almanca ve İtalyanca paketleri bir avuç kuraldan 13 ve 11 kurala çıktı. Kayıt defteri `npm run rules` ile üretilir.
 - Dosya çiftine ek olarak, tam olarak bir `.aff` ve bir `.dic` içeren **ZIP'ten sözlük içe aktarma** (`.zip`, `.oxt`, `.xpi`); minimal yerleşik bir ZIP okuyucuyla okunur, diske hiçbir şey yazılmaz.

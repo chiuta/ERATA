@@ -2,7 +2,7 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Versiune: 0.5.0 · Ultima actualizare: 28 noiembrie 2026
+Versiune: 0.5.1 · Ultima actualizare: 28 noiembrie 2026
 
 ERATA este o extensie de browser care verifică ortografia, gramatica, punctuația și tipografia **integral pe dispozitivul dvs.** Fără cont, fără server, fără telemetrie: textul nu părăsește niciodată calculatorul. Este scrisă clean-room (vezi [CLEANROOM.md](CLEANROOM.md)) și publicată sub licență MIT.
 
@@ -55,7 +55,7 @@ Din 0.5.0 fiecare dintre cele 27 de limbi are dicționar inclus, dar calitatea, 
 | Русский (ru) | inclus | 1.0.9 | 2026-08-19 | MPL-2.0 | complet | 15 |
 | Српски (sr) | inclus | 2019-04 | 2019-04-20 | MPL-2.0 | complet | 13 |
 | Slovenčina (sk) | inclus | 2.4.8 | 2024-09-13 | MPL-1.1 | complet | 11 |
-| Български (bg) | inclus | 4.x | 2018-06-29 | MPL-1.1 | complet | 14 |
+| Български (bg) | inclus | 4.x | 2018-06-29 | GPL-2.0 | complet | 14 |
 | Hrvatski (hr) | inclus | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | complet | 12 |
 | Ελληνικά (el) | inclus | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | complet | 12 |
 | ייִדיש (yi) | inclus | 9f537e5 | 2017-05-11 | GPL-3.0 | complet | 6 |
@@ -70,7 +70,7 @@ Din 0.5.0 fiecare dintre cele 27 de limbi are dicționar inclus, dar calitatea, 
 | Latina (la) | inclus | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | complet | 5 |
 
 - **Calitate.** *Complet* înseamnă un dicționar Hunspell veritabil. *Listă de cuvinte* (crh, rmy, rue) este o listă parțială construită de acest proiect din surse libere: acoperă cam 92–94% din textul din același domeniu, dar doar 44–67% din textul tehnic. Ortografia cu aceste trei este **dezactivată implicit**; dacă o activați în opțiuni, apar doar indicii discrete, cu mai multe alarme false.
-- **Licențe.** Dicționarele sunt date ale unor terți, sub propriile licențe, nu sub MIT. Mai multe sunt doar GPL (de, it, cs, mk, eo, la, sq, yi, crh) și sunt livrate sub GPL, nemodificate în afară de transcodarea în UTF-8; unde se oferă mai multe licențe, coloana arată pe cea sub care ERATA le redistribuie. Detalii: [dict/LICENSES.md](dict/LICENSES.md).
+- **Licențe.** Dicționarele sunt date ale unor terți, sub propriile licențe, nu sub MIT. Mai multe sunt doar GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) și sunt livrate sub GPL, nemodificate în afară de transcodarea în UTF-8; unde se oferă mai multe licențe, coloana arată pe cea sub care ERATA le redistribuie. Detalii: [dict/LICENSES.md](dict/LICENSES.md). Pentru hr, fișierul din amonte spune doar „LGPL/SISSL”, deci versiunea LGPL (2.1) nu este specificată acolo.
 - **Reguli.** Fiecare limbă primește și 12 reguli comune și 2 verificări de stil. Numerele reprezintă obiecte-regulă (multe grupează mai multe tipare) și nu spun nimic despre corectitudine; româna este cea mai dezvoltată, iar en, es, pt, fr, la și rmy au doar câteva.
 - Orice alt dicționar Hunspell poate fi importat ca pereche `.aff` + `.dic` sau ca pachet ZIP/`.oxt`/`.xpi` cu o singură pereche; detectorul de limbă le cunoaște doar pe cele 27 de mai sus. Cel mult patru dicționare rămân în memorie (LRU); pachetul arhivat are cam 37 MB.
 
@@ -85,9 +85,10 @@ Deocamdată ERATA se construiește din sursă.
 ```bash
 npm i && npm run dicts && npm run build
 ```
+- **Cerințe:** browsere bazate pe Chromium (Chrome, Edge, Opera) versiunea 120 sau mai nouă; Firefox 142 sau mai nou; Safari 17 sau mai nou (netestat).
 - **Chrome / Edge / Opera:** `chrome://extensions` → Mod dezvoltator → „Încarcă extensia despachetată” → `dist/chrome`.
 - **Firefox:** `about:debugging` → „Încarcă un supliment temporar” → `dist/firefox/manifest.json`.
-- **Safari (prin Xcode, doar macOS):** `xcrun safari-web-extension-converter dist/chrome`, apoi construiți și rulați proiectul Xcode generat. Varianta Safari **nu a fost testată** de autor; vezi [docs/SAFARI.md](docs/SAFARI.md).
+- **Safari (prin Xcode, doar macOS):** `xcrun safari-web-extension-converter dist/safari`, apoi construiți și rulați proiectul Xcode generat. Varianta Safari **nu a fost testată** de autor; vezi [docs/SAFARI.md](docs/SAFARI.md).
 
 ## Clean-room
 ERATA nu conține și nu derivă nimic din codul, regulile (XML/Java), datele sau mesajele LanguageTool ori ale altui corector. Parserul Hunspell, regulile, detectorul de limbă și algoritmii de sugestii au fost scrise de la zero, după descrieri publice de format și din cunoștințe generale de gramatică și tipografie. Dicționarele incluse sunt proiecte Hunspell independente, cu licențe proprii ([dict/LICENSES.md](dict/LICENSES.md)). Metodologia completă: [CLEANROOM.md](CLEANROOM.md).
@@ -99,15 +100,16 @@ Varianta completă, cu surse și rezerve: [docs/COMPARISON.md](docs/COMPARISON.m
 - **Harper:** tot complet local și foarte activ, dar numai pentru engleză.
 - **Verificatorul ortografic nativ al browserului:** local în modul de bază, doar ortografie, fără gramatică.
 - **Vale și LTeX+:** unelte pentru dezvoltatori (editoare, linie de comandă), nu extensii de browser.
-- **Unde e utilă ERATA:** extensie locală care combină ortografia cu reguli țintite pentru română, franceză, spaniolă, portugheză și engleză, cu restaurare de diacritice, reguli proprii și dicționare importate. Pentru română, sursele găsite sugerează că soluțiile consacrate sunt relativ slabe (Microsoft Editor: doar ortografie; LanguageTool marchează româna ca inactivă); este o constatare din declarații publice, nu un test comparativ.
+- **Unde e utilă ERATA:** extensie locală care combină ortografia cu reguli țintite pentru română, franceză, spaniolă, portugheză și engleză, cu restaurare de diacritice, reguli proprii și dicționare importate. Pentru română, sursele găsite sugerează că soluțiile consacrate sunt relativ slabe (Microsoft Editor: doar ortografie; pagina proiectului LanguageTool nu arată modificări recente ale regulilor pentru română); este o constatare din declarații publice, nu un test comparativ.
 - **Unde pierde:** ERATA are cam 270 de obiecte-regulă specifice limbilor, repartizate pe 27 de limbi, plus 12 reguli comune și 2 verificări de stil (o numărătoare aproximativă de obiecte, neauditată), față de miile de reguli per limbă majoră din LanguageTool; majoritatea limbilor adăugate din 0.4.0 au între 5 și 15 reguli și se bazează mai ales pe ortografia din dicționar. Nu există nicio măsurare de precizie/recall pe un corpus independent: seturile de evaluare au fost scrise de autor.
 
 ## Limite cunoscute
 - Mult mai puține reguli gramaticale decât la corectoarele consacrate; nu există un strat statistic pentru erorile de tip cuvânt real.
+- Se verifică doar primele 80 000 de caractere din textul unui câmp; restul rămâne necontrolat.
 - Fără Google Docs (editor pe canvas), fără mobil, fără integrare desktop sau în procesoare de text.
 - Testele automate rulează doar în Chromium. Firefox trece `web-ext lint`, dar nu a fost rulat într-un browser aici. Safari e netestat.
 - Tătara crimeeană, rusina și romani au doar liste parțiale de cuvinte: ortografia este dezactivată implicit și produce mai multe alarme false când e activată. Celelalte dicționare diferă ca vechime și calitate (unele datează din 2017–2019).
-- Dicționarele GPL incluse sunt livrate sub propriile licențe, nu sub MIT. Pachetul are cam 37 MB arhivat (cam 145 MB despachetat), pentru că include 30 de dicționare.
+- Dicționarele GPL incluse sunt livrate sub propriile licențe, nu sub MIT. Pachetul are cam 37 MB arhivat (cam 150 MB despachetat), pentru că include 30 de dicționare.
 - Traducerile interfeței și ale documentelor sunt traduceri automate nerevizuite, iar seturile de evaluare au fost scrise de autor, deci nu sunt un etalon independent.
 - Fără audit independent de accesibilitate.
 - Proiectul e nou (primele versiuni din 18 noiembrie 2026): nu are încă utilizatori sau istoric.
@@ -118,7 +120,7 @@ Necesită Node.js >= 24.
 npm i            # instalează dependențele
 npm run dicts    # copiază dicționarele Hunspell în dict/
 npm test         # teste unitare
-npm run build    # produce dist/chrome și dist/firefox
+npm run build    # produce dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` creează în plus arhive `.zip`.
 

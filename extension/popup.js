@@ -1,12 +1,39 @@
-import { t, guessUiLang, uiDir } from './ui-strings.js';
+import { t, guessUiLang, uiDir, UI_LANGS } from './ui-strings.js';
+const pickUi = (u) => (typeof u === 'string' && Object.hasOwn(UI_LANGS, u) ? u : guessUiLang());
 
 const api = globalThis.browser ?? globalThis.chrome;
 const $ = (id) => document.getElementById(id);
 
+// service worker-ul poate fi adormit: o reîncercare scurtă, apoi popup-ul rămâne utilizabil (nu se golește) cu un mesaj
+async function getSettings() {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await api.runtime.sendMessage({ t: 'getSettings' });
+      if (r?.ok) return r;
+    } catch {}
+    await new Promise((res) => setTimeout(res, 150 * (i + 1)));
+  }
+  return null;
+}
+
 (async () => {
-  const r = await api.runtime.sendMessage({ t: 'getSettings' });
+  const r = await getSettings();
+  if (!r) {
+    const ui = guessUiLang();
+    document.documentElement.lang = ui;
+    document.documentElement.dir = uiDir(ui);
+    $('tag').textContent = t(ui, 'tagline');
+    $('status').textContent = t(ui, 'connection_lost');
+    $('status').setAttribute('role', 'alert');
+    for (const id of ['enabled', 'site']) $(id).closest('label').hidden = true;
+    $('studio').textContent = t(ui, 'studio');
+    $('studio').addEventListener('click', () => api.tabs.create({ url: api.runtime.getURL('studio.html') }));
+    $('opts').textContent = t(ui, 'settings');
+    $('opts').addEventListener('click', () => api.runtime.openOptionsPage());
+    return;
+  }
   const S = r.settings;
-  const ui = S.ui || guessUiLang();
+  const ui = pickUi(S.ui);
   document.documentElement.lang = ui;
   document.documentElement.dir = uiDir(ui);
   $('ver').textContent = 'v' + api.runtime.getManifest().version;

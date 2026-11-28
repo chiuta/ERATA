@@ -56,7 +56,7 @@ export default {
  "export": "Dışa aktar",
  "import": "İçe aktar",
  "llm_title": "Yerel modelle yeniden yazma (isteğe bağlı)",
- "llm_note": "Varsayılan olarak kapalıdır. Metin yalnızca aşağıdaki adrese gönderilir — tercihen localhost.",
+ "llm_note": "Varsayılan olarak kapalıdır. Metin yalnızca aşağıdaki adrese gönderilir; adres bu cihazda olmalıdır (localhost veya 127.0.0.1).",
  "llm_endpoint": "Uç nokta (OpenAI uyumlu)",
  "llm_model": "Model",
  "remove": "Kaldır",

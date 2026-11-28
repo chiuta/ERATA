@@ -107,7 +107,8 @@ export const hrRules = [
     [/\bsnjeg(a|u|om)?\b/giu, (m) => `snijeg${opt(m[1])}`, MSG.ije],
     [/\bprimjeni(ti|o|la|li)\b/giu, 'primijeni$1', MSG.ije],
     [/\b(uv|sav)ijet(\p{L}*)/giu, '$1jet$2', MSG.ije],
-    [/\bzahtijev(\p{L}*)/giu, 'zahtjev$1', MSG.ije],
+    // „zahtijevati” (glagol) este corect; doar substantivul („zahtijev”, „zahtijevima”) greșește — formele în -a sunt ambigue (glagol) și nu se ating
+    [/\bzahtijev(i|ima|om|u)?\b/giu, (m) => `zahtjev${m[1] || ''}`, MSG.ije],
     [/\b(m|p)ijes(to|ta|tu|tom|ec|eca|ecu|ma|me|mu|mom)\b/giu, '$1jes$2', MSG.ije],
     [/\bdijec(a|e|i|u|o|om)\b/giu, 'djec$1', MSG.ije],
     [/\bposlijednj(\p{L}+)/giu, 'posljednj$1', MSG.ije],

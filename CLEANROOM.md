@@ -2,7 +2,7 @@
 
 **English** · [Română](docs/l10n/ro/CLEANROOM.md) · [Français](docs/l10n/fr/CLEANROOM.md) · [Italiano](docs/l10n/it/CLEANROOM.md) · [Español](docs/l10n/es/CLEANROOM.md) · [Português](docs/l10n/pt/CLEANROOM.md) · [Deutsch](docs/l10n/de/CLEANROOM.md) · [Magyar](docs/l10n/hu/CLEANROOM.md) · [Українська](docs/l10n/uk/CLEANROOM.md) · [Türkçe](docs/l10n/tr/CLEANROOM.md) · [Qırımtatarca](docs/l10n/crh/CLEANROOM.md) · [Русский](docs/l10n/ru/CLEANROOM.md) · [Српски](docs/l10n/sr/CLEANROOM.md) · [Slovenčina](docs/l10n/sk/CLEANROOM.md) · [Български](docs/l10n/bg/CLEANROOM.md) · [Hrvatski](docs/l10n/hr/CLEANROOM.md) · [Ελληνικά](docs/l10n/el/CLEANROOM.md) · [ייִדיש](docs/l10n/yi/CLEANROOM.md) · [Čeština](docs/l10n/cs/CLEANROOM.md) · [Polski](docs/l10n/pl/CLEANROOM.md) · [Հայերեն](docs/l10n/hy/CLEANROOM.md) · [Русиньскый](docs/l10n/rue/CLEANROOM.md) · [Shqip](docs/l10n/sq/CLEANROOM.md) · [Македонски](docs/l10n/mk/CLEANROOM.md) · [Romani](docs/l10n/rmy/CLEANROOM.md) · [Esperanto](docs/l10n/eo/CLEANROOM.md) · [Latina](docs/l10n/la/CLEANROOM.md)
 
-Version: 0.5.0 · Last updated: 28 November 2026
+Version: 0.5.1 · Last updated: 28 November 2026
 
 ERATA is written from scratch. It **does not contain and is not derived from** the code, the rules (XML/Java), the data or the message texts of LanguageTool or of any other proofreader.
 

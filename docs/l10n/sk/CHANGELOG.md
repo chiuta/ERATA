@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · **Slovenčina** · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Verzia: 0.5.0 · Posledná aktualizácia: 28. novembra 2026
+Verzia: 0.5.1 · Posledná aktualizácia: 28. novembra 2026
+
+## 0.5.1 — 2026-11-28
+### Zmenené
+- **Bezpečnostný audit.** Posielanie správ medzi skriptom stránky a skriptom na pozadí je obmedzené; politika zabezpečenia obsahu uzamyká stránky rozšírenia (žiadny vzdialený skript, rámec ani dáta); voliteľné prepisovanie lokálnym modelom prijíma iba obyčajné http adresy `localhost` / `127.0.0.1`, bez prihlasovacích údajov, a odmieta presmerovania; zostavenie je reprodukovateľné a zlyhá pri akomkoľvek inom sieťovom volaní, eval alebo vkladaní HTML; `LICENSE` a `NOTICE` sú súčasťou balíka; akcie CI sú pripnuté na SHA commitov.
+- **Licencie slovníkov.** Ku každému slovníku sa dodávajú oznámenia o licencii; bulharčina sa teraz šíri pod GPL-2.0 (pripnutá revízia zdroja obsahuje iba tento text; trojitú licenciu dokladajú len metadáta npm) a patrí do zoznamu „iba GPL“; pri chorvátčine README uvádza, že verzia LGPL nie je v zdroji určená.
+
+### Opravené
+- **Dokumentácia, preklady a stránka:** inštalačný príkaz pre Safari (`dist/safari`), zastarané alebo neoverené tvrdenia v porovnaniach, veľkosti a verzie, riadok s požiadavkami, opravy zmiešaných písiem a terminológie v rozhraní a README, text o súkromí zodpovedajúci skutočným povoleniam, meta značky stránky, rozloženie sprava doľava a pretekanie na malých obrazovkách.
+- Rôzne opravy z auditov jadra a rozšírenia.
 
 ## 0.5.0 — 2026-11-28
 ### Pridané
 - **27 jazykov**: k 25 jazykom verzie 0.4.0 pribúdajú esperanto a latinčina (rozhranie, README, prezentačná stránka, balíky pravidiel, slovníky). Ich preklady sú strojové preklady, ktoré zatiaľ neskontrolovali rodení hovoriaci (najnižšia dôvera: latinčina, ďalej rue, rmy, crh, yi; stredná: hy, sq).
-- **Priložené slovníky Hunspell pre všetkých 27 jazykov** (30 súborov slovníkov: en-GB, pt-PT a srbčina v latinke sú varianty). Predtým boli priložené len ro, en, fr, es a pt. Každý slovník si zachováva vlastnú licenciu, uvedenú spolu s verziou, dátumom pôvodného vydania a SHA-256 v `dict/LICENSES.md` a `dict/meta.json`; niekoľko z nich je len pod GPL (de, it, cs, mk, eo, la, sq, yi, crh) a distribuuje sa pod GPL, nie pod MIT.
+- **Priložené slovníky Hunspell pre všetkých 27 jazykov** (30 súborov slovníkov: en-GB, pt-PT a srbčina v latinke sú varianty). Predtým boli priložené len ro, en, fr, es a pt. Každý slovník si zachováva vlastnú licenciu, uvedenú spolu s verziou, dátumom pôvodného vydania a SHA-256 v `dict/LICENSES.md` a `dict/meta.json`; niekoľko z nich je len pod GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) a distribuuje sa pod GPL, nie pod MIT.
 - **Čiastočné zoznamy slov** vytvorené projektom z voľných zdrojov pre krymskú tatarčinu, rusínčinu a rómčinu (pokrytie približne 92–94 % textu z rovnakej oblasti, 44–67 % odborného textu). Kontrola pravopisu s nimi je **predvolene vypnutá**; voľba ju zapne a zobrazuje len nenápadné rady.
 - Vlastné balíky pravidiel pre všetkých 27 jazykov (približne 270 jazykovo špecifických objektov pravidiel plus 12 zdieľaných a 2 štylistické kontroly); balíky pre nemčinu a taliančinu narástli z hŕstky na 13 a 11 pravidiel. Register sa generuje príkazom `npm run rules`.
 - **Import slovníka zo ZIPu** (`.zip`, `.oxt`, `.xpi`) obsahujúceho práve jeden súbor `.aff` a jeden `.dic`, popri dvojici súborov; číta sa minimálnym vstavaným čítačom ZIPu, na disk sa nič nezapisuje.

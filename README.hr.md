@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · **Hrvatski** · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Verzija: 0.5.0 · Zadnje ažuriranje: 28. studenoga 2026.
+Verzija: 0.5.1 · Zadnje ažuriranje: 28. studenoga 2026.
 
 ERATA je proširenje za preglednik koje provjerava pravopis, gramatiku, interpunkciju i tipografiju **u cijelosti na vašem uređaju**. Nema računa, poslužitelja ni telemetrije: vaš tekst nikada ne napušta vaše računalo. Proširenje je napisano metodom clean-room (pogledajte [CLEANROOM.md](CLEANROOM.md)) i objavljeno pod licencijom MIT.
 
@@ -55,7 +55,7 @@ Od 0.5.0 svaki od 27 jezika ima ugrađeni rječnik, ali se kvaliteta, starost i 
 | Русский (ru) | ugrađen | 1.0.9 | 2026-08-19 | MPL-2.0 | potpun | 15 |
 | Српски (sr) | ugrađen | 2019-04 | 2019-04-20 | MPL-2.0 | potpun | 13 |
 | Slovenčina (sk) | ugrađen | 2.4.8 | 2024-09-13 | MPL-1.1 | potpun | 11 |
-| Български (bg) | ugrađen | 4.x | 2018-06-29 | MPL-1.1 | potpun | 14 |
+| Български (bg) | ugrađen | 4.x | 2018-06-29 | GPL-2.0 | potpun | 14 |
 | Hrvatski (hr) | ugrađen | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | potpun | 12 |
 | Ελληνικά (el) | ugrađen | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | potpun | 12 |
 | ייִדיש (yi) | ugrađen | 9f537e5 | 2017-05-11 | GPL-3.0 | potpun | 6 |
@@ -70,7 +70,7 @@ Od 0.5.0 svaki od 27 jezika ima ugrađeni rječnik, ali se kvaliteta, starost i 
 | Latina (la) | ugrađen | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | potpun | 5 |
 
 - **Kvaliteta.** *Potpun* je pravi Hunspell rječnik. *Popis riječi* (crh, rmy, rue) djelomičan je popis koji je ovaj projekt sastavio iz slobodnih izvora: pokriva oko 92–94 % teksta iz iste domene, ali samo 44–67 % tehničkog teksta. Pravopis za ova tri jezika **prema zadanim je postavkama isključen**; ako ga uključite u opcijama, prikazuje samo diskretne naznake, uz više lažnih uzbuna.
-- **Licencije.** Rječnici su podaci trećih strana pod vlastitim licencijama, a ne pod MIT-om. Nekoliko ih je samo pod GPL-om (de, it, cs, mk, eo, la, sq, yi, crh) i isporučuje se pod GPL-om, neizmijenjeno osim prekodiranja u UTF-8; ako autori nude više licencija, stupac prikazuje onu pod kojom ih ERATA distribuira. Pojedinosti: [dict/LICENSES.md](dict/LICENSES.md).
+- **Licencije.** Rječnici su podaci trećih strana pod vlastitim licencijama, a ne pod MIT-om. Nekoliko ih je samo pod GPL-om (de, it, cs, bg, mk, eo, la, sq, yi, crh) i isporučuje se pod GPL-om, neizmijenjeno osim prekodiranja u UTF-8; ako autori nude više licencija, stupac prikazuje onu pod kojom ih ERATA distribuira. Pojedinosti: [dict/LICENSES.md](dict/LICENSES.md). Za hr izvorna datoteka navodi samo „LGPL/SISSL“, pa verzija LGPL-a (2.1) tamo nije određena.
 - **Pravila.** Svaki jezik dobiva i 12 zajedničkih pravila i 2 provjere stila. Brojevi su objekti-pravila (mnogi objedinjuju više uzoraka) i ništa ne govore o ispravnosti; rumunjski je najdublji, a en, es, pt, fr, la i rmy imaju samo nekoliko.
 - Svaki drugi Hunspell rječnik može se uvesti kao par `.aff` + `.dic` ili kao ZIP/`.oxt`/`.xpi` s jednim parom; prepoznavač jezika poznaje samo gornjih 27 jezika. U memoriji ostaju najviše četiri rječnika (LRU); zapakirani paket ima oko 37 MB.
 
@@ -85,9 +85,10 @@ ERATA se za sada gradi iz izvornog koda.
 ```bash
 npm i && npm run dicts && npm run build
 ```
+- **Zahtjevi:** preglednici temeljeni na Chromiumu (Chrome, Edge, Opera) verzije 120 ili novije; Firefox 142 ili noviji; Safari 17 ili noviji (netestirano).
 - **Chrome / Edge / Opera:** otvorite `chrome://extensions`, uključite „Način rada za razvojne programere“, odaberite „Učitaj raspakirano“ (Load unpacked) i izaberite `dist/chrome`.
 - **Firefox:** otvorite `about:debugging`, odaberite „Učitaj privremeni dodatak“ (Load Temporary Add-on) i izaberite `dist/firefox/manifest.json`.
-- **Safari (putem programa Xcode, samo macOS):** `xcrun safari-web-extension-converter dist/chrome`, zatim izgradite i pokrenite generirani Xcode projekt. Autor inačicu za Safari **nije testirao**; pogledajte [docs/SAFARI.md](docs/SAFARI.md).
+- **Safari (putem programa Xcode, samo macOS):** `xcrun safari-web-extension-converter dist/safari`, zatim izgradite i pokrenite generirani Xcode projekt. Autor inačicu za Safari **nije testirao**; pogledajte [docs/SAFARI.md](docs/SAFARI.md).
 
 ## Clean-room
 ERATA ne sadrži i ne preuzima ništa iz koda, pravila (XML/Java), podataka ni tekstova poruka alata LanguageTool ili bilo kojeg drugog korektora. Hunspell parser, pravila, prepoznavanje jezika i algoritmi prijedloga napisani su ispočetka na temelju javnih opisa formata te općeg znanja o gramatici i tipografiji. Uključeni rječnici neovisni su Hunspell projekti s vlastitim licencijama ([dict/LICENSES.md](dict/LICENSES.md)). Cjelovita metoda: [CLEANROOM.md](CLEANROOM.md).
@@ -99,15 +100,16 @@ Cjelovit pregled s izvorima i napomenama: [docs/COMPARISON.md](docs/COMPARISON.m
 - **Harper:** također posve lokalan i vrlo aktivan, ali samo za engleski.
 - **Izvorna provjera pravopisa u pregledniku:** lokalna u osnovnom načinu, samo pravopis, bez gramatike.
 - **Vale i LTeX+:** alati za programere, za uređivače i naredbeni redak, a ne proširenja za preglednik.
-- **Gdje je ERATA korisna:** lokalno proširenje za preglednik koje spaja provjeru pravopisa i ciljana pravila za rumunjski, francuski, španjolski, portugalski i engleski, uz vraćanje dijakritika, vlastita pravila i uvezene rječnike. Za rumunjski pronađeni izvori upućuju na to da su postojeća rješenja razmjerno slaba (Microsoft Editor: samo pravopis; LanguageTool rumunjski označava kao neaktivan); to odražava javne izjave, a ne mjerenje performansi (benchmark).
+- **Gdje je ERATA korisna:** lokalno proširenje za preglednik koje spaja provjeru pravopisa i ciljana pravila za rumunjski, francuski, španjolski, portugalski i engleski, uz vraćanje dijakritika, vlastita pravila i uvezene rječnike. Za rumunjski pronađeni izvori upućuju na to da su postojeća rješenja razmjerno slaba (Microsoft Editor: samo pravopis; stranica projekta LanguageTool ne pokazuje nedavne promjene pravila za rumunjski); to odražava javne izjave, a ne mjerenje performansi (benchmark).
 - **Gdje gubi:** ERATA ima oko 270 objekata-pravila specifičnih za jezike, raspoređenih na 27 jezika, plus 12 zajedničkih pravila i 2 provjere stila (gruba, neprovjerena brojka objekata), naspram tisućama pravila po velikom jeziku u LanguageToolu; većina jezika dodanih od 0.4.0 ima 5 do 15 pravila i oslanja se uglavnom na pravopis iz rječnika. Nema mjerenja preciznosti/odziva na neovisnom korpusu: skupove za procjenu napisao je autor.
 
 ## Poznata ograničenja
 - Znatno manje gramatičkih pravila nego u dugo uhodanih korektora; nema statističkog sloja za pogreške stvarnih riječi.
+- Provjerava se samo prvih 80 000 znakova teksta polja; ostatak ostaje neprovjeren.
 - Nema Google Docs (uređivač na canvasu), nema mobilnih aplikacija, nema desktop aplikacije ni integracije s programima za obradu teksta.
 - Automatizirani testovi u pregledniku izvode se samo na Chromiumu. Firefox prolazi `web-ext lint`, ali ovdje nije pokretan u pregledniku. Safari nije testiran.
 - Krimskotatarski, rusinski i romski imaju samo djelomične popise riječi: pravopis je prema zadanim postavkama isključen, a kad se uključi daje više lažnih uzbuna. Ostali rječnici razlikuju se po starosti i kvaliteti (neki potječu iz 2017.–2019.).
-- Ugrađeni GPL rječnici isporučuju se pod vlastitim licencijama, a ne pod MIT-om. Paket ima oko 37 MB zapakiran (oko 145 MB raspakiran) jer sadrži 30 rječnika.
+- Ugrađeni GPL rječnici isporučuju se pod vlastitim licencijama, a ne pod MIT-om. Paket ima oko 37 MB zapakiran (oko 150 MB raspakiran) jer sadrži 30 rječnika.
 - Prijevodi sučelja i dokumenata nepregledani su strojni prijevodi, a skupove za procjenu napisao je autor, pa nisu neovisno mjerilo.
 - Nema neovisne revizije pristupačnosti.
 - Projekt je nov (prva izdanja datiraju od 18. studenoga 2026.): još nema korisničke baze ni povijesti rada.
@@ -118,7 +120,7 @@ Zahtijeva Node.js >= 24.
 npm i            # instalira ovisnosti
 npm run dicts    # kopira Hunspell rječnike u dict/
 npm test         # jedinični testovi
-npm run build    # stvara dist/chrome i dist/firefox
+npm run build    # stvara dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` dodatno stvara `.zip` arhive.
 

@@ -20,8 +20,8 @@ const FREQ = L(`și în că să când până după între această acest aceasta
 export const roPack = {
   boost: (w) => (FREQ.has(w.toLowerCase()) ? 0.2 : 0),
   abbr: L(`dr dl dna nr str bd bl sc ap et jud loc prof conf lect ing ec av cca etc pag vol fig tel ex cf pt ct cod mun sect ședința
-    asist drd ș.a d.p.d.v i.e inc srl sa sca scs dna ale`),
-  repeatOk: L('nu da mai ba poate aproape încet bine foarte mult pas ce cine cum unde când tot'),
+    asist drd ș.a d.p.d.v i.e inc srl sa sca scs dna ale univ com lit ibid op cit id dl dnei cod cap alin lit art tab tabel anexa nr`),
+  repeatOk: L('nu da mai ba poate aproape încet bine foarte mult pas ce cine cum unde când tot hai ia iar hopa uite na tare departe cât'),
   /** Cedilă → virgulă, ca să fie verificat corect cuvântul. */
   normalize: (w) => w.replace(/ş/g, 'ș').replace(/ţ/g, 'ț').replace(/Ş/g, 'Ș').replace(/Ţ/g, 'Ț'),
   clitics: L('m n s l i ți ti v c d ne mi vi li și ni te se nu o a ai au am ar aș ați'),
@@ -65,10 +65,18 @@ export const roRules = [
 
   rule('RO_DIACRITICE', 'spelling', (ctx) => {
     const map = { si: 'și', in: 'în', iti: 'îți', imi: 'îmi' };
-    for (const w of ctx.words) {
+    for (let wi = 0; wi < ctx.words.length; wi++) {
+      const w = ctx.words[wi];
       const key = w.text.toLowerCase();
       const to = map[key];
       if (!to) continue;
+      // majuscule: sigle (IMI, SI, IN) — doar într-un titlu întreg scris cu majuscule se restaurează
+      if (w.text.length > 1 && w.text === w.text.toUpperCase()) {
+        const around = [ctx.words[wi - 1], ctx.words[wi + 1]].filter((x) => x && x.text.length > 2 && x.text === x.text.toUpperCase());
+        if (around.length < 2 && !(around.length && /^[\p{Lu}\s,.:;!?–—-]+$/u.test(ctx.text))) continue;
+      }
+      // locuțiuni latinești și titluri englezești
+      if (key === 'in' && /^(vitro|vivo|situ|extenso|memoriam|flagrante|absentia|articulo|mortis|camera|rem|toto|utero|vino|medias|nuce|fine|principio|sensu|loco|house|time|case|fact|general|particular|person|the|a|an|my|your|this|that|and|or)$/i.test(ctx.words[wi + 1]?.text || '') && /^\s+$/.test(ctx.text.slice(w.end, ctx.words[wi + 1]?.start ?? w.end))) continue;
       // „in” poate fi englezesc într-un citat; verificăm dacă vecinii sunt cuvinte românești
       const prev = wordBefore(ctx, w.start);
       const nextTok = wordAfter(ctx, w.end);
@@ -91,6 +99,8 @@ export const roRules = [
       const prev = ctx.words[i - 1];
       const next = ctx.words[i + 1];
       if (key === 'sa') {
+        // „Romgaz SA”, „SC Alpha SA”: forma socială, nu conjuncția (doar într-un titlu întreg cu majuscule se restaurează)
+        if (w.text === 'SA' && !(prev && next && prev.text.length > 2 && next.text.length > 2 && prev.text === prev.text.toUpperCase() && next.text === next.text.toUpperCase())) continue;
         const afterTxt = ctx.text.slice(w.end, w.end + 2);
         if (/^\s*[,.;:!?]|^\s*$/.test(afterTxt)) continue; // probabil posesiv
         const p = prev && ctx.text.slice(prev.end, w.start).trim() === '' ? prev.text.toLowerCase() : '';
@@ -151,6 +161,8 @@ export const roRules = [
   rule('RO_VIRGULA_DAR', 'punctuation', (ctx) => {
     scan(ctx, /(?<!\p{L})(\p{L}{1,64})( {1,8})(dar|însă|insa)(?= {1,8}(\p{L}+))/gu, (m) => {
       if (/^(ba|și|si|nu|ci|iar|dar|însă|insa|deci|ca)$/iu.test(m[1])) return null;
+      // „dar” substantiv („un dar frumos”, „ce dar”, „cu dar de la…”): după determinanți și prepoziții nu se pune virgulă
+      if (m[3] === 'dar' && /^(un|o|unui|unei|vreun|vreo|niciun|nicio|acest|această|acel|acea|același|aceeași|al|ale|ai|a|ce|ca|cu|de|din|la|în|pe|prin|pentru|spre|sub|peste|fără|mare|mic|mic[ăa]|alt|altul|frumos|bun|nepreț\p{L}*|divin|ceresc|ultim|singur|singurul|unic|prețios|scump|ca)$/iu.test(m[1])) return null;
       // „însă” poate sta și în interiorul propoziției („au cerut însă clarificări”): virgula e obligatorie doar
       // când urmează un început de propoziție nouă (pronume, negație, auxiliar, adverb, prepoziție).
       if (/^însă|insa$/iu.test(m[3]) && !CLAUSE_START.has(m[4].toLowerCase())) return null;
@@ -168,6 +180,7 @@ export const roRules = [
     const pron = /^(ei|ele|noi|voi|cei|cele|aceștia|acestea|ceilalți|ceilalte)$/iu;
     scan(ctx, /\b(unul|una|unii|unele|fiecare|oricare|niciunul|niciuna) din (\p{L}+)/giu, (m) => {
       if (!plural.test(m[2]) && !pron.test(m[2])) return null;
+      if (/^\p{Lu}/u.test(m[2]) && !pron.test(m[2])) return null; // nume proprii (Capri, Tbilisi)
       const start = m.index + m[1].length + 1;
       return {
         offset: start,
@@ -184,6 +197,12 @@ export const roRules = [
       if (!LOWER_NAMES.has(lower) || w.text === lower || w.text === w.text.toUpperCase()) continue;
       const before = textBefore(ctx.text, w.start);
       if (!before || /[.!?:„“"»—–\-(\[]$/u.test(before)) continue;
+      // nume de străzi, instituții, sărbători („Piața 1 Decembrie 1918”, „Ziua de 1 Decembrie”): zi + lună cu majusculă
+      if (/(?:^|[\s(„"])(?:\p{Lu}\p{Ll}+|[Pp]iața|[Zz]iua|[Ss]trada|[Bb]ulevardul|[Ss]ala|[Ll]iceul|[Pp]arcul|[Pp]odul)(?:\s+de)?\s+\d+\.?º?$/u.test(before)) continue;
+      // listă de nume („Luni Marți Miercuri”, antet de calendar) și nume continuat cu majusculă („Marți Seara”)
+      const pw = wordBefore(ctx, w.start);
+      if (pw && LOWER_NAMES.has(pw.text.toLowerCase()) && pw.text !== pw.text.toLowerCase()) continue;
+      if (/^[ \u00a0]\p{Lu}\p{Ll}/u.test(ctx.text.slice(w.end, w.end + 3)) && /^(?:luni|marți|miercuri|joi|vineri|sâmbătă|duminică)$/u.test(lower)) continue;
       ctx.add({
         offset: w.start,
         length: w.text.length,

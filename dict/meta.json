@@ -16,7 +16,19 @@
   "files": {
    "aff": "0c83a02f0ac5202c068e60e1aef5ce99e13d7f6c92ae8e68ca8b9e06829edfd1",
    "dic": "c26a9356f598a0ae89e7be650f6bdd9ba70acce66b41d7ab14c0c68639b6ed33"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/ro/README_EN.txt",
+    "sha256": "854c3b7e6575da37d066d5a09945af336a8ecc62c5e3c1049e97504dc67cbd81",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/ro/README_EN.txt"
+   },
+   {
+    "file": "licenses/notices/ro/COPYING.MPL.txt",
+    "sha256": "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/ro/COPYING.MPL"
+   }
+  ]
  },
  "en": {
   "lang": "en",
@@ -35,7 +47,14 @@
   "files": {
    "aff": "e746c882dd6f303c2c46e7452804b9201115a6942cfeb15f18f8edf774d2e24e",
    "dic": "f0b1a234bd178bdd01875b2a392a9647f888b8fe879f79c52aae62c2759b3647"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/en/README_en_US.txt",
+    "sha256": "168b4c01cb841f766a72f310b065c04d09cff46376c37a81d799593ce751c371",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/en/README_en_US.txt"
+   }
+  ]
  },
  "en-GB": {
   "lang": "en",
@@ -54,7 +73,14 @@
   "files": {
    "aff": "0ec0f143e1644209849259d386b71214499615c3ba1501be6e95788300851d5e",
    "dic": "1de4577bfc06ba5650fe9bd0af4563ae50e97a793a45216686bd769f9b285316"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/en-GB/README_en_GB.txt",
+    "sha256": "18b5833de60a52ffcb6e5b6b5048bb5a5d910acfecd5b096985b77058223880c",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/en/README_en_GB.txt"
+   }
+  ]
  },
  "fr": {
   "lang": "fr",
@@ -73,7 +99,14 @@
   "files": {
    "aff": "c176610cd5dc4846806a65ddd029f422d87978bf58f224aa44222662a16a2de5",
    "dic": "b78a868e31dd6e373b6c3217969afb898a9acde828a5e7ef97308da42218c88c"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/fr/README_dict_fr.txt",
+    "sha256": "4a25abf740ad6ba5e8d0cfc0d2ffadc3c13c303f8fe389f323b061a389350f83",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/fr_FR/dictionaries/README_dict_fr.txt"
+   }
+  ]
  },
  "es": {
   "lang": "es",
@@ -92,7 +125,19 @@
   "files": {
    "aff": "e73a9bf8e1383f4986a5dc9e2fbed49371c0c61f511c626d15586bd433c1cad9",
    "dic": "6975dddec3d5d2c676069537bc67b4b5f786c65c5d4cf6703a82acf779ac9ec1"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/es/README_hunspell_es.txt",
+    "sha256": "0b5c39a863ecb61f5c5631ec1cd977667ef9bda6da6f90e80e9fc0edcbfadd97",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/es/README_hunspell_es.txt"
+   },
+   {
+    "file": "licenses/notices/es/LICENSE.md",
+    "sha256": "2b70fd5cb8d3b34cc6ae322c969557a2270b99017594addb2531ef5ffd9e1b17",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/es/LICENSE.md"
+   }
+  ]
  },
  "pt": {
   "lang": "pt",
@@ -111,7 +156,14 @@
   "files": {
    "aff": "a999cf2aaabc0761a7220f7651f989f5c0f1dbef2ee28d9dd5372ba27032687d",
    "dic": "32e2edd83541d58613bcc83ef731a79aadf85ed57e977a16c6b5f711a7a36cee"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/pt/README_pt_BR.txt",
+    "sha256": "9974ce691fdc1fe731717d7a2dc668244405fdc2bf9bf3367eb9b29e85177c88",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/pt_BR/README_pt_BR.txt"
+   }
+  ]
  },
  "pt-PT": {
   "lang": "pt",
@@ -130,7 +182,19 @@
   "files": {
    "aff": "975a209fcc892cb382fa5f34a28c391a39668661ce373ae071287809c5fcae24",
    "dic": "e29ba2d7aa8a2ad43e9cb46ac6473064b661545c87002aea90e18899d98d3cc9"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/pt-PT/README_pt_PT.txt",
+    "sha256": "36de7d88a406a4947bf646a64145f00827566808988632e3df969aa95776060c",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/pt_PT/README_pt_PT.txt"
+   },
+   {
+    "file": "licenses/notices/pt-PT/LICENSES.txt",
+    "sha256": "d2c1cfe2e2dd81c651aec3fda5d1b4b4e7679b9e04f8cdc37586e521837384d1",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/pt_PT/LICENSES.txt"
+   }
+  ]
  },
  "de": {
   "lang": "de",
@@ -149,7 +213,14 @@
   "files": {
    "aff": "c7a7d49f73394c8ffd189e9ebec065ad63f6a3feb15417dbf90b2dc68760227e",
    "dic": "98ebd2e9ff49dcac16316acaa47763768b25c378e66e8f6e5843138fe1482843"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/de/README_de_DE_frami.txt",
+    "sha256": "c141f4f79c428b7348b5012836f4ad3db4d124f288f15effc22696dc876512ae",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/de/README_de_DE_frami.txt"
+   }
+  ]
  },
  "it": {
   "lang": "it",
@@ -168,7 +239,14 @@
   "files": {
    "aff": "951afaa19272f13555b8823e8bcf9ccf78f8fe1a07835bdfb912ab3e4d537c2b",
    "dic": "bae1e3501dcd2a923669592493b3fde6c02aae7c7aab83bf5e5b49077e73dd64"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/it/README_it_IT.txt",
+    "sha256": "34c3e93595cf3cf5f3afc9bc0d98eea12593750383f1e82ed1d3ca29f9681283",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/it_IT/README_it_IT.txt"
+   }
+  ]
  },
  "hu": {
   "lang": "hu",
@@ -187,7 +265,14 @@
   "files": {
    "aff": "d47e51ce686f6670be07017869026ccb8afe86b4d41308cefa8c7bdbe2ee9fe1",
    "dic": "97293d670ad4a3b8e7eebef7e25c6e8e939b914c64b6b4672b2bf416b768f990"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/hu/README_hu_HU.txt",
+    "sha256": "52b17fc3d53b6935eab747a71894507d702f7f0fde379c819c16cc803005fc84",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/hu_HU/README_hu_HU.txt"
+   }
+  ]
  },
  "tr": {
   "lang": "tr",
@@ -206,7 +291,14 @@
   "files": {
    "aff": "a04a227b2ee45574000b876a1afa982e3436d49ebb97a7a796ddc5ec0cc8191b",
    "dic": "48e5352c5770956b24f355265aef7649b25bcb4d933c0b254ea8b419c241f4bd"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/tr/LICENSE.txt",
+    "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+    "from": "https://raw.githubusercontent.com/tdd-ai/hunspell-tr/7302eca5f3652fe7ae3d3ec06c44697c97342b4e/LICENSE"
+   }
+  ]
  },
  "ru": {
   "lang": "ru",
@@ -225,7 +317,14 @@
   "files": {
    "aff": "662e83882953d6da145d27b99af624b02ee195f81beb8bd93d50d6642e5ff478",
    "dic": "b977215b9a93c4b379bdd9b5beb9b375c9ed9e3a4f9056a3a3dfb8985cce6921"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/ru/LICENSE.txt",
+    "sha256": "968c8d1e8cb68f2799a3c183b20aeeb22a04b815a2f52da457b80400294ec1bb",
+    "from": "https://raw.githubusercontent.com/Goudron/ru-spelling-dictionary/69a18ae079084f11569f5190ac2080289055ef5e/LICENSE"
+   }
+  ]
  },
  "sr": {
   "lang": "sr",
@@ -244,7 +343,14 @@
   "files": {
    "aff": "16bda6364f148cabdc153eed38f5c24ca40d0bd6450907dce7a6ae99f02fd4f0",
    "dic": "9a72ce7cda99dd761868446c2ad5146756afbfe413ff304c54cf8140adab4327"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/sr/README.txt",
+    "sha256": "2a38abe899cefc84dcf40f7f242d36560542bceab062d4bed2da18f1db19c8b1",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/sr/README.txt"
+   }
+  ]
  },
  "sr-latn": {
   "lang": "sr",
@@ -263,7 +369,14 @@
   "files": {
    "aff": "dfacfc51b1db7deb84186180f7c60519d19a1b3400f95efc73dc5a8ff278fb57",
    "dic": "ad8f044bc8024b056a6c9d4759e996fe1c6c34425dd72f1fa72866030e55512b"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/sr-latn/README.txt",
+    "sha256": "2a38abe899cefc84dcf40f7f242d36560542bceab062d4bed2da18f1db19c8b1",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/sr/README.txt"
+   }
+  ]
  },
  "sk": {
   "lang": "sk",
@@ -282,7 +395,19 @@
   "files": {
    "aff": "af67bbe8ea9dea74968ec01acd266b3f74177ca087ee6eb7898c576e0aef7a3d",
    "dic": "3e3dbd5c6af8431a3a47652c69692f3f86d0cd82deb4418e49a057a33ef56063"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/sk/README_en.txt",
+    "sha256": "a36af75654ae6e65614f7821b2c401ea1f3b4adfdcba9b59efcb1a06c96df14d",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/sk_SK/README_en.txt"
+   },
+   {
+    "file": "licenses/notices/sk/LICENSE.txt",
+    "sha256": "dc06f891b13dcb6fe1ede36c0c9020f0e57e6777aca951ecaceefa95a19d7cfc",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/sk_SK/LICENSE.txt"
+   }
+  ]
  },
  "bg": {
   "lang": "bg",
@@ -291,7 +416,7 @@
   "version": "4.x",
   "date": "2018-06-29",
   "license": "GPL-2.0 OR LGPL-2.1 OR MPL-1.1",
-  "chosen": "MPL-1.1",
+  "chosen": "GPL-2.0",
   "quality": "full",
   "sha256": {
    "aff": "cb6bfc56d6b1e70c812061086d7ec5ad6aaf6d35acd927a035f1cee0188ea477",
@@ -301,7 +426,15 @@
   "files": {
    "aff": "cb6bfc56d6b1e70c812061086d7ec5ad6aaf6d35acd927a035f1cee0188ea477",
    "dic": "416f956a6e8f607565113eafc8bd35a4a5720df28c100b20e023845868b963cb"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/bg/COPYING.txt",
+    "sha256": "100035c1d3964e5528165e539619e2c5c01a421771daa43329809e06d779d692",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/bg_BG/COPYING"
+   }
+  ],
+  "note": "Atenție: revizia fixată din amonte (LibreOffice/dictionaries) livrează pentru bg_BG doar textul GPL-2.0 (COPYING); triplă licență GPL/LGPL/MPL este atestată de metadatele wooorm/dictionaries (dictionary-bg), nu de un fișier din sursa folosită. De verificat cu autorii bgOffice; până atunci, GPL-2.0 este singura licență dovedită."
  },
  "el": {
   "lang": "el",
@@ -320,7 +453,14 @@
   "files": {
    "aff": "5d2e3580af6d3523ac4470335a4b05968e59dddc58e1a7f2b260c81342e80063",
    "dic": "f08daefb302600beb1b345e4fd77f4ecf6617aa080a72efe6ae7eec0ad5b2ac7"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/el/license.txt",
+    "sha256": "53970cbce0276c3cc4ba4fff842789e95fb167458d257568faa0ff5f68ffe61a",
+    "from": "dictionary-el/license"
+   }
+  ]
  },
  "hr": {
   "lang": "hr",
@@ -339,7 +479,15 @@
   "files": {
    "aff": "230a7f0ca65159ecf8f3eea4afd79f7436415e83129b1d6b2424892074d8194d",
    "dic": "fb436f3a758cd4faf9ef4cd5c2e6e2a1e3abe535ee183095a2f59fd18dad0731"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/hr/license.txt",
+    "sha256": "4edabc6989973eea67423ff9dedd133b33d032a09d821c70acaa43f49184e96c",
+    "from": "dictionary-hr/license"
+   }
+  ],
+  "note": "Fișierul license din pachetul npm dictionary-hr spune doar „LGPL/SISSL license, 2003”, fără versiunea LGPL; „LGPL-2.1” este presupunerea metadatelor wooorm/dictionaries (de verificat cu autorii)."
  },
  "pl": {
   "lang": "pl",
@@ -358,7 +506,14 @@
   "files": {
    "aff": "73504f75d7cb729a85dc06bcc0f31db68bbf348b98adcfc4048ee51cc27797f7",
    "dic": "e85533bd3f4dc4d34f59aa34fb7279e29f1d74a73b65b430fb594883bfd8c0af"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/pl/README_en.txt",
+    "sha256": "fb5f9b4a0643821cf88775c0932810c1cd05f236136c913e3eaf1e24806f3f44",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/pl_PL/README_en.txt"
+   }
+  ]
  },
  "hy": {
   "lang": "hy",
@@ -377,7 +532,14 @@
   "files": {
    "aff": "aa8b49f32350a0136d112f62ee697c87cdc452256d12a70ef1fea2e7a13b32fb",
    "dic": "53530792b4937e4b8cd387e28ff45884e42742c8218d8ba4510804efcfb81084"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/hy/license.txt",
+    "sha256": "4471b1cc5e45985780f3c044dcfc3725b7845f3108309aa2a7be2df5c0510d32",
+    "from": "dictionary-hy/license"
+   }
+  ]
  },
  "uk": {
   "lang": "uk",
@@ -397,6 +559,13 @@
    "aff": "2219dd15e9802adebc45722c60943b1472640260491af38dd3e43b07e75585e6",
    "dic": "2e5a9e67be63bdb089b3459addb5d71113319d13768e277bcae20f3cc1ad5a93"
   },
+  "notices": [
+   {
+    "file": "licenses/notices/uk/README_uk_UA.txt",
+    "sha256": "664436fee625b4a3e712483947d1711a2f467670f4c389bcf10abca2a564e1dc",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/uk_UA/README_uk_UA.txt"
+   }
+  ],
   "note": "În amonte există dict_uk v6.8.6 (2026-11), dar fără fișiere Hunspell gata construite în depozit."
  },
  "cs": {
@@ -416,7 +585,14 @@
   "files": {
    "aff": "175e02acb4786042a9c87e3cb6d3746e3a5b3079752118c2d4f0bb2c756ce72b",
    "dic": "bbc0a495671c29337279182799e171c173a21ae8968c89dd0fb7c713b40c7832"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/cs/license.txt",
+    "sha256": "1bd9054040365c2c749565d791dc8fb1659a2566996c57b1f85031f6489c4b84",
+    "from": "dictionary-cs/license"
+   }
+  ]
  },
  "mk": {
   "lang": "mk",
@@ -435,7 +611,14 @@
   "files": {
    "aff": "4774871b7cafa2d59bd2f539be7a2293f4aa2b2e2a331f1d11f8bcb849b4105e",
    "dic": "5008053d3b4e4be163c32b23a9d0551ae7aefceaa7d0760c07f2ebc10af7afb5"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/mk/license.txt",
+    "sha256": "1b8e0dea2caf07ba90b923725e06f9a50f2de9ead6667421f67c16a296abf967",
+    "from": "dictionary-mk/license"
+   }
+  ]
  },
  "eo": {
   "lang": "eo",
@@ -454,7 +637,14 @@
   "files": {
    "aff": "28d48b2d17c9fd20ae9924f14dc2832c8277c9d03715f939957e2c93bcd767b1",
    "dic": "d3d8f84c7b5d6fcb348ce8c11b07c70e007c4b0075350d6bd796196419d42ac4"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/eo/desc_en.txt",
+    "sha256": "f5e1bfa29acc32365f18e01b79266051f1dab8412b44b09c129253562e65f057",
+    "from": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/eo/desc_en.txt"
+   }
+  ]
  },
  "la": {
   "lang": "la",
@@ -473,7 +663,14 @@
   "files": {
    "aff": "6d78952f21ddd6158227544d573958a3d05b759c6219a2e1ac924daf24210e71",
    "dic": "8e0910e623800110cf9cc70b6adaea813857d02916b7c9a7dd9d9e9dd72a98ef"
-  }
+  },
+  "notices": [
+   {
+    "file": "licenses/notices/la/license.txt",
+    "sha256": "2a1c6cdc97e95d92c8c9efee32d4e08224bc87549abb52f1eeec66684ecd4f72",
+    "from": "dictionary-la/license"
+   }
+  ]
  },
  "crh": {
   "lang": "crh",
@@ -497,7 +694,29 @@
   },
   "licenseFile": "licenses/crh.txt",
   "coverage": "92,1 % pe text din același domeniu; 43,6–67 % pe text tehnic",
-  "sourceFile": "licenses/crh-SOURCE.md"
+  "sourceFile": "licenses/crh-SOURCE.md",
+  "notices": [
+   {
+    "file": "licenses/GPL-3.0.txt",
+    "sha256": "0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227",
+    "from": "dict-extra/licenses/GPL-3.0.txt"
+   },
+   {
+    "file": "licenses/MPL-2.0.txt",
+    "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+    "from": "dict-extra/licenses/MPL-2.0.txt"
+   },
+   {
+    "file": "licenses/MediaWiki-COPYING.txt",
+    "sha256": "ea5429175b5ed3b83131d2a3b848ef1bd0142a6192e1027be9e1efaf031a3928",
+    "from": "dict-extra/licenses/MediaWiki-COPYING.txt"
+   },
+   {
+    "file": "licenses/Apache-2.0.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "from": "dict-extra/licenses/Apache-2.0.txt"
+   }
+  ]
  },
  "rmy": {
   "lang": "rmy",
@@ -521,7 +740,24 @@
   },
   "licenseFile": "licenses/rmy.txt",
   "coverage": "93,6 % pe propoziții din același domeniu; 43,6 % pe text tehnic",
-  "sourceFile": "licenses/rmy-SOURCE.md"
+  "sourceFile": "licenses/rmy-SOURCE.md",
+  "notices": [
+   {
+    "file": "licenses/Unicode-unilex-LICENSE.txt",
+    "sha256": "d0b004e32cc7df255f79831cf5ddab63368bc6f32df51b2c1089abd851ab6723",
+    "from": "dict-extra/licenses/Unicode-unilex-LICENSE.txt"
+   },
+   {
+    "file": "licenses/Apache-2.0.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "from": "dict-extra/licenses/Apache-2.0.txt"
+   },
+   {
+    "file": "licenses/MediaWiki-COPYING.txt",
+    "sha256": "ea5429175b5ed3b83131d2a3b848ef1bd0142a6192e1027be9e1efaf031a3928",
+    "from": "dict-extra/licenses/MediaWiki-COPYING.txt"
+   }
+  ]
  },
  "rue": {
   "lang": "rue",
@@ -545,7 +781,24 @@
   },
   "licenseFile": "licenses/rue.txt",
   "coverage": "91,5 % pe text din același domeniu; 67,3 % pe text tehnic",
-  "sourceFile": "licenses/rue-SOURCE.md"
+  "sourceFile": "licenses/rue-SOURCE.md",
+  "notices": [
+   {
+    "file": "licenses/MIT-lemkotools.txt",
+    "sha256": "797dfd895d6450b60f0502963e5455fbba046d71430b5bde13713606de14958d",
+    "from": "dict-extra/licenses/MIT-lemkotools.txt"
+   },
+   {
+    "file": "licenses/MediaWiki-COPYING.txt",
+    "sha256": "ea5429175b5ed3b83131d2a3b848ef1bd0142a6192e1027be9e1efaf031a3928",
+    "from": "dict-extra/licenses/MediaWiki-COPYING.txt"
+   },
+   {
+    "file": "licenses/Apache-2.0.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "from": "dict-extra/licenses/Apache-2.0.txt"
+   }
+  ]
  },
  "sq": {
   "lang": "sq",
@@ -567,7 +820,19 @@
    "dic": "01d41ff99544828d9b0fd02f6e56da3cb70e3faba3b5575ea2d0c2f44d9988b1"
   },
   "licenseFile": "licenses/sq.txt",
-  "sourceFile": "licenses/sq-SOURCE.md"
+  "sourceFile": "licenses/sq-SOURCE.md",
+  "notices": [
+   {
+    "file": "licenses/notices/sq/COPYING.txt",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "from": "dict-extra/sq/COPYING"
+   },
+   {
+    "file": "licenses/notices/sq/README-upstream.md",
+    "sha256": "a55f2c41f2a38c0f386b5fdfe661ceccbcf911b7a7d2a73d4b9bd985a5deeb6e",
+    "from": "dict-extra/sq/README-upstream.md"
+   }
+  ]
  },
  "yi": {
   "lang": "yi",
@@ -589,6 +854,18 @@
    "dic": "7c122babdcb20c47a87459ab3192c4c2f35900420b84bca35960a1a48de82ee0"
   },
   "licenseFile": "licenses/yi.txt",
-  "sourceFile": "licenses/yi-SOURCE.md"
+  "sourceFile": "licenses/yi-SOURCE.md",
+  "notices": [
+   {
+    "file": "licenses/notices/yi/COPYING.txt",
+    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "from": "dict-extra/yi/COPYING"
+   },
+   {
+    "file": "licenses/notices/yi/README-upstream.md",
+    "sha256": "2d1c3f6d073635f09648731d33d413c16b0c9f9eba7da97b12586c31999b16c5",
+    "from": "dict-extra/yi/README-upstream.md"
+   }
+  ]
  }
 }

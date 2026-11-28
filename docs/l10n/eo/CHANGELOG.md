@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · **Esperanto** · [Latina](../la/CHANGELOG.md)
 
-Versio: 0.5.0 · Laste ĝisdatigita: la 28-an de novembro 2026
+Versio: 0.5.1 · Laste ĝisdatigita: la 28-an de novembro 2026
+
+## 0.5.1 — 2026-11-28
+### Ŝanĝite
+- **Sekureca revizio.** La mesaĝado inter la paĝa skripto kaj la fona skripto estas limigita; enhava sekureca politiko ŝlosas la paĝojn de la etendaĵo (neniuj foraj skriptoj, kadroj aŭ datenoj); la libervola reformulo per loka modelo akceptas nur simplajn http-adresojn `localhost` / `127.0.0.1`, sen identigiloj, kaj rifuzas plusendojn; la konstruo estas reproduktebla kaj malsukcesas ĉe ajna alia reta alvoko, eval aŭ enmeto de HTML; `LICENSE` kaj `NOTICE` troviĝas en la pako; CI-agoj estas fiksitaj al SHA-oj de komitoj.
+- **Permesiloj de vortaroj.** Por ĉiu vortaro estas liveritaj permesilaj avizoj; la bulgara nun estas redistribuata sub GPL-2.0 (la fiksita revizio de la fonto enhavas nur tiun tekston; la trobla permesilo estas atestita nur de npm-metadatenoj) kaj aliĝas al la listo «nur GPL»; pri la kroata la README notas, ke la versio de LGPL ne estas specifita en la fonto.
+
+### Riparite
+- **Dokumentaro, tradukoj kaj retejo:** instala komando por Safari (`dist/safari`), malmodernaj aŭ nekontrolitaj asertoj en la komparoj, grandoj kaj versioj, linio pri postuloj, korektoj de miksitaj alfabetoj kaj terminologio en la interfaco kaj README-oj, privateca teksto laŭ la realaj permesoj, meta-etikedoj de la retejo, dekstre-maldekstra aranĝo kaj superfluo sur malgrandaj ekranoj.
+- Diversaj korektoj el la revizioj de la motoro kaj de la etendaĵo.
 
 ## 0.5.0 — 2026-11-28
 ### Aldonite
 - **27 lingvoj**: Esperanto kaj la latina aliĝas al la 25 de la versio 0.4.0 (interfaco, README, prezenta paĝo, regularoj, vortaroj). Iliaj tradukoj estas maŝintradukoj ankoraŭ ne reviziitaj de denaskaj parolantoj (plej malalta fido: la latina, plus rue, rmy, crh, yi; modera: hy, sq).
-- **Kunpakitaj Hunspell-vortaroj por ĉiuj 27 lingvoj** (30 vortarodosieroj: en-GB, pt-PT kaj la serba en latina skribo estas variantoj). Antaŭe nur ro, en, fr, es kaj pt estis kunpakitaj. Ĉiu vortaro konservas sian propran permesilon, listigitan kun versio, dato de la fonto kaj SHA-256 en `dict/LICENSES.md` kaj `dict/meta.json`; pluraj estas nur-GPL (de, it, cs, mk, eo, la, sq, yi, crh) kaj liveriĝas sub GPL, ne sub MIT.
+- **Kunpakitaj Hunspell-vortaroj por ĉiuj 27 lingvoj** (30 vortarodosieroj: en-GB, pt-PT kaj la serba en latina skribo estas variantoj). Antaŭe nur ro, en, fr, es kaj pt estis kunpakitaj. Ĉiu vortaro konservas sian propran permesilon, listigitan kun versio, dato de la fonto kaj SHA-256 en `dict/LICENSES.md` kaj `dict/meta.json`; pluraj estas nur-GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) kaj liveriĝas sub GPL, ne sub MIT.
 - **Partaj vortlistoj** konstruitaj de la projekto el liberaj fontoj por la krimea tatara, la rusina kaj la romaa (kovro ĉirkaŭ 92–94% de teksto el la sama fako, 44–67% de teknika teksto). Literumado per ili estas **defaŭlte malŝaltita**; opcio ŝaltas ĝin kaj montras nur diskretajn sugestojn.
 - Propraj regularoj por ĉiuj 27 lingvoj (ĉirkaŭ 270 lingvospecifaj regulobjektoj plus 12 komunaj kaj 2 stilaj kontroloj); la germana kaj itala regularoj kreskis de manplena al 13 kaj 11 reguloj. Registro estas generata per `npm run rules`.
 - **Vortara importo el ZIP** (`.zip`, `.oxt`, `.xpi`) enhavanta ĝuste unu `.aff` kaj unu `.dic`, krom la dosiera paro; legata de minimuma enkonstruita ZIP-legilo, nenio estas skribata al disko.

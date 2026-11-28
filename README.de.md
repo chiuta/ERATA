@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Version: 0.5.0 · Letzte Aktualisierung: 28. November 2026
+Version: 0.5.1 · Letzte Aktualisierung: 28. November 2026
 
 ERATA ist eine Browser-Erweiterung, die Rechtschreibung, Grammatik, Zeichensetzung und Typografie **vollständig auf Ihrem Gerät** prüft. Kein Konto, kein Server, keine Telemetrie: Ihr Text verlässt Ihren Rechner nie. ERATA wurde im Clean-Room-Verfahren entwickelt (siehe [CLEANROOM.md](CLEANROOM.md)) und steht unter der MIT-Lizenz.
 
@@ -55,7 +55,7 @@ Seit 0.5.0 liefert jede der 27 Sprachen ein Wörterbuch mit, doch Qualität, Alt
 | Русский (ru) | enthalten | 1.0.9 | 2026-08-19 | MPL-2.0 | vollständig | 15 |
 | Српски (sr) | enthalten | 2019-04 | 2019-04-20 | MPL-2.0 | vollständig | 13 |
 | Slovenčina (sk) | enthalten | 2.4.8 | 2024-09-13 | MPL-1.1 | vollständig | 11 |
-| Български (bg) | enthalten | 4.x | 2018-06-29 | MPL-1.1 | vollständig | 14 |
+| Български (bg) | enthalten | 4.x | 2018-06-29 | GPL-2.0 | vollständig | 14 |
 | Hrvatski (hr) | enthalten | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | vollständig | 12 |
 | Ελληνικά (el) | enthalten | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | vollständig | 12 |
 | ייִדיש (yi) | enthalten | 9f537e5 | 2017-05-11 | GPL-3.0 | vollständig | 6 |
@@ -70,7 +70,7 @@ Seit 0.5.0 liefert jede der 27 Sprachen ein Wörterbuch mit, doch Qualität, Alt
 | Latina (la) | enthalten | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | vollständig | 5 |
 
 - **Qualität.** *Vollständig* ist ein echtes Hunspell-Wörterbuch. *Wortliste* (crh, rmy, rue) ist eine Teilliste, die dieses Projekt aus freien Quellen erstellt hat: etwa 92–94 % Abdeckung bei Text aus derselben Domäne, nur 44–67 % bei Fachtext. Die Rechtschreibprüfung für diese drei ist **standardmäßig aus**; wenn Sie sie in den Optionen einschalten, erscheinen nur dezente Hinweise, mit mehr Fehlalarmen.
-- **Lizenzen.** Die Wörterbücher sind Daten Dritter unter eigenen Lizenzen, nicht unter MIT. Mehrere stehen nur unter der GPL (de, it, cs, mk, eo, la, sq, yi, crh) und werden unter der GPL ausgeliefert, unverändert bis auf die Umkodierung nach UTF-8; wo mehrere Lizenzen zur Wahl stehen, zeigt die Spalte diejenige, unter der ERATA weiterverteilt. Details: [dict/LICENSES.md](dict/LICENSES.md).
+- **Lizenzen.** Die Wörterbücher sind Daten Dritter unter eigenen Lizenzen, nicht unter MIT. Mehrere stehen nur unter der GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) und werden unter der GPL ausgeliefert, unverändert bis auf die Umkodierung nach UTF-8; wo mehrere Lizenzen zur Wahl stehen, zeigt die Spalte diejenige, unter der ERATA weiterverteilt. Details: [dict/LICENSES.md](dict/LICENSES.md). Beim hr nennt die Upstream-Datei nur „LGPL/SISSL“; die LGPL-Version (2.1) ist dort also nicht angegeben.
 - **Regeln.** Jede Sprache erhält zusätzlich 12 gemeinsame Regeln und 2 Stilprüfungen. Die Zahlen zählen Regelobjekte (viele bündeln mehrere Muster) und sagen nichts über die Korrektheit; Rumänisch ist am tiefsten abgedeckt, en, es, pt, fr, la und rmy haben nur wenige.
 - Jedes andere Hunspell-Wörterbuch lässt sich als `.aff`-/`.dic`-Paar oder als ZIP/`.oxt`/`.xpi` mit genau einem Paar importieren; der Spracherkenner kennt nur die 27 oben genannten Sprachen. Höchstens vier Wörterbücher bleiben im Speicher (LRU); das gezippte Paket ist etwa 37 MB groß.
 
@@ -85,9 +85,10 @@ Vorerst wird ERATA aus dem Quellcode gebaut.
 ```bash
 npm i && npm run dicts && npm run build
 ```
+- **Voraussetzungen:** Chromium-basierte Browser (Chrome, Edge, Opera) ab Version 120; Firefox ab 142; Safari ab 17 (ungetestet).
 - **Chrome / Edge / Opera:** `chrome://extensions` öffnen, Entwicklermodus aktivieren, „Entpackte Erweiterung laden“ wählen und `dist/chrome` auswählen.
 - **Firefox:** `about:debugging` öffnen, „Temporäres Add-on laden“ wählen und `dist/firefox/manifest.json` auswählen.
-- **Safari (über Xcode, nur macOS):** `xcrun safari-web-extension-converter dist/chrome`, anschließend das erzeugte Xcode-Projekt bauen und starten. Die Safari-Version wurde vom Autor **nicht getestet**; siehe [docs/SAFARI.md](docs/SAFARI.md).
+- **Safari (über Xcode, nur macOS):** `xcrun safari-web-extension-converter dist/safari`, anschließend das erzeugte Xcode-Projekt bauen und starten. Die Safari-Version wurde vom Autor **nicht getestet**; siehe [docs/SAFARI.md](docs/SAFARI.md).
 
 ## Clean Room
 ERATA enthält nichts aus Code, Regeln (XML/Java), Daten oder Meldungstexten von LanguageTool oder anderen Korrekturprogrammen und leitet nichts davon ab. Der Hunspell-Parser, die Regeln, die Spracherkennung und die Vorschlagsalgorithmen wurden von Grund auf geschrieben, nach öffentlichen Formatbeschreibungen und aus allgemeinem Wissen über Grammatik und Typografie. Die enthaltenen Wörterbücher sind eigenständige Hunspell-Projekte mit eigenen Lizenzen ([dict/LICENSES.md](dict/LICENSES.md)). Vollständige Methode: [CLEANROOM.md](CLEANROOM.md).
@@ -99,15 +100,16 @@ Ausführliche Fassung mit Quellen und Vorbehalten: [docs/COMPARISON.md](docs/COM
 - **Harper:** ebenfalls vollständig lokal und sehr aktiv, aber nur für Englisch.
 - **Eingebaute Rechtschreibprüfung des Browsers:** im Basismodus lokal, nur Rechtschreibung, keine Grammatik.
 - **Vale und LTeX+:** Werkzeuge für Entwickler (Editoren, Kommandozeile), keine Browser-Erweiterungen.
-- **Wo ERATA nützlich ist:** eine lokale Erweiterung, die Rechtschreibung und gezielte Regeln für Rumänisch, Französisch, Spanisch, Portugiesisch und Englisch verbindet, mit Diakritika-Wiederherstellung, eigenen Regeln und importierten Wörterbüchern. Für Rumänisch deuten die gefundenen Quellen darauf hin, dass die etablierten Lösungen vergleichsweise schwach sind (Microsoft Editor: nur Rechtschreibung; LanguageTool führt Rumänisch als inaktiv); das beruht auf öffentlichen Angaben, nicht auf einem Vergleichstest.
+- **Wo ERATA nützlich ist:** eine lokale Erweiterung, die Rechtschreibung und gezielte Regeln für Rumänisch, Französisch, Spanisch, Portugiesisch und Englisch verbindet, mit Diakritika-Wiederherstellung, eigenen Regeln und importierten Wörterbüchern. Für Rumänisch deuten die gefundenen Quellen darauf hin, dass die etablierten Lösungen vergleichsweise schwach sind (Microsoft Editor: nur Rechtschreibung; die Projektseite von LanguageTool zeigt keine neueren Regeländerungen für Rumänisch); das beruht auf öffentlichen Angaben, nicht auf einem Vergleichstest.
 - **Wo ERATA unterliegt:** ERATA hat etwa 270 sprachspezifische Regelobjekte, verteilt auf 27 Sprachen, dazu 12 gemeinsame Regeln und 2 Stilprüfungen (grobe, nicht geprüfte Zählung von Objekten), gegenüber Tausenden Regeln pro Hauptsprache bei LanguageTool; die meisten seit 0.4.0 hinzugekommenen Sprachen haben 5 bis 15 Regeln und stützen sich vor allem auf die Wörterbuch-Rechtschreibung. Eine Messung von Präzision/Recall an einem unabhängigen Korpus gibt es nicht: Die Evaluationssets hat der Autor geschrieben.
 
 ## Bekannte Grenzen
 - Weit weniger Grammatikregeln als bei etablierten Korrekturprogrammen; keine statistische Ebene für Fehler mit real existierenden Wörtern.
+- Es werden nur die ersten 80 000 Zeichen des Textes eines Feldes geprüft; der Rest bleibt ungeprüft.
 - Kein Google Docs (Canvas-Editor), kein Mobilbetrieb, keine Desktop- oder Textverarbeitungs-Integration.
 - Automatische Tests laufen nur in Chromium. Firefox besteht `web-ext lint`, wurde hier aber nicht in einem Browser ausgeführt. Safari ist ungetestet.
 - Krimtatarisch, Russinisch und Romani haben nur Teil-Wortlisten: Die Rechtschreibprüfung ist standardmäßig aus und erzeugt eingeschaltet mehr Fehlalarme. Die übrigen Wörterbücher unterscheiden sich in Alter und Qualität (einige stammen von 2017–2019).
-- Die mitgelieferten GPL-Wörterbücher stehen unter ihren eigenen Lizenzen, nicht unter MIT. Das Paket ist gezippt etwa 37 MB groß (entpackt etwa 145 MB), weil es 30 Wörterbücher enthält.
+- Die mitgelieferten GPL-Wörterbücher stehen unter ihren eigenen Lizenzen, nicht unter MIT. Das Paket ist gezippt etwa 37 MB groß (entpackt etwa 150 MB), weil es 30 Wörterbücher enthält.
 - Die Übersetzungen der Oberfläche und der Dokumente sind ungeprüfte maschinelle Übersetzungen, und die Evaluationssets hat der Autor geschrieben; sie sind kein unabhängiger Maßstab.
 - Kein unabhängiges Barrierefreiheits-Audit.
 - Das Projekt ist neu (erste Versionen vom 18. November 2026): noch keine Nutzerschaft, keine Erfahrungswerte.
@@ -118,7 +120,7 @@ Erfordert Node.js >= 24.
 npm i            # Abhängigkeiten installieren
 npm run dicts    # Hunspell-Wörterbücher nach dict/ kopieren
 npm test         # Unit-Tests
-npm run build    # erzeugt dist/chrome und dist/firefox
+npm run build    # erzeugt dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` erstellt zusätzlich `.zip`-Archive.
 

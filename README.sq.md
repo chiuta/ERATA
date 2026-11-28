@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · **Shqip** · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Versioni: 0.5.0 · Përditësuar së fundi: 28 nëntor 2026
+Versioni: 0.5.1 · Përditësuar së fundi: 28 nëntor 2026
 
 ERATA është një shtesë shfletuesi që kontrollon drejtshkrimin, gramatikën, pikësimin dhe tipografinë **tërësisht në pajisjen tuaj**. Nuk ka llogari, server apo telemetri: teksti juaj nuk e lë kurrë kompjuterin tuaj. Është shkruar sipas metodës clean-room (shih [CLEANROOM.md](CLEANROOM.md)) dhe publikohet nën licencën MIT.
 
@@ -55,7 +55,7 @@ Nga 0.5.0 secila nga 27 gjuhët ka fjalor të përfshirë, por cilësia, mosha d
 | Русский (ru) | i përfshirë | 1.0.9 | 2026-08-19 | MPL-2.0 | i plotë | 15 |
 | Српски (sr) | i përfshirë | 2019-04 | 2019-04-20 | MPL-2.0 | i plotë | 13 |
 | Slovenčina (sk) | i përfshirë | 2.4.8 | 2024-09-13 | MPL-1.1 | i plotë | 11 |
-| Български (bg) | i përfshirë | 4.x | 2018-06-29 | MPL-1.1 | i plotë | 14 |
+| Български (bg) | i përfshirë | 4.x | 2018-06-29 | GPL-2.0 | i plotë | 14 |
 | Hrvatski (hr) | i përfshirë | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | i plotë | 12 |
 | Ελληνικά (el) | i përfshirë | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | i plotë | 12 |
 | ייִדיש (yi) | i përfshirë | 9f537e5 | 2017-05-11 | GPL-3.0 | i plotë | 6 |
@@ -70,7 +70,7 @@ Nga 0.5.0 secila nga 27 gjuhët ka fjalor të përfshirë, por cilësia, mosha d
 | Latina (la) | i përfshirë | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | i plotë | 5 |
 
 - **Cilësia.** *I plotë* është një fjalor i vërtetë Hunspell. *Listë fjalësh* (crh, rmy, rue) është një listë e pjesshme që ky projekt e ndërtoi nga burime të lira: mbulon rreth 92–94 % të tekstit nga e njëjta fushë, por vetëm 44–67 % të tekstit teknik. Drejtshkrimi për këto tri është **i çaktivizuar si parazgjedhje**; nëse e aktivizoni te opsionet, shfaq vetëm sugjerime diskrete, me më shumë alarme false.
-- **Licencat.** Fjalorët janë të dhëna të palëve të treta nën licencat e tyre, jo nën MIT. Disa janë vetëm GPL (de, it, cs, mk, eo, la, sq, yi, crh) dhe shpërndahen nën GPL, të pandryshuar përveç kodimit në UTF-8; kur autorët ofrojnë disa licenca, kolona tregon atë nën të cilën i rishpërndan ERATA. Detaje: [dict/LICENSES.md](dict/LICENSES.md).
+- **Licencat.** Fjalorët janë të dhëna të palëve të treta nën licencat e tyre, jo nën MIT. Disa janë vetëm GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) dhe shpërndahen nën GPL, të pandryshuar përveç kodimit në UTF-8; kur autorët ofrojnë disa licenca, kolona tregon atë nën të cilën i rishpërndan ERATA. Detaje: [dict/LICENSES.md](dict/LICENSES.md). Për hr, skedari burimor thotë vetëm «LGPL/SISSL», pra versioni i LGPL-së (2.1) nuk është caktuar aty.
 - **Rregullat.** Çdo gjuhë merr edhe 12 rregulla të përbashkëta dhe 2 kontrolle stili. Numrat numërojnë objekte-rregulla (shumë bashkojnë disa modele) dhe nuk thonë asgjë për saktësinë; rumanishtja është më e thella, ndërsa en, es, pt, fr, la dhe rmy kanë vetëm pak.
 - Çdo fjalor tjetër Hunspell mund të importohet si çift `.aff` + `.dic` ose si paketë ZIP/`.oxt`/`.xpi` me një çift; zbuluesi i gjuhës njeh vetëm 27 gjuhët më sipër. Në memorie mbeten më së shumti katër fjalorë (LRU); paketa e ngjeshur është rreth 37 MB.
 
@@ -85,9 +85,10 @@ Për momentin ERATA ndërtohet nga kodi burimor.
 ```bash
 npm i && npm run dicts && npm run build
 ```
+- **Kërkesat:** shfletues të bazuar në Chromium (Chrome, Edge, Opera) në versionin 120 ose më të ri; Firefox 142 ose më i ri; Safari 17 ose më i ri (i patestuar).
 - **Chrome / Edge / Opera:** hapni `chrome://extensions`, aktivizoni modalitetin e zhvilluesit (Developer mode), zgjidhni «Ngarko të pambështjellë» (“Load unpacked”) dhe përzgjidhni `dist/chrome`.
 - **Firefox:** hapni `about:debugging`, zgjidhni «Ngarko shtesë të përkohshme» (“Load Temporary Add-on”) dhe përzgjidhni `dist/firefox/manifest.json`.
-- **Safari (përmes Xcode, vetëm macOS):** `xcrun safari-web-extension-converter dist/chrome`, pastaj ndërtoni dhe nisni projektin Xcode të gjeneruar. Versioni për Safari **nuk është testuar** nga autori; shih [docs/SAFARI.md](docs/SAFARI.md).
+- **Safari (përmes Xcode, vetëm macOS):** `xcrun safari-web-extension-converter dist/safari`, pastaj ndërtoni dhe nisni projektin Xcode të gjeneruar. Versioni për Safari **nuk është testuar** nga autori; shih [docs/SAFARI.md](docs/SAFARI.md).
 
 ## Clean-room
 ERATA nuk përmban dhe nuk buron nga asgjë e kodit, rregullave (XML/Java), të dhënave apo teksteve të mesazheve të LanguageTool ose të ndonjë korrektuesi tjetër. Analizuesi i Hunspell, rregullat, zbuluesi i gjuhës dhe algoritmet e sugjerimeve janë shkruar nga e para, mbi bazën e përshkrimeve publike të formateve dhe të njohurive të përgjithshme për gramatikën e tipografinë. Fjalorët e përfshirë janë projekte të pavarura Hunspell me licencat e tyre ([dict/LICENSES.md](dict/LICENSES.md)). Metoda e plotë: [CLEANROOM.md](CLEANROOM.md).
@@ -99,15 +100,16 @@ Përshkrimi i plotë me burime dhe rezerva: [docs/COMPARISON.md](docs/COMPARISON
 - **Harper:** gjithashtu plotësisht lokal dhe shumë aktiv në zhvillim, por vetëm për anglishten.
 - **Kontrolli i drejtshkrimit i shfletuesit:** lokal në modalitetin bazë, vetëm drejtshkrim, pa gramatikë.
 - **Vale dhe LTeX+:** vegla zhvillimi për redaktues dhe për rreshtin e komandave, jo shtesa shfletuesi.
-- **Ku është e dobishme ERATA:** një shtesë lokale shfletuesi që kombinon drejtshkrimin dhe rregulla të synuara për rumanishten, frëngjishten, spanjishten, portugalishten dhe anglishten, me rikthim të shenjave diakritike, rregulla të veta dhe fjalorë të importuar. Për rumanishten, burimet e gjetura sugjerojnë se zgjidhjet ekzistuese janë relativisht të varfra (vetëm drejtshkrim te Microsoft Editor; LanguageTool e shënon rumanishten si joaktive); kjo pasqyron deklarata publike, jo një matje krahasuese.
+- **Ku është e dobishme ERATA:** një shtesë lokale shfletuesi që kombinon drejtshkrimin dhe rregulla të synuara për rumanishten, frëngjishten, spanjishten, portugalishten dhe anglishten, me rikthim të shenjave diakritike, rregulla të veta dhe fjalorë të importuar. Për rumanishten, burimet e gjetura sugjerojnë se zgjidhjet ekzistuese janë relativisht të varfra (vetëm drejtshkrim te Microsoft Editor; faqja e projektit LanguageTool nuk tregon ndryshime të fundit rregullash për rumanishten); kjo pasqyron deklarata publike, jo një matje krahasuese.
 - **Ku humbet:** ERATA ka rreth 270 objekte-rregulla specifike për gjuhët, të shpërndara në 27 gjuhë, plus 12 rregulla të përbashkëta dhe 2 kontrolle stili (numërim i përafërt, i paauditur objektesh), kundrejt mijëra rregullave për gjuhë të madhe në LanguageTool; shumica e gjuhëve të shtuara nga 0.4.0 kanë 5–15 rregulla dhe mbështeten kryesisht te drejtshkrimi nga fjalori. Nuk ka matje të saktësisë/mbulimit në një korpus të pavarur: bashkësitë e vlerësimit i ka shkruar autori.
 
 ## Kufizime të njohura
 - Shumë më pak rregulla gramatike se korrektuesit e vendosur prej kohësh; nuk ka shtresë statistikore për gabimet me fjalë të vlefshme.
+- Kontrollohen vetëm 80 000 shenjat e para të tekstit të një fushe; pjesa tjetër mbetet e pakontrolluar.
 - Pa Google Docs (redaktues canvas), pa celular, pa integrim me desktopin apo me përpunuesit e tekstit.
 - Testet automatike të shfletuesit ekzekutohen vetëm në Chromium. Firefox kalon `web-ext lint`, por këtu nuk është provuar në shfletues. Safari nuk është testuar.
 - Tatarishtja e Krimesë, rusinishtja dhe romanishtja kanë vetëm lista fjalësh të pjesshme: drejtshkrimi është i çaktivizuar si parazgjedhje dhe, kur aktivizohet, jep më shumë alarme false. Fjalorët e tjerë ndryshojnë në moshë dhe cilësi (disa janë nga 2017–2019).
-- Fjalorët GPL të përfshirë shpërndahen nën licencat e tyre, jo nën MIT. Paketa është rreth 37 MB e ngjeshur (rreth 145 MB e shpaketuar) sepse përmban 30 fjalorë.
+- Fjalorët GPL të përfshirë shpërndahen nën licencat e tyre, jo nën MIT. Paketa është rreth 37 MB e ngjeshur (rreth 150 MB e shpaketuar) sepse përmban 30 fjalorë.
 - Përkthimet e ndërfaqes dhe të dokumenteve janë përkthime automatike të parevizionuara, dhe bashkësitë e vlerësimit i ka shkruar autori, ndaj nuk janë standard i pavarur.
 - Pa auditim të pavarur të qasshmërisë.
 - Projekti është i ri (versionet e para janë datuar më 18 nëntor 2026): ende pa bazë përdoruesish dhe pa histori të provuar.
@@ -118,7 +120,7 @@ Kërkon Node.js >= 24.
 npm i            # instalon varësitë
 npm run dicts    # kopjon fjalorët Hunspell te dict/
 npm test         # teste njësi
-npm run build    # krijon dist/chrome dhe dist/firefox
+npm run build    # krijon dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` krijon përveç kësaj arkiva `.zip`.
 

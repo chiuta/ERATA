@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · **Polski** · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Wersja: 0.5.0 · Ostatnia aktualizacja: 28 listopada 2026
+Wersja: 0.5.1 · Ostatnia aktualizacja: 28 listopada 2026
+
+## 0.5.1 — 2026-11-28
+### Zmieniono
+- **Audyt bezpieczeństwa.** Komunikacja między skryptem strony a skryptem w tle jest ograniczona; polityka bezpieczeństwa treści blokuje strony rozszerzenia (bez zdalnych skryptów, ramek i danych); opcjonalne przeformułowanie lokalnym modelem przyjmuje tylko zwykłe adresy http `localhost` / `127.0.0.1`, bez danych uwierzytelniających, i odrzuca przekierowania; kompilacja jest powtarzalna i kończy się błędem przy każdym innym wywołaniu sieciowym, eval lub wstrzykiwaniu HTML; `LICENSE` i `NOTICE` są w pakiecie; akcje CI są przypięte do SHA commitów.
+- **Licencje słowników.** Do każdego słownika dołączane są informacje o licencji; bułgarski jest teraz dystrybuowany na GPL-2.0 (przypięta rewizja źródła zawiera tylko ten tekst; potrójną licencję potwierdzają wyłącznie metadane npm) i trafia na listę „tylko GPL”; dla chorwackiego README zaznacza, że wersja LGPL nie jest określona w źródle.
+
+### Naprawiono
+- **Dokumentacja, tłumaczenia i strona:** polecenie instalacji dla Safari (`dist/safari`), nieaktualne lub niezweryfikowane twierdzenia w porównaniach, rozmiary i wersje, wiersz z wymaganiami, poprawki mieszanych alfabetów i terminologii w interfejsie i README, tekst o prywatności zgodny z rzeczywistymi uprawnieniami, znaczniki meta strony, układ od prawej do lewej i przepełnienie na małych ekranach.
+- Różne poprawki z audytów silnika i rozszerzenia.
 
 ## 0.5.0 — 2026-11-28
 ### Dodano
 - **27 języków**: do 25 języków z wersji 0.4.0 dołączają esperanto i łacina (interfejs, README, strona prezentacyjna, pakiety reguł, słowniki). Ich tłumaczenia są tłumaczeniami maszynowymi, których nie sprawdzili jeszcze rodzimi użytkownicy języka (najniższe zaufanie: łacina, a także rue, rmy, crh, yi; umiarkowane: hy, sq).
-- **Dołączone słowniki Hunspell dla wszystkich 27 języków** (30 plików słowników: en-GB, pt-PT i serbski w alfabecie łacińskim są wariantami). Wcześniej dołączone były tylko ro, en, fr, es i pt. Każdy słownik zachowuje własną licencję, podaną wraz z wersją, datą publikacji źródła i SHA-256 w `dict/LICENSES.md` i `dict/meta.json`; kilka z nich jest wyłącznie na GPL (de, it, cs, mk, eo, la, sq, yi, crh) i jest dystrybuowanych na GPL, a nie MIT.
+- **Dołączone słowniki Hunspell dla wszystkich 27 języków** (30 plików słowników: en-GB, pt-PT i serbski w alfabecie łacińskim są wariantami). Wcześniej dołączone były tylko ro, en, fr, es i pt. Każdy słownik zachowuje własną licencję, podaną wraz z wersją, datą publikacji źródła i SHA-256 w `dict/LICENSES.md` i `dict/meta.json`; kilka z nich jest wyłącznie na GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) i jest dystrybuowanych na GPL, a nie MIT.
 - **Częściowe listy słów** zbudowane przez projekt z wolnych źródeł dla tatarskiego krymskiego, rusińskiego i romskiego (pokrycie około 92–94% tekstu z tej samej dziedziny, 44–67% tekstu technicznego). Sprawdzanie pisowni z nimi jest **domyślnie wyłączone**; opcja je włącza i pokazuje tylko dyskretne podpowiedzi.
 - Własne pakiety reguł dla wszystkich 27 języków (około 270 obiektów reguł specyficznych dla języka plus 12 wspólnych i 2 kontrole stylu); pakiety dla niemieckiego i włoskiego urosły z kilku do 13 i 11 reguł. Rejestr jest generowany poleceniem `npm run rules`.
 - **Import słownika z pliku ZIP** (`.zip`, `.oxt`, `.xpi`) zawierającego dokładnie jeden plik `.aff` i jeden `.dic`, obok pary plików; odczyt przez minimalny wbudowany czytnik ZIP, nic nie jest zapisywane na dysk.

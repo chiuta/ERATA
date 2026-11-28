@@ -1,7 +1,16 @@
 // Tokenizare, împărțire în paragrafe și propoziții. Implementare proprie.
 
-export const TOKEN_RE =
-  /(?<url>(?:https?:\/\/|ftp:\/\/|www\.)[^\s<>"')\]]+)|(?<email>(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]{1,64}@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+)|(?<tag>[@#][\p{L}\p{N}_]+)|(?<word>[\p{L}\p{M}\p{N}]+(?:(?:['’ʼ\-\u05BE\u05F3\u05F4\u058A]|(?<=\p{Script=Armenian})[\u055B\u055C\u055E])[\p{L}\p{M}\p{N}]+)*(?:(?<=\p{Script=Armenian})[\u055B\u055C\u055E])?)|(?<space>\s+)|(?<punct>[\s\S])/gu;
+// Cuvânt: litere/semne/cifre; în interior pot sta cratime (inclusiv U+2010/2011), apostrofuri (inclusiv ´ ` ‘) și caractere
+// invizibile (U+00AD silabisire moale, U+200B–200D, U+2060, U+FEFF) lipite de litere — texte copiate de pe web/PDF.
+const W = String.raw`[\p{L}\p{M}\p{N}]+(?:[\u00AD\u200C\u200D\u2060\uFEFF][\p{L}\p{M}\p{N}]+)*`;
+const SEP = String.raw`'’ʼ´\u0060‘\-\u2010\u2011\u05BE\u05F3\u05F4\u058A`;
+export const TOKEN_RE = new RegExp(
+  String.raw`(?<url>(?:https?:\/\/|ftp:\/\/|www\.)[^\s<>"')\]]+)|(?<email>(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]{1,64}@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+)|(?<tag>[@#][\p{L}\p{N}_]+)|(?<word>${W}(?:(?:[${SEP}]|(?<=\p{Script=Armenian})[\u055B\u055C\u055E])${W})*(?:(?<=\p{Script=Armenian})[\u055B\u055C\u055E])?)|(?<space>\s+)|(?<punct>[\s\S])`,
+  'gu',
+);
+
+/** Cuvânt curățat pentru dicționar: fără caractere invizibile, cu cratima și apostroful uzuale. */
+export const cleanWord = (w) => w.replace(/[\u00AD\u200C\u200D\u2060\uFEFF]/g, '').replace(/[\u2010\u2011]/g, '-').replace(/[´`‘]/g, "'");
 
 /** @returns {{text:string,start:number,end:number,type:string}[]} */
 export function tokenize(text) {

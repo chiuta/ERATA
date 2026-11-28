@@ -1,19 +1,27 @@
 name: Safari (netestat)
 on:
   workflow_dispatch:
+
+permissions: {}
+
 jobs:
   safari:
     runs-on: macos-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: latest
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: node scripts/fetch-dicts.mjs --verify
       - run: npm run build
       - run: xcrun safari-web-extension-converter dist/safari --project-location build/safari --app-name ERATA --bundle-identifier tf.trom.erata --no-open --no-prompt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: erata-safari-xcode-project
           path: build/safari

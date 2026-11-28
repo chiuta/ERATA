@@ -2,7 +2,7 @@
 
 **English** · [Română](l10n/ro/SAFARI.md) · [Français](l10n/fr/SAFARI.md) · [Italiano](l10n/it/SAFARI.md) · [Español](l10n/es/SAFARI.md) · [Português](l10n/pt/SAFARI.md) · [Deutsch](l10n/de/SAFARI.md) · [Magyar](l10n/hu/SAFARI.md) · [Українська](l10n/uk/SAFARI.md) · [Türkçe](l10n/tr/SAFARI.md) · [Qırımtatarca](l10n/crh/SAFARI.md) · [Русский](l10n/ru/SAFARI.md) · [Српски](l10n/sr/SAFARI.md) · [Slovenčina](l10n/sk/SAFARI.md) · [Български](l10n/bg/SAFARI.md) · [Hrvatski](l10n/hr/SAFARI.md) · [Ελληνικά](l10n/el/SAFARI.md) · [ייִדיש](l10n/yi/SAFARI.md) · [Čeština](l10n/cs/SAFARI.md) · [Polski](l10n/pl/SAFARI.md) · [Հայերեն](l10n/hy/SAFARI.md) · [Русиньскый](l10n/rue/SAFARI.md) · [Shqip](l10n/sq/SAFARI.md) · [Македонски](l10n/mk/SAFARI.md) · [Romani](l10n/rmy/SAFARI.md) · [Esperanto](l10n/eo/SAFARI.md) · [Latina](l10n/la/SAFARI.md)
 
-Version: 0.5.0 · Last updated: 28 November 2026
+Version: 0.5.1 · Last updated: 28 November 2026
 
 **Warning:** the Safari build has not been tested by the author. It requires macOS and Xcode.
 

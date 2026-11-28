@@ -86,7 +86,7 @@ function lowerNameRule(id, specs, msg) {
 }
 
 export const csPack = {
-  abbr: L('viz atd apod např tzv tj tzn mj resp popř příp str č čl odst obr tab ing mgr mudr judr phdr rndr bc doc prof dr sv ul nám tel roč stol tis mil mld sb zák kap srov pozn'),
+  abbr: L('viz atd apod např tzv tj tzn mj resp popř příp str č čl odst obr tab ing mgr mudr judr phdr rndr bc doc prof dr sv ul nám tel csc drsc phd dis roč stol tis mil mld sb zák kap srov pozn'),
   repeatOk: L('se to je'),
 };
 

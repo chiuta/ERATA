@@ -1,0 +1,11 @@
+# Actualizări propuse (nu automate) pentru acțiunile fixate pe SHA și pentru dependențele de dezvoltare.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly

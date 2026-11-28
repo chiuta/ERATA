@@ -45,3 +45,22 @@ export function lexiconHas(lang, word) {
   const w = word.toLowerCase();
   return INTL.has(w) || !!EXTRA[lang]?.has(w);
 }
+
+// Locuțiuni latinești folosite neschimbate în toate limbile: nu primesc alarme de ortografie/gramatică/stil.
+const LATIN = [
+  'in vitro', 'in vivo', 'in situ', 'in extenso', 'in memoriam', 'in flagrante(?: delicto)?', 'in absentia', 'in toto', 'in utero', 'in silico',
+  'in nuce', 'in medias res', 'in fine', 'in camera', 'in dubio pro reo', 'ad hoc', 'ad hominem', 'ad litteram', 'ad libitum', 'ad interim', 'ad infinitum',
+  'ad valorem', 'ad nauseam', 'a priori', 'a posteriori', 'et al', 'status quo', 'per se', 'per capita', 'pro forma', 'pro bono', 'vice versa', 'de facto', 'de jure',
+  'ex aequo', 'ex officio', 'ex cathedra', 'ipso facto', 'ipso jure', 'sine qua non', 'sine die', 'modus operandi', 'modus vivendi', 'curriculum vitae',
+  'alma mater', 'honoris causa', 'persona non grata', 'mea culpa', 'terra incognita', '(?:magna |summa |)cum laude', 'bona fide', 'habeas corpus', 'quid pro quo',
+  'sui generis', 'tabula rasa', 'verbatim', 'ibidem', 'idem', 'loco citato', 'opere citato', 'passim', 'circa', 'grosso modo', 'mutatis mutandis', 'rara avis', 'carpe diem',
+];
+const LATIN_RE = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${LATIN.join('|')})(?![\\p{L}\\p{M}\\p{N}])`, 'giu');
+
+/** Intervale {start,end} ale locuțiunilor latinești din text (nimic pentru latină). */
+export function latinPhraseSpans(text, lang) {
+  if (lang === 'la' || text.length > 200000) return [];
+  const out = [];
+  for (const m of text.matchAll(LATIN_RE)) out.push({ start: m.index, end: m.index + m[0].length });
+  return out;
+}

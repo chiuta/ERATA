@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · **Türkçe** · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Sürüm: 0.5.0 · Son güncelleme: 28 Kasım 2026
+Sürüm: 0.5.1 · Son güncelleme: 28 Kasım 2026
 
 ERATA, yazımı, dil bilgisini, noktalamayı ve tipografiyi **tamamen cihazınızda** denetleyen bir tarayıcı eklentisidir. Hesap, sunucu ya da telemetri yoktur: metniniz bilgisayarınızdan asla çıkmaz. Sıfırdan, clean-room yöntemiyle yazılmıştır ([CLEANROOM.md](CLEANROOM.md) dosyasına bakın) ve MIT lisansıyla yayımlanmıştır.
 
@@ -13,7 +13,7 @@ ERATA, yazımı, dil bilgisini, noktalamayı ve tipografiyi **tamamen cihazını
 - **Diyakritik işaretlerin geri getirilmesi** (ro, fr, es, pt); yalnızca düzeltmenin belirsiz olmadığı yerlerde uygulanır.
 - Erişilebilir işaretler: hata türleri yalnızca renkle değil, çizgi biçimiyle de (dalgalı, düz, kesikli, noktalı) ayırt edilir.
 - Kişisel sözlük, düzenli ifadelere (regex) dayalı özel kurallar, site başına açma/kapama anahtarı, ayarları içe ve dışa aktarma, herhangi bir Hunspell sözlüğünü içe aktarma.
-- Text Studio sayfası, “Tümünü düzelt”, okunabilirlik puanı, iki üslup denetimi (çok uzun cümleler, birbirine yakın tekrarlar).
+- Metin stüdyosu sayfası, “Tümünü düzelt”, okunabilirlik puanı, iki üslup denetimi (çok uzun cümleler, birbirine yakın tekrarlar).
 - İsteğe bağlı olarak **yerel** bir model üzerinden yeniden yazma (yalnızca `localhost` üzerindeki OpenAI uyumlu uç nokta); varsayılan olarak kapalıdır.
 - 27 dilde arayüz: 8 temel dil (ro, en, fr, it, es, pt, de, hu), Romanya’nın ulusal azınlık dilleri ve 0.5.0 ile gelen Esperanto ve Latince. Arayüz dili, denetlenen dilden bağımsızdır.
 
@@ -55,7 +55,7 @@ Ayarlayabileceğiniz veya kullanabileceğiniz her şey tek yerde.
 | Русский (ru) | yerleşik | 1.0.9 | 2026-08-19 | MPL-2.0 | tam | 15 |
 | Српски (sr) | yerleşik | 2019-04 | 2019-04-20 | MPL-2.0 | tam | 13 |
 | Slovenčina (sk) | yerleşik | 2.4.8 | 2024-09-13 | MPL-1.1 | tam | 11 |
-| Български (bg) | yerleşik | 4.x | 2018-06-29 | MPL-1.1 | tam | 14 |
+| Български (bg) | yerleşik | 4.x | 2018-06-29 | GPL-2.0 | tam | 14 |
 | Hrvatski (hr) | yerleşik | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | tam | 12 |
 | Ελληνικά (el) | yerleşik | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | tam | 12 |
 | ייִדיש (yi) | yerleşik | 9f537e5 | 2017-05-11 | GPL-3.0 | tam | 6 |
@@ -70,7 +70,7 @@ Ayarlayabileceğiniz veya kullanabileceğiniz her şey tek yerde.
 | Latina (la) | yerleşik | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | tam | 5 |
 
 - **Kalite.** *Tam*, gerçek bir Hunspell sözlüğüdür. *Sözcük listesi* (crh, rmy, rue), bu projenin özgür kaynaklardan derlediği kısmi bir listedir: aynı alandan metinde yaklaşık %92–94, teknik metinde yalnızca %44–67 kapsar. Bu üç dilde yazım denetimi **varsayılan olarak kapalıdır**; seçeneklerden açarsanız yalnızca ölçülü ipuçları gösterir ve daha fazla yanlış alarm verir.
-- **Lisanslar.** Sözlükler, kendi lisansları altındaki üçüncü taraf verileridir; MIT kapsamında değildir. Birçoğu yalnızca GPL’dir (de, it, cs, mk, eo, la, sq, yi, crh) ve UTF-8’e dönüştürme dışında değiştirilmeden GPL altında dağıtılır; yazarlar birden çok lisans sunuyorsa sütun, ERATA’nın dağıttığı lisansı gösterir. Ayrıntılar: [dict/LICENSES.md](dict/LICENSES.md).
+- **Lisanslar.** Sözlükler, kendi lisansları altındaki üçüncü taraf verileridir; MIT kapsamında değildir. Birçoğu yalnızca GPL’dir (de, it, cs, bg, mk, eo, la, sq, yi, crh) ve UTF-8’e dönüştürme dışında değiştirilmeden GPL altında dağıtılır; yazarlar birden çok lisans sunuyorsa sütun, ERATA’nın dağıttığı lisansı gösterir. Ayrıntılar: [dict/LICENSES.md](dict/LICENSES.md). hr için kaynak dosya yalnızca “LGPL/SISSL” diyor; yani LGPL sürümü (2.1) orada belirtilmemiş.
 - **Kurallar.** Her dil ayrıca 12 ortak kural ve 2 üslup denetimi alır. Sayılar kural nesnelerini sayar (çoğu birkaç deseni bir arada tutar) ve doğruluk hakkında bir şey söylemez; en derin Rumence’dir, en, es, pt, fr, la ve rmy’de yalnızca birkaç kural vardır.
 - Başka herhangi bir Hunspell sözlüğü `.aff` + `.dic` çifti olarak ya da tek çift içeren bir ZIP/`.oxt`/`.xpi` paketi olarak içe aktarılabilir; dil algılayıcı yalnızca yukarıdaki 27 dili tanır. Bellekte en çok dört sözlük tutulur (LRU); sıkıştırılmış paket yaklaşık 37 MB’tır.
 
@@ -85,9 +85,10 @@ ERATA şimdilik kaynak koddan derlenmektedir.
 ```bash
 npm i && npm run dicts && npm run build
 ```
+- **Gereksinimler:** Chromium tabanlı tarayıcılar (Chrome, Edge, Opera) 120 veya daha yeni sürüm; Firefox 142 veya daha yenisi; Safari 17 veya daha yenisi (test edilmedi).
 - **Chrome / Edge / Opera:** `chrome://extensions` adresini açın, Geliştirici modunu etkinleştirin, “Paketlenmemiş öğe yükle”yi seçin ve `dist/chrome` klasörünü gösterin.
 - **Firefox:** `about:debugging` adresini açın, “Geçici Eklenti Yükle”yi seçin ve `dist/firefox/manifest.json` dosyasını gösterin.
-- **Safari (Xcode ile, yalnızca macOS):** `xcrun safari-web-extension-converter dist/chrome`, ardından oluşturulan Xcode projesini derleyip çalıştırın. Safari sürümü yazar tarafından **test edilmemiştir**; bkz. [docs/SAFARI.md](docs/SAFARI.md).
+- **Safari (Xcode ile, yalnızca macOS):** `xcrun safari-web-extension-converter dist/safari`, ardından oluşturulan Xcode projesini derleyip çalıştırın. Safari sürümü yazar tarafından **test edilmemiştir**; bkz. [docs/SAFARI.md](docs/SAFARI.md).
 
 ## Clean-room
 ERATA, LanguageTool'un ya da başka herhangi bir denetleyicinin kodundan, kurallarından (XML/Java), verilerinden veya ileti metinlerinden hiçbir şey içermez ve hiçbir şey türetmez. Hunspell ayrıştırıcısı, kurallar, dil algılayıcı ve öneri algoritmaları; kamuya açık biçim tanımlarından ve dil bilgisi ile tipografiye ilişkin genel bilgiden yola çıkılarak sıfırdan yazılmıştır. Yerleşik sözlükler, kendi lisanslarına sahip bağımsız Hunspell projeleridir ([dict/LICENSES.md](dict/LICENSES.md)). Yöntemin tamamı: [CLEANROOM.md](CLEANROOM.md).
@@ -99,15 +100,16 @@ Kaynaklar ve çekincelerle birlikte tam metin: [docs/COMPARISON.md](docs/COMPARI
 - **Harper:** o da tamamen yerel ve çok etkin biçimde geliştiriliyor, ancak yalnızca İngilizce için.
 - **Tarayıcının yerleşik yazım denetimi:** temel kipinde yerel; yalnızca yazım denetimi yapar, dil bilgisi denetimi yoktur.
 - **Vale ve LTeX+:** düzenleyiciler ve komut satırı için geliştirici araçları; tarayıcı eklentisi değildir.
-- **ERATA'nın yararlı olduğu yer:** Rumence, Fransızca, İspanyolca, Portekizce ve İngilizce için yazım denetimini hedefli kurallarla birleştiren yerel bir tarayıcı eklentisi; ayrıca diyakritik işaretleri geri getirme, özel kurallar ve içe aktarılan sözlükler sunar. Rumence için bulunan kaynaklar, mevcut çözümlerin görece zayıf olduğunu düşündürüyor (Microsoft Editor'da yalnızca yazım denetimi; LanguageTool Rumenceyi etkin değil olarak işaretliyor); bu, bir kıyaslama testine değil, kamuya açık açıklamalara dayanır.
+- **ERATA'nın yararlı olduğu yer:** Rumence, Fransızca, İspanyolca, Portekizce ve İngilizce için yazım denetimini hedefli kurallarla birleştiren yerel bir tarayıcı eklentisi; ayrıca diyakritik işaretleri geri getirme, özel kurallar ve içe aktarılan sözlükler sunar. Rumence için bulunan kaynaklar, mevcut çözümlerin görece zayıf olduğunu düşündürüyor (Microsoft Editor'da yalnızca yazım denetimi; LanguageTool proje sayfası Rumence için yakın zamanda kural değişikliği göstermiyor); bu, bir kıyaslama testine değil, kamuya açık açıklamalara dayanır.
 - **Kaybettiği yer:** ERATA’da 27 dile dağılmış yaklaşık 270 dile özgü kural nesnesi, ayrıca 12 ortak kural ve 2 üslup denetimi vardır (kaba, denetlenmemiş bir nesne sayımı); LanguageTool’da büyük diller için binlerce kural bulunur. 0.4.0’dan beri eklenen dillerin çoğunda 5–15 kural vardır ve ağırlıklı olarak sözlük yazımına dayanır. Bağımsız bir derlem üzerinde kesinlik/duyarlık ölçümü yoktur: değerlendirme kümelerini yazar kendisi yazmıştır.
 
 ## Bilinen sınırlar
 - Köklü denetleyicilere göre çok daha az dil bilgisi kuralı; gerçek sözcük hataları için istatistiksel bir katman yok.
+- Bir alanın metninin yalnızca ilk 80.000 karakteri denetlenir; geri kalanı denetlenmez.
 - Google Docs yok (canvas tabanlı düzenleyici), mobil yok, masaüstü veya kelime işlemci entegrasyonu yok.
 - Otomatik tarayıcı testleri yalnızca Chromium'da çalışır. Firefox `web-ext lint` denetiminden geçer ancak burada bir tarayıcıda çalıştırılmamıştır. Safari test edilmemiştir.
 - Kırım Tatarcası, Rusinçe ve Romanice yalnızca kısmi sözcük listelerine sahiptir: yazım denetimi varsayılan olarak kapalıdır ve açıldığında daha fazla yanlış alarm üretir. Diğer sözlükler yaş ve kalite bakımından farklıdır (bazıları 2017–2019 tarihlidir).
-- Dahil edilen GPL sözlükleri MIT altında değil, kendi lisansları altında dağıtılır. Paket 30 sözlük içerdiği için sıkıştırılmış hâlde yaklaşık 37 MB’tır (açılmış hâlde yaklaşık 145 MB).
+- Dahil edilen GPL sözlükleri MIT altında değil, kendi lisansları altında dağıtılır. Paket 30 sözlük içerdiği için sıkıştırılmış hâlde yaklaşık 37 MB’tır (açılmış hâlde yaklaşık 150 MB).
 - Arayüz ve belge çevirileri gözden geçirilmemiş makine çevirileridir; değerlendirme kümelerini de yazar yazmıştır, dolayısıyla bağımsız bir ölçüt değildir.
 - Bağımsız bir erişilebilirlik denetimi yok.
 - Proje yeni (ilk sürümler 18 Kasım 2026 tarihli): henüz bir kullanıcı kitlesi ya da geçmiş performansı yok.
@@ -118,7 +120,7 @@ Node.js >= 24 gerekir.
 npm i            # bağımlılıkları kurar
 npm run dicts    # Hunspell sözlüklerini dict/ içine kopyalar
 npm test         # birim testleri
-npm run build    # dist/chrome ve dist/firefox üretir
+npm run build    # dist/chrome, dist/firefox, dist/safari üretir
 ```
 `npm run pack` ayrıca `.zip` arşivleri oluşturur.
 

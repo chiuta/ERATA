@@ -56,7 +56,7 @@ export default {
  "export": "Exportă",
  "import": "Importă",
  "llm_title": "Reformulare cu model local (opțional)",
- "llm_note": "Dezactivat implicit. Textul este trimis doar către adresa de mai jos, de preferat localhost.",
+ "llm_note": "Dezactivat implicit. Textul este trimis doar către adresa de mai jos, care trebuie să fie pe acest dispozitiv (localhost sau 127.0.0.1).",
  "llm_endpoint": "Adresă (compatibilă OpenAI)",
  "llm_model": "Model",
  "remove": "Șterge",

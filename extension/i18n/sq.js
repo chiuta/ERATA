@@ -56,7 +56,7 @@ export default {
  "export": "Eksporto",
  "import": "Importo",
  "llm_title": "Rishkrim me një model lokal (opsional)",
- "llm_note": "I çaktivizuar si parazgjedhje. Teksti dërgohet vetëm te adresa më poshtë — mundësisht localhost.",
+ "llm_note": "I çaktivizuar si parazgjedhje. Teksti dërgohet vetëm te adresa më poshtë, e cila duhet të jetë në këtë pajisje (localhost ose 127.0.0.1).",
  "llm_endpoint": "Pikë fundore (e përputhshme me OpenAI)",
  "llm_model": "Modeli",
  "remove": "Hiq",

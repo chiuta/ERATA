@@ -56,7 +56,7 @@ export default {
  "export": "Exportar",
  "import": "Importar",
  "llm_title": "Reformulación con modelo local (opcional)",
- "llm_note": "Desactivado por defecto. El texto solo se envía a la dirección indicada, preferiblemente localhost.",
+ "llm_note": "Desactivado por defecto. El texto solo se envía a la dirección indicada, que debe estar en este dispositivo (localhost o 127.0.0.1).",
  "llm_endpoint": "Dirección (compatible con OpenAI)",
  "llm_model": "Modelo",
  "remove": "Quitar",

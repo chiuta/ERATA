@@ -5,6 +5,7 @@ export const MAX_PATTERN_LENGTH = 200;
 const MAX_GROUPS = 20;
 const MAX_DEPTH = 6;
 const MAX_UNBOUNDED = 3; // câte repetări nemărginite (*, +, {n,}) are voie să conțină tiparul
+const MAX_RUN = 2; // repetări variabile adiacente (fără literal între ele): 3 sau mai multe dau timp cubic
 const MAX_COUNTED = 100; // plafon pentru {n,m}
 
 const QUANT_BRACE = /^\{(\d+)(?:(,)(\d*))?\}/;
@@ -23,7 +24,13 @@ export function analyzePattern(pattern) {
   let cur = { q: false, alt: false };
   let unbounded = 0;
   let groups = 0;
+  let run = 0;
   let i = 0;
+  let slow = false; // tipar valid sintactic, dar cu timp polinomial mare: se păstrează în setări, dar nu se compilează
+  const bump = (q) => {
+    if (q.variable && ++run > MAX_RUN) slow = true;
+    return null;
+  };
 
   /** Citește un cuantificator la poziția k. Întoarce {len, repeat, unbounded} sau null. */
   const quantAt = (k) => {
@@ -31,10 +38,12 @@ export function analyzePattern(pattern) {
     let len = 0;
     let repeat = false;
     let unb = false;
+    let variable = false;
     if (c === '*' || c === '+') {
       len = 1;
       repeat = true;
       unb = true;
+      variable = true;
     } else if (c === '?') {
       len = 1;
     } else if (c === '{') {
@@ -48,9 +57,10 @@ export function analyzePattern(pattern) {
       if (hi < lo) return { bad: 'range' };
       repeat = hi > 1;
       unb = hi === Infinity;
+      variable = unb || hi - lo >= 2;
     } else return null;
     if (pattern[k + len] === '?') len++; // modificator „leneș”
-    return { len, repeat, unb };
+    return { len, repeat, unb, variable };
   };
 
   while (i < n) {
@@ -98,6 +108,8 @@ export function analyzePattern(pattern) {
       if (q) {
         if (q.repeat && (inner.q || inner.alt)) return { ok: false, reason: 'nested-quantifier' };
         if (q.unb) unbounded++;
+        const bad = bump(q);
+        if (bad) return bad;
         cur.q = true;
         i += q.len;
       }
@@ -106,6 +118,7 @@ export function analyzePattern(pattern) {
       continue;
     } else if (c === '|') {
       cur.alt = true;
+      run = 0;
       i += 1;
       continue;
     } else if (c === '*' || c === '+' || c === '?' || c === '{') {
@@ -114,6 +127,8 @@ export function analyzePattern(pattern) {
       if (q) {
         cur.q = true;
         if (q.unb) unbounded++;
+        const bad = bump(q);
+        if (bad) return bad;
         i += q.len;
         continue;
       }
@@ -126,8 +141,10 @@ export function analyzePattern(pattern) {
     if (q) {
       cur.q = true;
       if (q.unb) unbounded++;
+      const bad = bump(q);
+      if (bad) return bad;
       i += q.len;
-    }
+    } else if (c !== '.' && c !== '\\' && c !== '[') run = 0; // literal simplu: separă repetările
   }
   if (stack.length) return { ok: false, reason: 'unbalanced' };
   if (unbounded > MAX_UNBOUNDED) return { ok: false, reason: 'too-many-unbounded' };
@@ -136,11 +153,11 @@ export function analyzePattern(pattern) {
   } catch {
     return { ok: false, reason: 'syntax' };
   }
-  return { ok: true };
+  return slow ? { ok: true, slow: true } : { ok: true };
 }
 
 /** Același verdict ca analiza, sub formă de boolean (pentru interfețe). */
-export const isSafePattern = (p) => analyzePattern(p).ok;
+export const isSafePattern = (p) => analyzePattern(p).ok; // „slow” rămâne valid pentru stocare; compileUserRule îl refuză
 
 const COMPILED = new Map();
 
@@ -162,7 +179,8 @@ export function compileUserRule(ur, validCats) {
   let c = COMPILED.get(key);
   if (c === undefined) {
     c = null;
-    if (analyzePattern(ur.pattern).ok) {
+    const an = analyzePattern(ur.pattern);
+    if (an.ok && !an.slow) {
       try {
         c = new RegExp(ur.pattern, flags);
       } catch {

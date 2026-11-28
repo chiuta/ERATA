@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · **Shqip** · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Versioni: 0.5.0 · Përditësuar së fundi: 28 nëntor 2026
+Versioni: 0.5.1 · Përditësuar së fundi: 28 nëntor 2026
+
+## 0.5.1 — 2026-11-28
+### Ndryshuar
+- **Auditim sigurie.** Mesazhimi mes skriptit të faqes dhe skriptit në sfond është i kufizuar; një politikë sigurie e përmbajtjes mbyll faqet e zgjerimit (pa skripte, kuadro ose të dhëna të largëta); rishkrimi opsional me model lokal pranon vetëm adresa të thjeshta http `localhost` / `127.0.0.1`, pa kredenciale, dhe refuzon ridrejtimet; ndërtimi është i riprodhueshëm dhe dështon te çdo thirrje tjetër rrjeti, eval ose injektim HTML; `LICENSE` dhe `NOTICE` janë në paketë; veprimet e CI janë të fiksuara te SHA-të e commit-eve.
+- **Licencat e fjalorëve.** Për çdo fjalor jepen njoftimet e licencës; bullgarishtja shpërndahet tani nën GPL-2.0 (rishikimi i fiksuar i burimit përmban vetëm atë tekst; licenca e trefishtë vërtetohet vetëm nga metadatat e npm) dhe hyn në listën «vetëm GPL»; për kroatishten, README shënon se versioni i LGPL-së nuk është caktuar në burim.
+
+### Rregulluar
+- **Dokumentacioni, përkthimet dhe faqja:** komanda e instalimit për Safari (`dist/safari`), pohime të vjetruara ose të paverifikuara në krahasime, madhësi dhe versione, një rresht kërkesash, korrigjime të alfabeteve të përziera dhe të terminologjisë në ndërfaqe dhe README, një tekst privatësie në përputhje me lejet reale, meta-etiketat e faqes, shtrirja nga e djathta në të majtë dhe tejmbushja në ekrane të vogla.
+- Korrigjime të ndryshme nga auditimet e motorit dhe të zgjerimit.
 
 ## 0.5.0 — 2026-11-28
 ### Shtuar
 - **27 gjuhë**: esperantoja dhe latinishtja i bashkohen 25 gjuhëve të 0.4.0 (ndërfaqja, README, faqja e prezantimit, paketat e rregullave, fjalorët). Përkthimet e tyre janë përkthime automatike që nuk janë shqyrtuar ende nga folës amtarë (besueshmëria më e ulët: latinishtja, plus rue, rmy, crh, yi; e moderuar: hy, sq).
-- **Fjalorë Hunspell të përfshirë për të 27 gjuhët** (30 skedarë fjalori: en-GB, pt-PT dhe serbishtja me shkronja latine janë variante). Më parë ishin të përfshirë vetëm ro, en, fr, es dhe pt. Çdo fjalor ruan licencën e vet, të listuar me versionin, datën e burimit dhe SHA-256 te `dict/LICENSES.md` dhe `dict/meta.json`; disa janë vetëm GPL (de, it, cs, mk, eo, la, sq, yi, crh) dhe shpërndahen nën GPL, jo nën MIT.
+- **Fjalorë Hunspell të përfshirë për të 27 gjuhët** (30 skedarë fjalori: en-GB, pt-PT dhe serbishtja me shkronja latine janë variante). Më parë ishin të përfshirë vetëm ro, en, fr, es dhe pt. Çdo fjalor ruan licencën e vet, të listuar me versionin, datën e burimit dhe SHA-256 te `dict/LICENSES.md` dhe `dict/meta.json`; disa janë vetëm GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) dhe shpërndahen nën GPL, jo nën MIT.
 - **Lista të pjesshme fjalësh** të ndërtuara nga projekti nga burime të lira për tatarishten e Krimesë, rusinishten dhe romanishten (mbulim rreth 92–94% i tekstit të të njëjtit fushë, 44–67% i tekstit teknik). Kontrolli drejtshkrimor me to është **i çaktivizuar si parazgjedhje**; një opsion e aktivizon dhe tregon vetëm sugjerime diskrete.
 - Paketa rregullash të veta për të 27 gjuhët (rreth 270 objekte rregullash specifike për gjuhën plus 12 të përbashkëta dhe 2 kontrolle stili); paketat e gjermanishtes dhe italishtes u rritën nga një grusht në 13 dhe 11 rregulla. Regjistri gjenerohet me `npm run rules`.
 - **Importim fjalori nga një ZIP** (`.zip`, `.oxt`, `.xpi`) që përmban saktësisht një `.aff` dhe një `.dic`, përveç çiftit të skedarëve; lexohet nga një lexues minimal ZIP i integruar, asgjë nuk shkruhet në disk.

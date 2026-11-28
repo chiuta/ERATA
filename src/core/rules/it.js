@@ -5,7 +5,7 @@ import { M, rule, scan, tableRule, textBefore } from './util.js';
 const L = (s) => new Set(s.split(/\s+/).filter(Boolean));
 export const itPack = {
   abbr: L('sig sig.ra sigg dott dott.ssa prof prof.ssa ing avv arch geom rag ecc pag pagg art es cfr vol cap fig tel p.es s.p.a s.r.l spett egr gent'),
-  repeatOk: L('che di la'),
+  repeatOk: L('che di la piano là sì no su via ecco dai forte qua lì giù bene male presto adagio pian'),
 };
 
 const IT = (ro, en, it) => M(ro, en, { it });
@@ -50,7 +50,7 @@ export const itRules = [
   // monosillabi che non vogliono l'accento
   tableRule('IT_ACCENTO_SUPERFLUO', 'spelling', [
     [
-      /\b(quì|quà|sù|stà|stò|fà|và|sà|sò|blù|trè|rè|mè|fù|nò|frà|trà|mà)\b(?!['’])/giu,
+      /\b(quì|quà|sù|stà|stò|fà|và|sà|sò|blù|trè|rè|mè|fù|nò|trà|mà)\b(?!['’])/giu,
       (m) => m[0].normalize('NFD').replace(/[̀́]/g, '').normalize('NFC'),
       IT('Acest monosilab se scrie fără accent', 'This monosyllable takes no accent', 'Questo monosillabo si scrive senza accento'),
     ],
@@ -60,7 +60,7 @@ export const itRules = [
   tableRule('IT_ACCENTO_MANCANTE', 'spelling', [
     [
       /\b(piu|gia|giu|cioe|puo|percio|lunedi|martedi|mercoledi|giovedi|venerdi|citta|universita|qualita|quantita|verita|societa|attivita|possibilita|realta|difficolta|laggiu|lassu|quaggiu|caffe|cosicche)\b(?!['’`´])/giu,
-      (m) => accentLast(m[0]),
+      (m) => (/^[A-Z]{2,3}$/.test(m[0]) || (/^Gia$/.test(m[0]) && /^ \p{Lu}/u.test(m.input.slice(m.index + 3, m.index + 5))) ? m[0] : accentLast(m[0])), // sigle (GIA) și nume (Gia Carangi)
       IT('Cuvânt oxiton: accentul grafic este obligatoriu', 'Stressed final vowel: the written accent is mandatory', 'Parola tronca: l’accento grafico è obbligatorio'),
     ],
     [
@@ -158,7 +158,7 @@ export const itRules = [
 
   // «a/anno/o/ai» al posto di «ha/hanno/ho/hai» e viceversa, solo in contesti sicuri
   tableRule('IT_H_AVERE', 'grammar', [
-    [new RegExp(`\\b(lui|lei|egli|ella|essa|esso|mi|ti|ci|vi|gli|ne|non) a (${PP}|dato)\\b`, 'giu'), (m) => `${m[1]} ha ${m[2]}`, IT('Auxiliarul «avere»: «ha» (cu h)', 'Auxiliary “avere”: “ha” (with h)', 'Ausiliare «avere»: «ha» (con l’acca)')],
+    [new RegExp(`\\b(lui|lei|egli|ella|essa|esso|mi|ti|ci|vi|gli|ne|non) a (${PP}|dato)\\b`, 'giu'), (m) => (/^letto$/i.test(m[2]) ? m[0] : `${m[1]} ha ${m[2]}`), IT('Auxiliarul «avere»: «ha» (cu h)', 'Auxiliary “avere”: “ha” (with h)', 'Ausiliare «avere»: «ha» (con l’acca)')],
     [new RegExp(`\\b(loro|essi|esse|mi|ti|ci|vi|gli|non|lo|li|ne) anno (${PP}|dato)\\b`, 'giu'), (m) => `${m[1]} hanno ${m[2]}`, IT('Auxiliarul «avere»: «hanno» (cu h)', 'Auxiliary “avere”: “hanno” (with h)', 'Ausiliare «avere»: «hanno» (con l’acca)')],
     [new RegExp(`\\b(io|non|mi|ti|ci|vi|gli|ne) o (${PP})\\b`, 'giu'), (m) => `${m[1]} ho ${m[2]}`, IT('Auxiliarul «avere»: «ho» (cu h)', 'Auxiliary “avere”: “ho” (with h)', 'Ausiliare «avere»: «ho» (con l’acca)')],
     [new RegExp(`\\b(tu|non|mi|ci|gli|lo|la|li|ne) ai (${PP})\\b`, 'giu'), (m) => `${m[1]} hai ${m[2]}`, IT('Auxiliarul «avere»: «hai» (cu h)', 'Auxiliary “avere”: “hai” (with h)', 'Ausiliare «avere»: «hai» (con l’acca)')],
@@ -195,7 +195,6 @@ export const itRules = [
     [/\bsenzaltro\b/giu, () => 'senz’altro', IT('Corect: «senz’altro»', 'Correct: “senz’altro”', 'Si scrive «senz’altro»')],
     [/\btuttaltro\b/giu, () => 'tutt’altro', IT('Corect: «tutt’altro»', 'Correct: “tutt’altro”', 'Si scrive «tutt’altro»')],
     [/\bd['’]avvero\b/giu, () => 'davvero', IT('Corect: «davvero», într-un cuvânt', 'Correct: “davvero”, one word', 'Si scrive «davvero», in una parola')],
-    [/\bpressapoco\b/giu, () => 'pressappoco', IT('Corect: «pressappoco»', 'Correct: “pressappoco”', 'Si scrive «pressappoco»')],
     [/\bcosidett([oaie])\b/giu, (m) => `cosiddett${m[1]}`, IT('Corect: «cosiddetto»', 'Correct: “cosiddetto”', 'Si scrive «cosiddetto» (con due d)')],
     [/\boviament(e)\b/giu, () => 'ovviamente', IT('Corect: «ovviamente»', 'Correct: “ovviamente”', 'Si scrive «ovviamente»')],
     [/\besterefatt([oaie])\b/giu, (m) => `esterrefatt${m[1]}`, IT('Corect: «esterrefatto»', 'Correct: “esterrefatto”', 'Si scrive «esterrefatto»')],

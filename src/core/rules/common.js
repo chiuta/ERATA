@@ -1,6 +1,6 @@
 // Reguli independente de limbă (spațiere, punctuație, repetiții, ghilimele, paranteze).
 import { M, rule, scan, matchCase } from './util.js';
-import { NNBSP, NBSP } from '../text.js';
+import { NNBSP, NBSP, title, caseLocale } from '../text.js';
 
 const QUOTES = {
   ro: { open: '„', close: '”' },
@@ -26,6 +26,21 @@ const quotesOf = (ctx) => {
   if (t && 'quotes' in t) return Array.isArray(t.quotes) && t.quotes.length === 2 ? { open: t.quotes[0], close: t.quotes[1] } : null;
   return QUOTES[ctx.lang] || null;
 };
+
+// Reduplicări legitime în toate limbile (râs, interjecții, onomatopee, apeluri): nu sunt „cuvânt repetat”.
+const REDUP_OK = new Set('ha hah haha hi hihi ho hoho he hehe ho ah oh eh uh um hm hmm mm bye bla blah tuk tic tac tic-tac boom bum ding dong yo yo-yo mama papa baba nana dada gaga cha chu choo'.split(' '));
+// coduri de limbă / enumerări de abrevieri („en, de, fr”): „în en, en, fr” nu este o repetiție
+const CODE_LIST_AFTER = /^,\s*\p{Ll}{2,3}\b/u;
+
+/** Fragmentul fără spații din jurul lui `pos` arată a adresă/cale/domeniu (example.com/a?b=c, foo.bar,baz)? */
+function inPathLike(text, pos) {
+  let a = pos;
+  while (a > 0 && pos - a < 120 && !/\s/.test(text[a - 1])) a--;
+  let b = pos;
+  while (b < text.length && b - pos < 120 && !/\s/.test(text[b])) b++;
+  const chunk = text.slice(a, b);
+  return /[\p{L}\p{N}-]\.(?:com|org|net|edu|gov|io|info|eu|ro|de|fr|es|it|pt|uk|ru|tr|hu|pl|cz|sk|hr|rs|bg|mk|gr|al|am|ua|by|nl|be|ch|at|dev|app|ai)(?![\p{L}\p{N}])/iu.test(chunk) || /[\/\\=&#]/.test(chunk) || /^[\p{L}\p{N}_-]+\.[a-z]{2,6}[?,]/iu.test(chunk);
+}
 
 export const commonRules = [
   rule('DOUBLE_SPACE', 'typography', (ctx) => {
@@ -55,7 +70,7 @@ export const commonRules = [
 
   rule('SPACE_AFTER_PUNCT', 'punctuation', (ctx) => {
     scan(ctx, /(?<=\p{L}{2})([,;!?])(?=\p{L})/gu, (m) => {
-      if (ctx.protectedAt(m.index)) return null;
+      if (ctx.protectedAt(m.index) || inPathLike(ctx.text, m.index)) return null;
       return {
         offset: m.index,
         length: 1,
@@ -68,7 +83,7 @@ export const commonRules = [
       };
     });
     scan(ctx, /(?<=\p{L}{2})([.:])(?=\p{Lu}\p{Ll})/gu, (m) => {
-      if (ctx.protectedAt(m.index)) return null;
+      if (ctx.protectedAt(m.index) || inPathLike(ctx.text, m.index)) return null;
       const before = ctx.text.slice(Math.max(0, m.index - 12), m.index);
       if (/[\p{L}\p{N}]\.[\p{L}\p{N}]*$/u.test(before)) return null; // e.g., foo.bar.Baz
       return {
@@ -102,7 +117,11 @@ export const commonRules = [
       if (a.type !== 'word' || b.type !== 'word') continue;
       if (/\S/.test(ctx.text.slice(a.end, b.start)) || b.start === a.end) continue;
       const x = a.text.toLowerCase();
-      if (x.length < 2 || x !== b.text.toLowerCase() || ok.has(x)) continue;
+      if (x.length < 2 || x !== b.text.toLowerCase() || ok.has(x) || REDUP_OK.has(x)) continue;
+      if (x.length <= 3 && CODE_LIST_AFTER.test(ctx.text.slice(b.end, b.end + 8))) continue;
+      // trei repetări („ha ha ha”, „da da da”) sunt întotdeauna intenționate
+      if (i >= 2 && w[i - 2].text.toLowerCase() === x && !/\S/.test(ctx.text.slice(w[i - 2].end, a.start))) continue;
+      if (i + 1 < w.length && w[i + 1].text.toLowerCase() === x && !/\S/.test(ctx.text.slice(b.end, w[i + 1].start))) continue;
       ctx.add({
         offset: a.end,
         length: b.end - a.end,
@@ -116,16 +135,19 @@ export const commonRules = [
     // armeană: punctul „.” (mijaket) desparte părți de frază, nu propoziții (sfârșitul este „։”)
     if (ctx.lang === 'hy') return;
     const abbr = ctx.pack?.abbr || new Set();
-    scan(ctx, /(?<!\p{L})(\p{L}{3,64})\.( {1,8})(\p{Ll}{2,64}|\p{Ll}(?=[ '’]))/gu, (m) => {
+    const loc = caseLocale(ctx.lang);
+    scan(ctx, /(?<!\p{L})(\p{L}{3,64})\.( {1,8})(\p{Ll}{2,64}(?![\p{L}\p{M}\p{N}])|\p{Ll}(?=[ '’]))/gu, (m) => {
       const prev = m[1].toLowerCase();
       if (abbr.has(prev) || ctx.protectedAt(m.index)) return null;
+      // enumerări de coduri/abrevieri minuscule („ro, fr, es”) la început de rând: nu sunt propoziții
+      if (m[3].length <= 3 && /^,\s*\p{Ll}{2,3}\b/u.test(ctx.text.slice(m.index + m[0].length, m.index + m[0].length + 8))) return null;
       const lead = ctx.text.slice(Math.max(0, m.index - 2), m.index);
       if (/\./.test(lead)) return null; // ex. „e.g. word”
       const start = m.index + m[1].length + 1 + m[2].length;
       return {
         offset: start,
         length: m[3].length,
-        rep: [matchCase('A', m[3])],
+        rep: [title(m[3], loc)],
         msg: M('Propoziția începe cu literă mică', 'Sentence should start with a capital letter', {
           fr: 'La phrase doit commencer par une majuscule',
           es: 'La oración debe comenzar con mayúscula',
@@ -140,6 +162,8 @@ export const commonRules = [
     const t = ctx.text;
     for (let i = 0; i < t.length; i++) {
       const c = t[i];
+      // emoticoane: :( ;) :-) =) :'( — nu sunt paranteze
+      if ((c === '(' || c === ')') && /(?:^|[\s(])[:;=8xX][-o^']?$/.test(t.slice(Math.max(0, i - 3), i)) && !/\p{L}/u.test(t[i + 1] || '')) continue;
       if ('([{'.includes(c)) {
         stack.push({ c, i });
       } else if (pairs[c]) {
@@ -185,13 +209,24 @@ export const commonRules = [
   rule('WRONG_OPEN_QUOTE', 'typography', (ctx) => {
     const target = { ro: '„', de: '„', fr: '«' + NNBSP, es: '«' }[ctx.lang];
     if (!target) return;
+    const closeTo = { ro: '”', de: '“', fr: NNBSP + '»', es: '»' }[ctx.lang];
+    const msg = M('Ghilimele de deschidere nepotrivite limbii', 'Opening quote does not match the language convention', { fr: 'Guillemet ouvrant inadapté', es: 'Comilla de apertura inadecuada' });
     // doar “ în poziție de DESCHIDERE (început, după spațiu, paranteză, linie de dialog): în germană/română „…“ închide cu “, iar acolo nu se atinge
-    scan(ctx, /(?<=^|[\s(\[{\u2014\u2013-])“(?=[^\s])/gmu, (m) => ({
-      offset: m.index,
-      length: 1,
-      rep: [target],
-      msg: M('Ghilimele de deschidere nepotrivite limbii', 'Opening quote does not match the language convention', { fr: 'Guillemet ouvrant inadapté', es: 'Comilla de apertura inadecuada' }),
-    }));
+    scan(ctx, /(?<=^|[\s(\[{\u2014\u2013-])“(?=[^\s])/gmu, (m) => {
+      // spaniola: “…” este nivelul al doilea legitim, în interiorul «…»
+      if (ctx.lang === 'es') {
+        const before = ctx.text.slice(0, m.index);
+        if (before.lastIndexOf('«') > before.lastIndexOf('»')) return null;
+      }
+      // perechea: primul ” care urmează (înaintea altei deschideri) se aliniază la convenția limbii
+      const rest = ctx.text.slice(m.index + 1);
+      const k = rest.search(/[”“„«]/u);
+      if (k >= 0 && rest[k] === '”' && closeTo !== '”') {
+        const closeAt = m.index + 1 + k;
+        ctx.add({ offset: closeAt, length: 1, rep: [closeTo], msg });
+      }
+      return { offset: m.index, length: 1, rep: [target], msg };
+    });
   }),
 
   rule('SPACED_HYPHEN', 'typography', (ctx) => {
@@ -215,7 +250,7 @@ export const commonRules = [
   }),
 
   rule('SPACE_BEFORE_CLOSE_BRACKET', 'typography', (ctx) => {
-    scan(ctx, /\( +(?=\p{L})|(?<=\p{L}) +\)/gu, (m) => ({
+    scan(ctx, /(?<![:;=8xX][-o^']?)\( +(?=\p{L})|(?<=\p{L}) +\)/gu, (m) => ({
       offset: m.index,
       length: m[0].length,
       rep: [m[0].trim()],

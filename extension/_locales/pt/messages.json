@@ -3,7 +3,7 @@
   "message": "ERATA — corretor offline"
  },
  "extDesc": {
-  "message": "Corretor ortográfico, gramatical e tipográfico que funciona 100% localmente: ro, en, fr, es, pt. Sem conta, o texto não é enviado."
+  "message": "Corretor ortográfico, gramatical e tipográfico que funciona 100% localmente, em 27 idiomas. Sem conta, o texto não é enviado."
  },
  "cmdFixAll": {
   "message": "Corrigir tudo no campo ativo"

@@ -5,8 +5,8 @@ import { M, rule, scan, matchCase, tableRule, wordBefore, textBefore } from './u
 
 const L = (s) => new Set(s.split(/\s+/).filter(Boolean));
 export const dePack = {
-  abbr: L('z.b d.h u.a usw bzw ca nr dr prof str vgl evtl ggf inkl z b d h u a o ä s abs art bd hrsg jh mio mrd tel zzgl exkl max min sog geb gez einschl allg bspw'),
-  repeatOk: L('haben sein wir sie das die der'),
+  abbr: L('z.b d.h u.a usw bzw ca nr dr prof str vgl evtl ggf inkl z b d h u a o ä s abs art bd hrsg jh mio mrd tel zzgl exkl max min sog geb gez einschl allg bspw dipl ing med rer nat jur phil habil univ hr ff aufl abb tab anm kap std sek verf vorm nachm zus mtl jährl wg etc'),
+  repeatOk: L('haben sein wir sie das die der ja nein nee so nur noch immer bitte nie ganz sehr'),
 };
 
 // ---- Hilfslisten ----

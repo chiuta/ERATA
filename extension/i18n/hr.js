@@ -56,7 +56,7 @@ export default {
  "export": "Izvezi",
  "import": "Uvezi",
  "llm_title": "Preoblikovanje lokalnim modelom (neobavezno)",
- "llm_note": "Isključeno prema zadanim postavkama. Tekst se šalje samo na adresu u nastavku — po mogućnosti localhost.",
+ "llm_note": "Isključeno prema zadanim postavkama. Tekst se šalje samo na adresu u nastavku, koja mora biti na ovom uređaju (localhost ili 127.0.0.1).",
  "llm_endpoint": "Krajnja točka (kompatibilna s OpenAI-jem)",
  "llm_model": "Model",
  "remove": "Ukloni",

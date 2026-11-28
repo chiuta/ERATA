@@ -56,7 +56,7 @@ export default {
  "export": "Export",
  "import": "Import",
  "llm_title": "Rewrite with a local model (optional)",
- "llm_note": "Off by default. Text is sent only to the address below — preferably localhost.",
+ "llm_note": "Off by default. Text is sent only to the address below, which must be on this device (localhost or 127.0.0.1).",
  "llm_endpoint": "Endpoint (OpenAI-compatible)",
  "llm_model": "Model",
  "remove": "Remove",

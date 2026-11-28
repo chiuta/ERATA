@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Versión: 0.5.0 · Última actualización: 28 de noviembre de 2026
+Versión: 0.5.1 · Última actualización: 28 de noviembre de 2026
 
 ERATA es una extensión de navegador que revisa ortografía, gramática, puntuación y tipografía **por completo en tu dispositivo**. Sin cuenta, sin servidor, sin telemetría: tu texto nunca sale de tu ordenador. Está desarrollada en modo «clean-room» (véase [CLEANROOM.md](CLEANROOM.md)) y publicada bajo licencia MIT.
 
@@ -55,7 +55,7 @@ Desde la 0.5.0 cada uno de los 27 idiomas incluye un diccionario, pero la calida
 | Русский (ru) | incluido | 1.0.9 | 2026-08-19 | MPL-2.0 | completo | 15 |
 | Српски (sr) | incluido | 2019-04 | 2019-04-20 | MPL-2.0 | completo | 13 |
 | Slovenčina (sk) | incluido | 2.4.8 | 2024-09-13 | MPL-1.1 | completo | 11 |
-| Български (bg) | incluido | 4.x | 2018-06-29 | MPL-1.1 | completo | 14 |
+| Български (bg) | incluido | 4.x | 2018-06-29 | GPL-2.0 | completo | 14 |
 | Hrvatski (hr) | incluido | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | completo | 12 |
 | Ελληνικά (el) | incluido | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | completo | 12 |
 | ייִדיש (yi) | incluido | 9f537e5 | 2017-05-11 | GPL-3.0 | completo | 6 |
@@ -70,7 +70,7 @@ Desde la 0.5.0 cada uno de los 27 idiomas incluye un diccionario, pero la calida
 | Latina (la) | incluido | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | completo | 5 |
 
 - **Calidad.** *Completo* es un diccionario Hunspell de verdad. *Lista de palabras* (crh, rmy, rue) es una lista parcial que este proyecto construyó a partir de fuentes libres: cubre cerca del 92–94 % de un texto del mismo ámbito, pero solo el 44–67 % de un texto técnico. La ortografía con estos tres está **desactivada por defecto**; si la activas en las opciones, solo muestra indicios discretos, con más falsas alarmas.
-- **Licencias.** Los diccionarios son datos de terceros con sus propias licencias, no MIT. Varios son solo GPL (de, it, cs, mk, eo, la, sq, yi, crh) y se distribuyen bajo GPL, sin modificar salvo la conversión a UTF-8; cuando se ofrecen varias licencias, la columna muestra aquella bajo la que ERATA los redistribuye. Detalles: [dict/LICENSES.md](dict/LICENSES.md).
+- **Licencias.** Los diccionarios son datos de terceros con sus propias licencias, no MIT. Varios son solo GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) y se distribuyen bajo GPL, sin modificar salvo la conversión a UTF-8; cuando se ofrecen varias licencias, la columna muestra aquella bajo la que ERATA los redistribuye. Detalles: [dict/LICENSES.md](dict/LICENSES.md). Para el hr, el archivo original dice solo «LGPL/SISSL», así que la versión de la LGPL (2.1) no está especificada allí.
 - **Reglas.** Cada idioma recibe además 12 reglas comunes y 2 comprobaciones de estilo. Las cifras cuentan objetos-regla (muchos agrupan varios patrones) y no dicen nada de la corrección; el rumano es el más profundo, mientras que en, es, pt, fr, la y rmy solo tienen unas pocas.
 - Cualquier otro diccionario Hunspell se puede importar como par `.aff` + `.dic` o como paquete ZIP/`.oxt`/`.xpi` con un solo par; el detector de idioma solo conoce los 27 de arriba. Como máximo cuatro diccionarios permanecen en memoria (LRU); el paquete comprimido pesa unos 37 MB.
 
@@ -85,9 +85,10 @@ Por ahora ERATA se compila desde el código fuente.
 ```bash
 npm i && npm run dicts && npm run build
 ```
+- **Requisitos:** navegadores basados en Chromium (Chrome, Edge, Opera) versión 120 o posterior; Firefox 142 o posterior; Safari 17 o posterior (sin probar).
 - **Chrome / Edge / Opera:** abre `chrome://extensions`, activa el modo desarrollador, elige «Cargar descomprimida» y selecciona `dist/chrome`.
 - **Firefox:** abre `about:debugging`, elige «Cargar complemento temporal» y selecciona `dist/firefox/manifest.json`.
-- **Safari (con Xcode, solo macOS):** `xcrun safari-web-extension-converter dist/chrome`, y luego compila y ejecuta el proyecto de Xcode generado. La versión para Safari **no ha sido probada** por el autor; véase [docs/SAFARI.md](docs/SAFARI.md).
+- **Safari (con Xcode, solo macOS):** `xcrun safari-web-extension-converter dist/safari`, y luego compila y ejecuta el proyecto de Xcode generado. La versión para Safari **no ha sido probada** por el autor; véase [docs/SAFARI.md](docs/SAFARI.md).
 
 ## Clean-room
 ERATA no contiene ni deriva nada del código, las reglas (XML/Java), los datos o los mensajes de LanguageTool ni de ningún otro corrector. El analizador Hunspell, las reglas, el detector de idioma y los algoritmos de sugerencias se escribieron desde cero, a partir de descripciones públicas del formato y de conocimientos generales de gramática y tipografía. Los diccionarios incluidos son proyectos Hunspell independientes, con sus propias licencias ([dict/LICENSES.md](dict/LICENSES.md)). Método completo: [CLEANROOM.md](CLEANROOM.md).
@@ -99,15 +100,16 @@ Versión completa, con fuentes y salvedades: [docs/COMPARISON.md](docs/COMPARISO
 - **Harper:** también totalmente local y muy activo, pero solo para inglés.
 - **Corrector ortográfico nativo del navegador:** local en su modo básico, solo ortografía, sin gramática.
 - **Vale y LTeX+:** herramientas para desarrolladores (editores, línea de comandos), no extensiones de navegador.
-- **Dónde es útil ERATA:** una extensión local que combina ortografía y reglas específicas para rumano, francés, español, portugués e inglés, con restauración de diacríticos, reglas propias y diccionarios importados. En rumano, las fuentes halladas sugieren que las soluciones establecidas son relativamente débiles (Microsoft Editor: solo ortografía; LanguageTool marca el rumano como inactivo); son declaraciones públicas, no una prueba comparativa.
+- **Dónde es útil ERATA:** una extensión local que combina ortografía y reglas específicas para rumano, francés, español, portugués e inglés, con restauración de diacríticos, reglas propias y diccionarios importados. En rumano, las fuentes halladas sugieren que las soluciones establecidas son relativamente débiles (Microsoft Editor: solo ortografía; la página del proyecto LanguageTool no muestra cambios recientes de reglas para el rumano); son declaraciones públicas, no una prueba comparativa.
 - **Dónde pierde:** ERATA tiene unos 270 objetos-regla propios de cada idioma repartidos en 27 idiomas, más 12 reglas comunes y 2 comprobaciones de estilo (recuento aproximado de objetos, sin auditar), frente a los miles de reglas por idioma principal de LanguageTool; la mayoría de los idiomas añadidos desde la 0.4.0 tienen entre 5 y 15 reglas y se apoyan sobre todo en la ortografía del diccionario. No existe ninguna medición de precisión/exhaustividad sobre un corpus independiente: los conjuntos de evaluación los escribió el autor.
 
 ## Límites conocidos
 - Muchas menos reglas gramaticales que los correctores consolidados; no hay capa estadística para errores con palabras reales.
+- Solo se revisan los primeros 80 000 caracteres del texto de un campo; el resto queda sin revisar.
 - Sin Google Docs (editor sobre canvas), sin móvil, sin integración de escritorio ni con procesadores de texto.
 - Las pruebas automáticas solo se ejecutan en Chromium. Firefox pasa `web-ext lint`, pero aquí no se ha ejecutado en un navegador. Safari no está probado.
 - El tártaro de Crimea, el rusino y el romaní solo tienen listas de palabras parciales: la ortografía está desactivada por defecto y produce más falsas alarmas al activarla. Los demás diccionarios difieren en antigüedad y calidad (varios son de 2017–2019).
-- Los diccionarios GPL incluidos se distribuyen bajo sus propias licencias, no MIT. El paquete pesa unos 37 MB comprimido (unos 145 MB descomprimido) porque lleva 30 diccionarios.
+- Los diccionarios GPL incluidos se distribuyen bajo sus propias licencias, no MIT. El paquete pesa unos 37 MB comprimido (unos 150 MB descomprimido) porque lleva 30 diccionarios.
 - Las traducciones de la interfaz y de los documentos son traducciones automáticas sin revisar, y los conjuntos de evaluación los escribió el autor, así que no son una referencia independiente.
 - Sin auditoría de accesibilidad independiente.
 - El proyecto es nuevo (primeras versiones del 18 de noviembre de 2026): aún no tiene usuarios ni trayectoria.
@@ -118,7 +120,7 @@ Requiere Node.js >= 24.
 npm i            # instala las dependencias
 npm run dicts    # copia los diccionarios Hunspell en dict/
 npm test         # pruebas unitarias
-npm run build    # genera dist/chrome y dist/firefox
+npm run build    # genera dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` crea además archivos `.zip`.
 

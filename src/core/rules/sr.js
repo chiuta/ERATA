@@ -34,7 +34,7 @@ const duals = (rows) => rows.flatMap((r) => dual(...r));
 const both = (words) => `${words}|${cyr(words)}`;
 
 export const srPack = {
-  abbr: L(both('dr mr prof g gđa gđica npr tj itd sl str br ul god tzv tel sv čl st up')),
+  abbr: L(both('dr mr prof g gđa gđica npr tj itd sl str br ul god din rsd mil mlrd tzv tel sv čl st up')),
   repeatOk: L(both('sam je da ne to tako jako vrlo')),
 };
 

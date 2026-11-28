@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · **Polski** · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Wersja: 0.5.0 · Ostatnia aktualizacja: 28 listopada 2026
+Wersja: 0.5.1 · Ostatnia aktualizacja: 28 listopada 2026
 
 ERATA to rozszerzenie przeglądarki, które sprawdza pisownię, gramatykę, interpunkcję i typografię **w całości na urządzeniu użytkownika**. Bez konta, bez serwera, bez telemetrii: tekst nigdy nie opuszcza komputera. Powstała metodą clean-room (zob. [CLEANROOM.md](CLEANROOM.md)) i jest wydana na licencji MIT.
 
@@ -13,7 +13,7 @@ ERATA to rozszerzenie przeglądarki, które sprawdza pisownię, gramatykę, inte
 - **Przywracanie znaków diakrytycznych** (ro, fr, es, pt), stosowane tylko tam, gdzie poprawka jest jednoznaczna.
 - Dostępne oznaczenia: rodzaje błędów różnią się kształtem linii (falista, ciągła, kreskowana, kropkowana), a nie tylko kolorem.
 - Słownik osobisty, własne reguły regex, przełącznik dla poszczególnych witryn, import i eksport ustawień, import dowolnego słownika Hunspell.
-- Strona Text Studio, „Popraw wszystko”, wskaźnik czytelności, dwie kontrole stylu (bardzo długie zdania, bliskie powtórzenia).
+- Strona Studio tekstu, „Popraw wszystko”, wskaźnik czytelności, dwie kontrole stylu (bardzo długie zdania, bliskie powtórzenia).
 - Opcjonalne przeredagowanie za pomocą modelu **lokalnego** (punkt końcowy zgodny z OpenAI wyłącznie na `localhost`), domyślnie wyłączone.
 - Interfejs w 27 językach: 8 podstawowych (ro, en, fr, it, es, pt, de, hu), języki mniejszości narodowych Rumunii oraz, nowość w 0.5.0, esperanto i łacina. Język interfejsu jest niezależny od sprawdzanego języka.
 
@@ -55,7 +55,7 @@ Od 0.5.0 każdy z 27 języków ma wbudowany słownik, ale jakość, wiek i licen
 | Русский (ru) | wbudowany | 1.0.9 | 2026-08-19 | MPL-2.0 | pełny | 15 |
 | Српски (sr) | wbudowany | 2019-04 | 2019-04-20 | MPL-2.0 | pełny | 13 |
 | Slovenčina (sk) | wbudowany | 2.4.8 | 2024-09-13 | MPL-1.1 | pełny | 11 |
-| Български (bg) | wbudowany | 4.x | 2018-06-29 | MPL-1.1 | pełny | 14 |
+| Български (bg) | wbudowany | 4.x | 2018-06-29 | GPL-2.0 | pełny | 14 |
 | Hrvatski (hr) | wbudowany | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | pełny | 12 |
 | Ελληνικά (el) | wbudowany | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | pełny | 12 |
 | ייִדיש (yi) | wbudowany | 9f537e5 | 2017-05-11 | GPL-3.0 | pełny | 6 |
@@ -70,7 +70,7 @@ Od 0.5.0 każdy z 27 języków ma wbudowany słownik, ale jakość, wiek i licen
 | Latina (la) | wbudowany | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | pełny | 5 |
 
 - **Jakość.** *Pełny* to prawdziwy słownik Hunspell. *Lista słów* (crh, rmy, rue) to częściowa lista zbudowana przez ten projekt z wolnych źródeł: obejmuje około 92–94 % tekstu z tej samej dziedziny, ale tylko 44–67 % tekstu technicznego. Pisownia dla tych trzech języków jest **domyślnie wyłączona**; jeśli włączysz ją w opcjach, pokazuje tylko dyskretne wskazówki, z większą liczbą fałszywych alarmów.
-- **Licencje.** Słowniki to dane stron trzecich na ich własnych licencjach, a nie MIT. Kilka z nich jest wyłącznie na GPL (de, it, cs, mk, eo, la, sq, yi, crh) i jest dostarczanych na GPL, bez zmian poza przekodowaniem do UTF-8; gdy autorzy oferują kilka licencji, kolumna pokazuje tę, na której ERATA je redystrybuuje. Szczegóły: [dict/LICENSES.md](dict/LICENSES.md).
+- **Licencje.** Słowniki to dane stron trzecich na ich własnych licencjach, a nie MIT. Kilka z nich jest wyłącznie na GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) i jest dostarczanych na GPL, bez zmian poza przekodowaniem do UTF-8; gdy autorzy oferują kilka licencji, kolumna pokazuje tę, na której ERATA je redystrybuuje. Szczegóły: [dict/LICENSES.md](dict/LICENSES.md). W przypadku hr plik źródłowy podaje tylko „LGPL/SISSL”, więc wersja LGPL (2.1) nie jest tam określona.
 - **Reguły.** Każdy język dostaje także 12 wspólnych reguł i 2 kontrole stylu. Liczby to obiekty-reguły (wiele łączy kilka wzorców) i nic nie mówią o poprawności; najgłębszy jest rumuński, a en, es, pt, fr, la i rmy mają tylko kilka.
 - Dowolny inny słownik Hunspell można zaimportować jako parę `.aff` + `.dic` albo jako paczkę ZIP/`.oxt`/`.xpi` z jedną parą; wykrywacz języka zna tylko 27 języków powyżej. W pamięci zostają najwyżej cztery słowniki (LRU); spakowana paczka ma około 37 MB.
 
@@ -85,9 +85,10 @@ Na razie ERATA jest budowana ze źródeł.
 ```bash
 npm i && npm run dicts && npm run build
 ```
+- **Wymagania:** przeglądarki oparte na Chromium (Chrome, Edge, Opera) w wersji 120 lub nowszej; Firefox 142 lub nowszy; Safari 17 lub nowszy (nietestowane).
 - **Chrome / Edge / Opera:** otwórz `chrome://extensions`, włącz tryb dewelopera, wybierz „Załaduj rozpakowane” i wskaż `dist/chrome`.
 - **Firefox:** otwórz `about:debugging`, wybierz „Załaduj tymczasowy dodatek” i wskaż `dist/firefox/manifest.json`.
-- **Safari (przez Xcode, tylko macOS):** `xcrun safari-web-extension-converter dist/chrome`, następnie zbuduj i uruchom wygenerowany projekt Xcode. Wersja dla Safari **nie była testowana** przez autora; zob. [docs/SAFARI.md](docs/SAFARI.md).
+- **Safari (przez Xcode, tylko macOS):** `xcrun safari-web-extension-converter dist/safari`, następnie zbuduj i uruchom wygenerowany projekt Xcode. Wersja dla Safari **nie była testowana** przez autora; zob. [docs/SAFARI.md](docs/SAFARI.md).
 
 ## Clean-room
 ERATA nie zawiera i nie wywodzi niczego z kodu, reguł (XML/Java), danych ani tekstów komunikatów LanguageTool ani żadnego innego korektora. Parser Hunspella, reguły, detektor języka i algorytmy podpowiedzi zostały napisane od zera na podstawie publicznych opisów formatów oraz ogólnej wiedzy o gramatyce i typografii. Dołączone słowniki to niezależne projekty Hunspell z własnymi licencjami ([dict/LICENSES.md](dict/LICENSES.md)). Pełny opis metody: [CLEANROOM.md](CLEANROOM.md).
@@ -99,15 +100,16 @@ Pełne zestawienie ze źródłami i zastrzeżeniami: [docs/COMPARISON.md](docs/C
 - **Harper:** również w pełni lokalny i bardzo aktywnie rozwijany, ale tylko dla angielskiego.
 - **Natywne sprawdzanie pisowni w przeglądarce:** w trybie podstawowym lokalne, tylko pisownia, bez gramatyki.
 - **Vale i LTeX+:** narzędzia dla programistów, do edytorów i wiersza poleceń, a nie rozszerzenia przeglądarki.
-- **Gdzie ERATA się przydaje:** lokalne rozszerzenie przeglądarki łączące sprawdzanie pisowni i ukierunkowane reguły dla rumuńskiego, francuskiego, hiszpańskiego, portugalskiego i angielskiego z przywracaniem znaków diakrytycznych, własnymi regułami i importowanymi słownikami. W przypadku rumuńskiego znalezione źródła sugerują, że dotychczasowi gracze są stosunkowo słabi (Microsoft Editor sprawdza tylko pisownię; LanguageTool oznacza rumuński jako nieaktywny); odzwierciedla to publiczne wypowiedzi, a nie test porównawczy.
+- **Gdzie ERATA się przydaje:** lokalne rozszerzenie przeglądarki łączące sprawdzanie pisowni i ukierunkowane reguły dla rumuńskiego, francuskiego, hiszpańskiego, portugalskiego i angielskiego z przywracaniem znaków diakrytycznych, własnymi regułami i importowanymi słownikami. W przypadku rumuńskiego znalezione źródła sugerują, że dotychczasowi gracze są stosunkowo słabi (Microsoft Editor sprawdza tylko pisownię; strona projektu LanguageTool nie pokazuje ostatnich zmian reguł dla rumuńskiego); odzwierciedla to publiczne wypowiedzi, a nie test porównawczy.
 - **Gdzie przegrywa:** ERATA ma około 270 obiektów-reguł specyficznych dla języków, rozłożonych na 27 języków, plus 12 wspólnych reguł i 2 kontrole stylu (zgrubne, nieaudytowane zliczenie obiektów), wobec tysięcy reguł na duży język w LanguageTool; większość języków dodanych od 0.4.0 ma od 5 do 15 reguł i opiera się głównie na pisowni ze słownika. Nie ma pomiaru precyzji/pokrycia na niezależnym korpusie: zestawy oceny napisał autor.
 
 ## Znane ograniczenia
 - Znacznie mniej reguł gramatycznych niż w korektorach z wieloletnią historią; brak warstwy statystycznej dla błędów polegających na użyciu poprawnego, lecz niewłaściwego wyrazu (real-word errors).
+- Sprawdzane jest tylko pierwsze 80 000 znaków tekstu pola; reszta pozostaje niesprawdzona.
 - Brak Google Docs (edytor oparty na canvas), urządzeń mobilnych oraz integracji z komputerem i edytorami tekstu.
 - Automatyczne testy w przeglądarce działają tylko w Chromium. Firefox przechodzi `web-ext lint`, ale nie był tu uruchamiany w przeglądarce. Safari nie było testowane.
 - Krymskotatarski, rusiński i romski mają tylko częściowe listy słów: pisownia jest domyślnie wyłączona, a po włączeniu daje więcej fałszywych alarmów. Pozostałe słowniki różnią się wiekiem i jakością (niektóre pochodzą z lat 2017–2019).
-- Wbudowane słowniki GPL są dostarczane na własnych licencjach, a nie MIT. Paczka ma około 37 MB po spakowaniu (około 145 MB po rozpakowaniu), bo zawiera 30 słowników.
+- Wbudowane słowniki GPL są dostarczane na własnych licencjach, a nie MIT. Paczka ma około 37 MB po spakowaniu (około 150 MB po rozpakowaniu), bo zawiera 30 słowników.
 - Tłumaczenia interfejsu i dokumentów są niezweryfikowanymi tłumaczeniami maszynowymi, a zestawy oceny napisał autor, więc nie są niezależnym wzorcem.
 - Brak niezależnego audytu dostępności.
 - Projekt jest nowy (pierwsze wydania z 18 listopada 2026): nie ma jeszcze bazy użytkowników ani historii działania.
@@ -118,7 +120,7 @@ Wymaga Node.js >= 24.
 npm i            # instaluje zależności
 npm run dicts    # kopiuje słowniki Hunspell do dict/
 npm test         # testy jednostkowe
-npm run build    # tworzy dist/chrome i dist/firefox
+npm run build    # tworzy dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` dodatkowo tworzy archiwa `.zip`.
 

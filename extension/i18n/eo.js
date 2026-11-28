@@ -56,7 +56,7 @@ export default {
  "export": "Eksporti",
  "import": "Importi",
  "llm_title": "Reverki per loka modelo (laŭvole)",
- "llm_note": "Defaŭlte malŝaltita. La teksto estas sendata nur al la suba adreso — prefere localhost.",
+ "llm_note": "Defaŭlte malŝaltita. La teksto estas sendata nur al la suba adreso, kiu devas troviĝi en ĉi tiu aparato (localhost aŭ 127.0.0.1).",
  "llm_endpoint": "Finpunkto (OpenAI-kongrua)",
  "llm_model": "Modelo",
  "remove": "Forigi",

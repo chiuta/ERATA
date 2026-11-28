@@ -3,29 +3,40 @@ on:
   push:
   pull_request:
 
-permissions:
-  contents: write
+# Nicio permisiune implicită: fiecare job cere strict ce-i trebuie (jobul de test nu poate scrie nimic în depozit).
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   test:
     runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Toate acțiunile sunt fixate pe SHA-ul complet al unui commit (nu pe etichete mutabile); comentariul arată eticheta.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: latest
       - name: Verifică versiunea Node (>= 24)
         run: node -e "if (+process.versions.node.split('.')[0] < 24) { console.error('Node prea vechi'); process.exit(1) }"
-      - run: npm ci
+      # versiunile exacte și sumele de control vin din package-lock.json; scripturile de instalare ale dependențelor nu rulează
+      - run: npm ci --ignore-scripts
       # dicționarele sunt în depozit (și cele mari, < 100 MB/fișier): verificare locală a SHA-256, FĂRĂ rețea
       - run: node scripts/fetch-dicts.mjs --verify
       - run: npm test
       - run: npm run build
       - name: Lint manifest Firefox
-        run: npx --yes web-ext lint --source-dir dist/firefox --warnings-as-errors=false
+        run: npx --yes web-ext@10.8.0 lint --source-dir dist/firefox --warnings-as-errors=false
       - name: Teste end-to-end (Chromium)
         run: |
-          python3 -m pip install --break-system-packages playwright pillow numpy
+          python3 -m pip install --break-system-packages playwright==1.63.0 pillow==12.3.0 numpy==2.5.3
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* /etc/apt/sources.list.d/*microsoft*
           python3 -m playwright install --with-deps chromium || python3 -m playwright install chromium
           python3 test/e2e/e2e.py
@@ -36,22 +47,47 @@ jobs:
         run: python3 test/e2e/audit.py
       - name: Capturi ale eșecurilor din audit
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: audit-shots
           path: /tmp/erata-audit-shots
           if-no-files-found: ignore
       - run: npm run pack
-      - uses: actions/upload-artifact@v4
+      - name: Construcția este reproductibilă (două construcții ⇒ aceleași ZIP-uri, bit cu bit)
+        run: |
+          (cd dist && sha256sum erata-*.zip) > /tmp/first.sha
+          ERATA_DIST=/tmp/rebuild npm run pack
+          (cd /tmp/rebuild && sha256sum erata-*.zip) > /tmp/second.sha
+          diff /tmp/first.sha /tmp/second.sha
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: erata-extensions
           path: dist/*.zip
-      - name: Publică versiunea (doar pe main, dacă nu există deja)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+  # Publicarea are propriul job, cu singura permisiune de scriere din fluxul de lucru; rulează doar pe main, după teste,
+  # și publică exact ZIP-urile testate (nu reconstruiește).
+  release:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: erata-extensions
+          path: dist
+      - name: Publică versiunea (dacă nu există deja)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           V="v$(node -p "require('./package.json').version")"
           if gh release view "$V" >/dev/null 2>&1; then echo "$V există deja"; exit 0; fi
+          for z in dist/*.zip; do unzip -tq "$z"; done
+          (cd dist && sha256sum erata-*.zip > SHA256SUMS)
           awk -v v="${V#v}" '$0 ~ "^## "v {f=1; next} f && /^## / {exit} f' CHANGELOG.md > /tmp/notes.md
-          gh release create "$V" dist/*.zip --target "$GITHUB_SHA" --title "ERATA ${V#v}" --notes-file /tmp/notes.md
+          gh release create "$V" dist/*.zip dist/SHA256SUMS --target "$GITHUB_SHA" --title "ERATA ${V#v}" --notes-file /tmp/notes.md

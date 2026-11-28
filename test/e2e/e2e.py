@@ -1,9 +1,9 @@
 """Test end-to-end (Chromium): extensia se încarcă, sublinierile și cardul funcționează, Studio corectează."""
-import asyncio, os, re, sys
+import shutil, asyncio, os, re, sys
 from playwright.async_api import async_playwright
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-EXT = os.path.join(ROOT, 'dist', 'chrome')
+EXT = os.environ.get('ERATA_EXT') or os.path.join(ROOT, 'dist', 'chrome')
 PAGE = 'file://' + os.path.join(ROOT, 'test', 'e2e', 'page.html')
 fails = []
 
@@ -13,6 +13,7 @@ def check(name, cond, got=None):
 
 async def main():
     async with async_playwright() as p:
+        shutil.rmtree('/tmp/erata-e2e-profile', ignore_errors=True)  # profil proaspăt: Chromium păstrează în profil o copie a service worker-ului și ar rula un background.js vechi
         ctx = await p.chromium.launch_persistent_context(
             '/tmp/erata-e2e-profile', headless=False, locale='ro-RO',
             args=[f'--disable-extensions-except={EXT}', f'--load-extension={EXT}', '--headless=new', '--no-sandbox'],

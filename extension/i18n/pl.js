@@ -56,7 +56,7 @@ export default {
  "export": "Eksportuj",
  "import": "Importuj",
  "llm_title": "Przeredagowanie modelem lokalnym (opcjonalne)",
- "llm_note": "Domyślnie wyłączone. Tekst jest wysyłany wyłącznie pod poniższy adres — najlepiej localhost.",
+ "llm_note": "Domyślnie wyłączone. Tekst jest wysyłany wyłącznie pod poniższy adres, który musi znajdować się na tym urządzeniu (localhost lub 127.0.0.1).",
  "llm_endpoint": "Punkt końcowy (zgodny z OpenAI)",
  "llm_model": "Model",
  "remove": "Usuń",

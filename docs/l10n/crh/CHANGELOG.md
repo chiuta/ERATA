@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · **Qırımtatarca** · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Versiya: 0.5.0 · Soñki yañartuv: 28 noyabr 2026
+Versiya: 0.5.1 · Soñki yañartuv: 28 noyabr 2026
+
+## 0.5.1 — 2026-11-28
+### Deñiştirilgen
+- **Emniyet teşkerüvi.** Saife betti ve arqa plan betti arasındaki mesajlaşuv sıñırlandı; bir mündericeniñ emniyet siyaseti eklenti saifelerini qulfalay (uzaq bet, çerçeve yaki malümat yoq); ihtiyariy yerli model ile qayta yazuv tek `localhost` / `127.0.0.1` üzerindeki oñay http adreslerini, kimlik malümatısız, qabul eter ve yöneltüvlerni ret eter; yığma tekrarlanır ve başqa er bir ağ çağırışında, eval yaki HTML kirsetüvinde muvafaqiyetsiz olur; `LICENSE` ve `NOTICE` pakette bar; CI areketleri commit SHA’larğa bağlandı.
+- **Lugat ruhsatları.** Er lugat içün ruhsat bildirimleri berilir; bulğarca endi GPL-2.0 altında taraltıla (bekitilgen menba versiyası tek şu metinni ihtiva eter; üç ruhsat tek npm meta malümatınen tasdiqlana) ve “tek GPL” cedveline kire; hırvatça içün README LGPL versiyasınıñ menbada köstermegenini qayd eter.
+
+### Tüzetilgen
+- **Vesiqalar, tercümeler ve sayt:** Safari qurmaq komandası (`dist/safari`), qarşılaştırmalardaki eskirgen yaki tekşerilmegen iddialar, ölçüler ve versiyalar, telepler satırı, arayüz ve README’lerde qarışıq elifbe ve terminologiya tüzetmeleri, aqiqiy izinlerge uyğun mahremiyet metni, saytnıñ meta etiketleri, sağdan sola yerleştirüv ve kiçik ekranlarda taşuv.
+- Motor ve eklenti teşkerüvlerinden türlü tüzetmeler.
 
 ## 0.5.0 — 2026-11-28
 ### İlâve etilgen
 - **27 til**: Esperanto ve Latin tili 0.4.0'nıñ 25 tiline qoşula (interfeys, README, taqdimat saifesi, qaide paketleri, luğatlar). Olarnıñ tercümeleri maşina tercümesidir ve ana tilinde laf yürsetkenler tarafından daa tekşerilmegen (eñ aşağı ışanç: Latin tili, bundan ğayrı rue, rmy, crh, yi; orta: hy, sq).
-- **27 tilniñ episi içün paketke kirsetilgen Hunspell luğatları** (30 luğat fayli: en-GB, pt-PT ve sırp tilinde Latin yazısı variantlardır). Evelce tek ro, en, fr, es ve pt paketke kirsetilgen edi. Er luğat öz lisenziyasını saqlay; olar versiya, yuqarı aqım tarihı ve SHA-256 ile birlikte `dict/LICENSES.md` ve `dict/meta.json` faylında kösterilgen; bazıları tek GPL'dir (de, it, cs, mk, eo, la, sq, yi, crh) ve MIT'ke degil, GPL'ge köre ayrıla.
+- **27 tilniñ episi içün paketke kirsetilgen Hunspell luğatları** (30 luğat fayli: en-GB, pt-PT ve sırp tilinde Latin yazısı variantlardır). Evelce tek ro, en, fr, es ve pt paketke kirsetilgen edi. Er luğat öz lisenziyasını saqlay; olar versiya, yuqarı aqım tarihı ve SHA-256 ile birlikte `dict/LICENSES.md` ve `dict/meta.json` faylında kösterilgen; bazıları tek GPL'dir (de, it, cs, bg, mk, eo, la, sq, yi, crh) ve MIT'ke degil, GPL'ge köre ayrıla.
 - Qırımtatar, rusin ve romani tilleri içün proyekt tarafından serbest menbalardan tizilgen **qısmiy söz listeleri** (aynı saha metniniñ taxminen 92–94%, texnik metniñ 44–67% qaplanması). Olarnen imlâ tekşerüvi **ögden belgilengen alda söndürilgen**; bir parametr onı yaqa ve tek ketmeyce ipuçlarnı köstere.
 - 27 tilniñ episi içün öz qaide paketleri (taxminen 270 tilge has qaide obyekti, bundan ğayrı 12 umumiy ve 2 üslüp tekşerüvi); alman ve italyan paketleri birkaç qaideden 13 ve 11 qaidege qadar büyüdi. Reyestr `npm run rules` ile yaratıla.
 - **ZIP'ten luğat import etüv** (`.zip`, `.oxt`, `.xpi`), fayl çiftinden ğayrı, tam bir `.aff` ve bir `.dic` ihtiva etken; eñ kiçik ögden kirsetilgen ZIP oquvcı ile oqula, diskke iç bir şey yazılmay.

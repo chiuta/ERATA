@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · **Latina**
 
-Versio: 0.5.0 · Novissime renovatum: die 28 Novembris 2026
+Versio: 0.5.1 · Novissime renovatum: die 28 Novembris 2026
+
+## 0.5.1 — 2026-11-28
+### Mutata
+- **Auditio securitatis.** Nuntiatio inter scriptum paginae et scriptum subterraneum restricta est; politica securitatis contentus paginas extensionis claudit (nulla scripta, tabulata vel data aliena); reformulatio optionalis cum exemplari locali tantum inscriptiones http simplices `localhost` / `127.0.0.1` accipit, sine credentialibus, et redirectiones recusat; aedificatio reproducibilis est et deficit in qualibet alia vocatione retis, eval vel insertione HTML; `LICENSE` et `NOTICE` in fasciculo sunt; actiones CI ad SHA commissionum fixae sunt.
+- **Licentiae lexicorum.** Pro quoque lexico notitiae licentiae traduntur; Bulgarica nunc sub GPL-2.0 distribuitur (revisio fontis fixa tantum illum textum continet; licentia triplex solis metadatis npm attestatur) et in indicem «solum GPL» ingreditur; pro Croatica README notat versionem LGPL in fonte non specificari.
+
+### Correcta
+- **Documenta, translationes et situs:** mandatum installationis pro Safari (`dist/safari`), adsertiones obsoletae vel non probatae in comparationibus, magnitudines et versiones, linea requisitorum, correctiones alphabetorum mixtorum et terminologiae in interfacie et README, textus de secreto cum permissionibus veris congruens, meta-tesserae situs, dispositio a dextra ad sinistram et exundatio in screnis parvis.
+- Variae correctiones ex auditionibus machinae et extensionis.
 
 ## 0.5.0 — 2026-11-28
 ### Addita
 - **27 linguae**: Esperanto et Latina ad 25 versionis 0.4.0 accedunt (interfacies, README, pagina praesentationis, fasciculi regularum, dictionaria). Eorum translationes sunt translationes automaticae a locutoribus nativis nondum recognitae (fiducia infima: Latina, item rue, rmy, crh, yi; mediocris: hy, sq).
-- **Dictionaria Hunspell inclusa pro omnibus 27 linguis** (30 tabulae dictionariorum: en-GB, pt-PT et Serbica litteris Latinis variantes sunt). Antea tantum ro, en, fr, es et pt includebantur. Quodque dictionarium licentiam suam servat, cum versione, die fontis et SHA-256 in `dict/LICENSES.md` et `dict/meta.json` recensitam; aliqua sunt GPL tantum (de, it, cs, mk, eo, la, sq, yi, crh) et sub GPL, non sub MIT, distribuuntur.
+- **Dictionaria Hunspell inclusa pro omnibus 27 linguis** (30 tabulae dictionariorum: en-GB, pt-PT et Serbica litteris Latinis variantes sunt). Antea tantum ro, en, fr, es et pt includebantur. Quodque dictionarium licentiam suam servat, cum versione, die fontis et SHA-256 in `dict/LICENSES.md` et `dict/meta.json` recensitam; aliqua sunt GPL tantum (de, it, cs, bg, mk, eo, la, sq, yi, crh) et sub GPL, non sub MIT, distribuuntur.
 - **Indices verborum partiales** a proiecto ex fontibus liberis constructi pro lingua Tatarica Crimaea, Ruthenica et Romani (tegmen circiter 92–94% textus eiusdem campi, 44–67% textus technici). Orthographia cum eis **ex defectu exstincta est**; optio eam accendit et indicia tantum modesta ostendit.
 - Fasciculi regularum proprii pro omnibus 27 linguis (circiter 270 obiecta regularum linguae propria et 12 communia et 2 probationes styli); fasciculi Germanicus et Italicus ex paucis ad 13 et 11 regulas creverunt. Registrum per `npm run rules` generatur.
 - **Dictionarii importatio ex ZIP** (`.zip`, `.oxt`, `.xpi`) unum tantum `.aff` et unum `.dic` continente, praeter par tabularum; a lectore ZIP minimo inclusu legitur, nihil in discum scribitur.

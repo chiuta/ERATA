@@ -56,7 +56,7 @@ export default {
  "export": "Exporta",
  "import": "Importa",
  "llm_title": "Rescribe per exemplar locale (optionale)",
- "llm_note": "Ex praedefinito exstinctum. Textus ad inscriptionem infra positam tantum mittitur — potissimum localhost.",
+ "llm_note": "Ex praedefinito exstinctum. Textus ad inscriptionem infra positam tantum mittitur, quae in hoc instrumento esse debet (localhost vel 127.0.0.1).",
  "llm_endpoint": "Terminus (cum OpenAI congruens)",
  "llm_model": "Exemplar",
  "remove": "Remove",

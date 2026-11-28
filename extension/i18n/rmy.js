@@ -56,7 +56,7 @@ export default {
  "export": "Export",
  "import": "Import",
  "llm_title": "Rescrierea jekhe modelosa lokalo (opcionalo)",
- "llm_note": "Dezaktivisardo implicit. O tekst si bičhado numaj ki adresa tele — maj mišto localhost.",
+ "llm_note": "Dezaktivisardo implicit. O tekst si bičhado numaj ki adresa tele, savi mora te avel pe kava aparato (localhost vaj 127.0.0.1).",
  "llm_endpoint": "Endpoint (kompatibilo OpenAI)",
  "llm_model": "Model",
  "remove": "Khosen",

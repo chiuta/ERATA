@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · **Magyar** · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Verzió: 0.5.0 · Utolsó frissítés: 2026. november 28.
+Verzió: 0.5.1 · Utolsó frissítés: 2026. november 28.
+
+## 0.5.1 — 2026-11-28
+### Módosítva
+- **Biztonsági audit.** Az oldalszkript és a háttérszkript közti üzenetváltás korlátozott; tartalombiztonsági szabály zárja le a bővítmény oldalait (nincs távoli szkript, keret vagy adat); a választható helyi modellel való átfogalmazás csak egyszerű http-címeket fogad el a `localhost` / `127.0.0.1` gépen, hitelesítő adatok nélkül, és elutasítja az átirányításokat; a fordítás reprodukálható, és bármilyen más hálózati hívásnál, eval-nál vagy HTML-beszúrásnál megbukik; a `LICENSE` és a `NOTICE` a csomag része; a CI-műveletek commit SHA-ra vannak rögzítve.
+- **Szótárlicencek.** Minden szótárhoz mellékeljük a licencközleményeket; a bolgár most GPL-2.0 alatt kerül terjesztésre (a rögzített upstream revízió csak ezt a szöveget tartalmazza; a hármas licencet csak az npm-metaadatok igazolják), és bekerül a „csak GPL” listába; a horvátnál a README jelzi, hogy az LGPL verziója upstream nincs megadva.
+
+### Javítva
+- **Dokumentáció, fordítások és weboldal:** a Safari telepítési parancsa (`dist/safari`), elavult vagy ellenőrizetlen állítások az összehasonlításokban, méretek és verziók, egy követelménysor, kevert írásrendszerek és terminológia javítása a felületen és a README-kben, a valós engedélyekhez igazodó adatvédelmi szöveg, az oldal meta-címkéi, jobbról balra elrendezés és túlcsordulás kis képernyőn.
+- Vegyes javítások a motor és a bővítmény auditjaiból.
 
 ## 0.5.0 — 2026-11-28
 ### Hozzáadva
 - **27 nyelv**: az eszperantó és a latin csatlakozik a 0.4.0 25 nyelvéhez (felület, README, bemutatóoldal, szabálycsomagok, szótárak). Fordításaik gépi fordítások, amelyeket anyanyelvi beszélők még nem ellenőriztek (legalacsonyabb megbízhatóság: latin, valamint rue, rmy, crh, yi; közepes: hy, sq).
-- **Mind a 27 nyelvhez mellékelt Hunspell-szótárak** (30 szótárfájl: az en-GB, a pt-PT és a latin betűs szerb változatok). Korábban csak a ro, en, fr, es és pt volt mellékelve. Minden szótár megtartja saját licencét, amely a verzióval, az eredeti dátumával és az SHA-256-tal együtt a `dict/LICENSES.md` és a `dict/meta.json` fájlban szerepel; többen kizárólag GPL alatt állnak (de, it, cs, mk, eo, la, sq, yi, crh), és GPL alatt kerülnek terjesztésre, nem MIT alatt.
+- **Mind a 27 nyelvhez mellékelt Hunspell-szótárak** (30 szótárfájl: az en-GB, a pt-PT és a latin betűs szerb változatok). Korábban csak a ro, en, fr, es és pt volt mellékelve. Minden szótár megtartja saját licencét, amely a verzióval, az eredeti dátumával és az SHA-256-tal együtt a `dict/LICENSES.md` és a `dict/meta.json` fájlban szerepel; többen kizárólag GPL alatt állnak (de, it, cs, bg, mk, eo, la, sq, yi, crh), és GPL alatt kerülnek terjesztésre, nem MIT alatt.
 - **Részleges szólisták**, amelyeket a projekt szabad forrásokból állított össze a krími tatár, a ruszin és a romani nyelvhez (az azonos területű szövegek kb. 92–94%-át, a szakszövegek 44–67%-át fedik le). A velük végzett helyesírás-ellenőrzés **alapértelmezetten ki van kapcsolva**; egy beállítás bekapcsolja, és csak diszkrét jelzéseket mutat.
 - Saját szabálycsomagok mind a 27 nyelvhez (kb. 270 nyelvspecifikus szabályobjektum, plusz 12 közös szabály és 2 stílusellenőrzés); a német és az olasz csomag maroknyi szabályról 13-ra, illetve 11-re bővült. A nyilvántartást az `npm run rules` állítja elő.
 - **Szótárimport ZIP-ből** (`.zip`, `.oxt`, `.xpi`), amely pontosan egy `.aff` és egy `.dic` fájlt tartalmaz, a fájlpár mellett; egy minimális beépített ZIP-olvasó olvassa, semmi nem kerül lemezre.

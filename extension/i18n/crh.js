@@ -56,7 +56,7 @@ export default {
  "export": "Eksport",
  "import": "İmport",
  "llm_title": "Mahalliy modelnen qayta yazuv (ihtiyariy)",
- "llm_note": "İlkin ayarında qapalı. Metin yalıñız aşağıdaki adreske yiberilir — eñ yahşısı localhost.",
+ "llm_note": "İlkin ayarında qapalı. Metin yalıñız aşağıdaki adreske yiberilir; adres bu aygıtta olmalı (localhost yaki 127.0.0.1).",
  "llm_endpoint": "Endpoint (OpenAI'ge uyğun)",
  "llm_model": "Model",
  "remove": "Sil",

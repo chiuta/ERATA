@@ -3,7 +3,7 @@
   "message": "ERATA — offline helyesírás-ellenőrző"
  },
  "extDesc": {
-  "message": "Helyesírás-, nyelvtan- és tipográfia-ellenőrző, 100%-ban helyben: ro, en, fr, es, pt. Fiók nélkül, a szöveget nem küldi el."
+  "message": "Helyesírás-, nyelvtan- és tipográfia-ellenőrző, 100%-ban helyben, 27 nyelven. Fiók nélkül, a szöveget nem küldi el."
  },
  "cmdFixAll": {
   "message": "Mind javítása az aktív mezőben"

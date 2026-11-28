@@ -117,9 +117,9 @@ export default {
     },
     WRONG_OPEN_QUOTE: {
       bad: [
-        ['Elle a dit “oui” sans hésiter.', '“', `Elle a dit «${F}oui” sans hésiter.`],
-        ['Le titre “Les Misérables” est célèbre.', '“', `Le titre «${F}Les Misérables” est célèbre.`],
-        ['Il a crié “courez” à la foule.', '“', `Il a crié «${F}courez” à la foule.`],
+        ['Elle a dit “oui” sans hésiter.', '“', `Elle a dit «${F}oui${F}» sans hésiter.`],
+        ['Le titre “Les Misérables” est célèbre.', '“', `Le titre «${F}Les Misérables${F}» est célèbre.`],
+        ['Il a crié “courez” à la foule.', '“', `Il a crié «${F}courez${F}» à la foule.`],
       ],
       good: [`Elle a dit «${F}oui${F}» sans hésiter.`, `Le titre «${F}Les Misérables${F}» est célèbre.`, `Il a crié «${F}courez${F}» à la foule.`],
     },

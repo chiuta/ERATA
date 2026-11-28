@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · **Romani** · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Versia: 0.5.0 · Agorutni aktualizacia: 28 noemvri 2026
+Versia: 0.5.1 · Agorutni aktualizacia: 28 noemvri 2026
+
+## 0.5.1 — 2026-11-28
+### Paruvde
+- **Audito e sigurimasko.** O mesaji maškar o skripto e pajinako thaj o skripto ando pale si ogrančime; jekh politika e sigurimasko le sadržajiske phandel e pajinen e extensiakere (bi dur skriptengo, okvirengo vaj datumengo); o opcionalno pherdipen e lokalno modelosa lel numa sasto http adresi `localhost` / `127.0.0.1`, bi pačivalipnaskere datumengo, thaj odbijil e preusmerenja; o build si pheravdo-kerdo thaj perel pe sako aver mrežako vičipen, eval vaj HTML ankalipen; `LICENSE` thaj `NOTICE` si ando paketo; e CI akcije si phandade pe SHA e commitengere.
+- **Licence e rečnikengere.** Vaš sako rečniko del-pe o sikavipen e licencako; i bulgarska si akana ciridi tela GPL-2.0 (i phandli revizia e jeroskiri ačhol numa kodo lekhipen; e trin licence si dokazime numa katar o npm metadatumi) thaj ela ando lisinbo „numa GPL“; vaš e kroatska o README ramola kaj i verzia LGPL na si phendi ando jeros.
+
+### Rektificime
+- **Dokumentacia, rodipa thaj sajt:** i komanda vaš instalacia e Safarisqi (`dist/safari`), phurane vaj na dikhle tvrdenje ande paramoipa, baripa thaj verzie, jekh rig e trubuimatenqi, tikanipa e ramome alfabetenqe thaj e termenengere ando interfejso thaj README, jekh lil e privatnostiko sar e čačipne permisie, meta-etikete e sajtoske, kerdipen katar o desno ando livo thaj ankaljipen pe cikne ekrani.
+- Vaze tikanipa katar o audito e motoreskoro thaj e extensiakoro.
 
 ## 0.5.0 — 2026-11-28
 ### Dodime
 - **27 čhiba**: Esperanto thaj Latinikani džan ke 25 katar 0.4.0 (interfejs, README, pagina e prezentaciaqi, pakete le regulenqe, lavustika). Lengre tradukcie si mašinake tradukcie so na si hari verificime katar manuša so rodin pe lenqiri dajakiri čhib (maj tsulo pativ: Latinikani, thaj e rue, rmy, crh, yi; mesaki: hy, sq).
-- **Hunspell lavustika inkerde andre ande extensia vaš sa e 27 čhiba** (30 fajlura lavustikaqe: en-GB, pt-PT thaj e serbikani latinikani skrisaripen si varijante). Angla, numaj ro, en, fr, es thaj pt sas inkerde andre. Sako lavustik arakhel peski licenca, savi si ramome le versiasa, le datasa katar o upstream thaj le SHA-256 ando `dict/LICENSES.md` thaj ando `dict/meta.json`; nesave si numaj GPL (de, it, cs, mk, eo, la, sq, yi, crh) thaj si ulavde tel GPL, na tel MIT.
+- **Hunspell lavustika inkerde andre ande extensia vaš sa e 27 čhiba** (30 fajlura lavustikaqe: en-GB, pt-PT thaj e serbikani latinikani skrisaripen si varijante). Angla, numaj ro, en, fr, es thaj pt sas inkerde andre. Sako lavustik arakhel peski licenca, savi si ramome le versiasa, le datasa katar o upstream thaj le SHA-256 ando `dict/LICENSES.md` thaj ando `dict/meta.json`; nesave si numaj GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) thaj si ulavde tel GPL, na tel MIT.
 - **Partiale lista lavengiri** kerde katar o projekto andar free surse vaš tatarikani crh, rusinikani thaj romani čhib (acoperisaripen cca 92–94% katar tekstos katar o isto domeniu, 44–67% katar tehniko tekstos). O ortografia lenqe **si dezaktivisardo implicit**; jekh opcia aktivisarel les thaj sikavel numaj diskrete hinturi.
 - Peskere pakete le regulenqe vaš sa e 27 čhiba (cca 270 objekte le regulenqe specifikone čhibakere, ekhetane 12 komune thaj 2 kontroluri vaš o stilo); o paketa vaš nemcikani thaj italijakani bare katar nesave hari kaj 13 thaj 11 reguli. O registru si kerdo prekal `npm run rules`.
 - **Importo e lavustikoso katar ZIP** (`.zip`, `.oxt`, `.xpi`) so si les tamam jekh `.aff` thaj jekh `.dic`, ando than e fajlengere parea; sikljol katar jekh minimalo ZIP-sikljaripen inkerdo andre, khanči naj ramome pe disku.

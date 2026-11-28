@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · **Română** · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Versiune: 0.5.0 · Ultima actualizare: 28 noiembrie 2026
+Versiune: 0.5.1 · Ultima actualizare: 28 noiembrie 2026
+
+## 0.5.1 — 2026-11-28
+### Schimbat
+- **Audit de securitate.** Mesageria dintre scriptul paginii și scriptul de fundal este restricționată; o politică de securitate a conținutului blochează paginile extensiei (fără script, cadru sau date de la distanță); reformularea opțională cu model local acceptă doar adrese http simple `localhost` / `127.0.0.1`, fără date de autentificare, și refuză redirecționările; build-ul este reproductibil și eșuează la orice alt apel de rețea, eval sau injectare de HTML; `LICENSE` și `NOTICE` sunt incluse în pachet; acțiunile CI sunt fixate pe SHA-uri de commit.
+- **Licențele dicționarelor.** Pentru fiecare dicționar sunt livrate notificările de licență; bulgara este acum redistribuită sub GPL-2.0 (revizia fixată din amonte conține doar acel text; licența triplă este atestată doar de metadatele npm) și intră în lista „numai GPL”; pentru croată, README-ul notează că versiunea LGPL nu este specificată în amonte.
+
+### Remediat
+- **Documentație, traduceri și site:** comanda de instalare pentru Safari (`dist/safari`), afirmații vechi sau neverificate din comparații, dimensiuni și versiuni, o linie de cerințe, corecturi de alfabete amestecate și de terminologie în interfață și README-uri, un text de confidențialitate conform cu permisiunile reale, metaetichete ale site-ului, aspect de la dreapta la stânga și depășire pe ecrane mici.
+- Remedieri diverse din auditurile motorului și ale extensiei.
 
 ## 0.5.0 — 2026-11-28
 ### Adăugat
 - **27 de limbi**: esperanto și latina se alătură celor 25 din 0.4.0 (interfață, README, pagina de prezentare, pachete de reguli, dicționare). Traducerile lor sunt traduceri automate încă nerevizuite de vorbitori nativi (încredere cea mai scăzută: latina, plus rue, rmy, crh, yi; moderată: hy, sq).
-- **Dicționare Hunspell incluse pentru toate cele 27 de limbi** (30 de fișiere de dicționar: en-GB, pt-PT și sârba cu alfabet latin sunt variante). Înainte erau incluse doar ro, en, fr, es și pt. Fiecare dicționar își păstrează propria licență, listată cu versiunea, data originalului și SHA-256 în `dict/LICENSES.md` și `dict/meta.json`; mai multe sunt exclusiv GPL (de, it, cs, mk, eo, la, sq, yi, crh) și se distribuie sub GPL, nu sub MIT.
+- **Dicționare Hunspell incluse pentru toate cele 27 de limbi** (30 de fișiere de dicționar: en-GB, pt-PT și sârba cu alfabet latin sunt variante). Înainte erau incluse doar ro, en, fr, es și pt. Fiecare dicționar își păstrează propria licență, listată cu versiunea, data originalului și SHA-256 în `dict/LICENSES.md` și `dict/meta.json`; mai multe sunt exclusiv GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) și se distribuie sub GPL, nu sub MIT.
 - **Liste parțiale de cuvinte** construite de proiect din surse libere pentru tătara crimeeană, rusină și romani (acoperire de circa 92–94% dintr-un text din același domeniu, 44–67% dintr-un text tehnic). Ortografia cu ele este **dezactivată implicit**; o opțiune o activează și arată doar indicii discrete.
 - Pachete proprii de reguli pentru toate cele 27 de limbi (circa 270 de obiecte de regulă specifice limbilor, plus 12 reguli comune și 2 verificări de stil); pachetele pentru germană și italiană au crescut de la o mână de reguli la 13, respectiv 11. Registru generat de `npm run rules`.
 - **Import de dicționar dintr-un ZIP** (`.zip`, `.oxt`, `.xpi`) care conține exact un `.aff` și un `.dic`, pe lângă perechea de fișiere; citit de un cititor ZIP minimal încorporat, nu se scrie nimic pe disc.

@@ -2,7 +2,7 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Version: 0.5.0 · Last updated: 28 November 2026
+Version: 0.5.1 · Last updated: 28 November 2026
 
 ERATA is a browser extension that checks spelling, grammar, punctuation and typography **entirely on your device**. There is no account, no server and no telemetry: your text never leaves your computer. It is written clean-room (see [CLEANROOM.md](CLEANROOM.md)) and released under the MIT licence.
 
@@ -55,7 +55,7 @@ Since 0.5.0 every one of the 27 languages ships a dictionary, but quality, age a
 | Русский (ru) | bundled | 1.0.9 | 2026-08-19 | MPL-2.0 | full | 15 |
 | Српски (sr) | bundled | 2019-04 | 2019-04-20 | MPL-2.0 | full | 13 |
 | Slovenčina (sk) | bundled | 2.4.8 | 2024-09-13 | MPL-1.1 | full | 11 |
-| Български (bg) | bundled | 4.x | 2018-06-29 | MPL-1.1 | full | 14 |
+| Български (bg) | bundled | 4.x | 2018-06-29 | GPL-2.0 | full | 14 |
 | Hrvatski (hr) | bundled | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | full | 12 |
 | Ελληνικά (el) | bundled | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | full | 12 |
 | ייִדיש (yi) | bundled | 9f537e5 | 2017-05-11 | GPL-3.0 | full | 6 |
@@ -70,7 +70,7 @@ Since 0.5.0 every one of the 27 languages ships a dictionary, but quality, age a
 | Latina (la) | bundled | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | full | 5 |
 
 - **Quality.** *Full* is a real Hunspell dictionary. *Word list* (crh, rmy, rue) is a partial list built by this project from free sources: about 92–94% coverage of same-domain text, only 44–67% of technical text. Spelling with these three is **off by default**; if you enable it in the options it shows only discreet hints, with more false alarms.
-- **Licences.** Dictionaries are third-party data under their own licences, not MIT. Several are GPL-only (de, it, cs, mk, eo, la, sq, yi, crh) and are shipped under the GPL, unmodified apart from UTF-8 transcoding; where several licences are offered, the column shows the one ERATA redistributes. Details: [dict/LICENSES.md](dict/LICENSES.md).
+- **Licences.** Dictionaries are third-party data under their own licences, not MIT. Several are GPL-only (de, it, cs, bg, mk, eo, la, sq, yi, crh) and are shipped under the GPL, unmodified apart from UTF-8 transcoding; where several licences are offered, the column shows the one ERATA redistributes. Details: [dict/LICENSES.md](dict/LICENSES.md). For hr, the upstream file says only “LGPL/SISSL”, so the LGPL version (2.1) is not specified there.
 - **Rules.** Every language also gets 12 shared rules and 2 style checks. Counts are of rule objects (many bundle several patterns) and say nothing about correctness; Romanian is the deepest, while en, es, pt, fr, la and rmy have only a handful.
 - Any other Hunspell dictionary can be imported as `.aff` + `.dic` or as a ZIP/`.oxt`/`.xpi` holding one pair; the language detector knows only the 27 languages above. At most four dictionaries stay in memory (LRU); the zipped package is about 37 MB.
 
@@ -85,9 +85,10 @@ ERATA is built from source for now.
 ```bash
 npm i && npm run dicts && npm run build
 ```
+- **Requirements:** Chromium-based browsers (Chrome, Edge, Opera) 120 or newer; Firefox 142 or newer; Safari 17 or newer (untested).
 - **Chrome / Edge / Opera:** open `chrome://extensions`, enable Developer mode, choose “Load unpacked” and select `dist/chrome`.
 - **Firefox:** open `about:debugging`, choose “Load Temporary Add-on” and select `dist/firefox/manifest.json`.
-- **Safari (via Xcode, macOS only):** `xcrun safari-web-extension-converter dist/chrome`, then build and run the generated Xcode project. The Safari build has **not been tested** by the author; see [docs/SAFARI.md](docs/SAFARI.md).
+- **Safari (via Xcode, macOS only):** `xcrun safari-web-extension-converter dist/safari`, then build and run the generated Xcode project. The Safari build has **not been tested** by the author; see [docs/SAFARI.md](docs/SAFARI.md).
 
 ## Clean-room
 ERATA contains and derives nothing from the code, rules (XML/Java), data or message texts of LanguageTool or any other checker. The Hunspell parser, the rules, the language detector and the suggestion algorithms were written from scratch from public format descriptions and general knowledge of grammar and typography. Bundled dictionaries are independent Hunspell projects with their own licences ([dict/LICENSES.md](dict/LICENSES.md)). Full method: [CLEANROOM.md](CLEANROOM.md).
@@ -99,15 +100,16 @@ Full write-up with sources and caveats: [docs/COMPARISON.md](docs/COMPARISON.md)
 - **Harper:** also fully local and very active, but English only.
 - **Native browser spellcheck:** local in its basic mode, spelling only, no grammar.
 - **Vale and LTeX+:** developer tools for editors and the command line, not browser extensions.
-- **Where ERATA is useful:** a local browser extension combining spelling and targeted rules for Romanian, French, Spanish, Portuguese and English, with diacritics restoration, custom rules and imported dictionaries. For Romanian, the sources found suggest the incumbents are comparatively thin (spelling only in Microsoft Editor; LanguageTool marks Romanian inactive); this reflects public statements, not a benchmark.
+- **Where ERATA is useful:** a local browser extension combining spelling and targeted rules for Romanian, French, Spanish, Portuguese and English, with diacritics restoration, custom rules and imported dictionaries. For Romanian, the sources found suggest the incumbents are comparatively thin (spelling only in Microsoft Editor; the LanguageTool project page shows no recent rule changes for Romanian); this reflects public statements, not a benchmark.
 - **Where it loses:** ERATA has about 270 language-specific rule objects spread over 27 languages, plus 12 shared rules and 2 style checks (a rough count of objects, not audited), against thousands of rules per major language in LanguageTool; most languages added since 0.4.0 have between 5 and 15 rules and rely mainly on dictionary spelling. No precision/recall measurement against an independent corpus exists: the evaluation sets were written by the author.
 
 ## Known limits
 - Far fewer grammar rules than long-established checkers; no statistical layer for real-word errors.
+- Only the first 80,000 characters of a field's text are checked; the rest is left unchecked.
 - No Google Docs (canvas editor), no mobile, no desktop or word-processor integration.
 - Automated browser tests run on Chromium only. Firefox passes `web-ext lint` but has not been run in a browser here. Safari is untested.
 - Crimean Tatar, Rusyn and Romani have only partial word lists: spelling is off by default and produces more false alarms when enabled. The other dictionaries differ in age and quality (several date from 2017–2019).
-- Bundled GPL dictionaries are shipped under their own licences, not MIT. The package is about 37 MB zipped (about 145 MB unpacked) because it carries 30 dictionaries.
+- Bundled GPL dictionaries are shipped under their own licences, not MIT. The package is about 37 MB zipped (about 150 MB unpacked) because it carries 30 dictionaries.
 - The interface and document translations are unreviewed machine translations, and the evaluation sets were written by the author, so they are not an independent benchmark.
 - No independent accessibility audit.
 - The project is new (first releases dated 18 November 2026): no user base or track record yet.
@@ -118,7 +120,7 @@ Requires Node.js >= 24.
 npm i            # install dependencies
 npm run dicts    # copy the Hunspell dictionaries into dict/
 npm test         # unit tests
-npm run build    # produces dist/chrome and dist/firefox
+npm run build    # produces dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` additionally creates `.zip` archives.
 

@@ -65,7 +65,8 @@ export const crhRules = [
 
   rule('CRH_YAZILIS', 'spelling', (ctx) => {
     for (const [bad, good] of NG) {
-      scan(ctx, re(`${B}${lit(bad)}${E}`), (m) => (ctx.protectedAt(m.index) ? null : {
+      // /i + [ıI] ar potrivi și „i” (kişi ≠ kış): verificăm literele exact, cu regulile turcice de minuscule
+      scan(ctx, re(`${B}${lit(bad)}${E}`), (m) => (ctx.protectedAt(m.index) || low(m[0]) !== bad ? null : {
         offset: m.index,
         length: m[0].length,
         rep: [crhCase(m[0], good)],
@@ -76,7 +77,7 @@ export const crhRules = [
 
   rule('CRH_Q', 'spelling', (ctx) => {
     for (const [bad, good, suffix] of QK) {
-      scan(ctx, re(`${B}${lit(bad)}${suffix ? '(\\p{L}*)' : ''}${E}`), (m) => (ctx.protectedAt(m.index) ? null : {
+      scan(ctx, re(`${B}${lit(bad)}${suffix ? '(\\p{L}*)' : ''}${E}`), (m) => (ctx.protectedAt(m.index) || !low(m[0]).startsWith(bad) ? null : {
         offset: m.index,
         length: m[0].length,
         rep: [crhCase(m[0], good + low(m[1] || ''))],

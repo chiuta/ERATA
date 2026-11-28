@@ -5,8 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1849a9">
+<link rel="canonical" href="https://erata.chiuta.ro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ERATA">
+<meta property="og:url" content="https://erata.chiuta.ro/">
+<meta property="og:title" content="ERATA — offline proofreader for your browser">
+<meta property="og:description" content="ERATA is a free, open-source, clean-room proofreader for Chrome, Edge, Firefox and Safari. Spelling, grammar, punctuation and typography checked 100% locally. Safari support is experimental.">
+<meta property="og:image" content="https://erata.chiuta.ro/icon-128.png">
+<meta property="og:image:width" content="128">
+<meta property="og:image:height" content="128">
+<meta property="og:image:alt" content="ERATA logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ERATA — offline proofreader for your browser">
+<meta name="twitter:description" content="ERATA is a free, open-source, clean-room proofreader for Chrome, Edge, Firefox and Safari. Spelling, grammar, punctuation and typography checked 100% locally. Safari support is experimental.">
+<meta name="twitter:image" content="https://erata.chiuta.ro/icon-128.png">
 <title>ERATA — offline proofreader for your browser</title>
-<meta name="description" content="ERATA is a free, open-source, clean-room proofreader for Chrome, Edge, Firefox and Safari. Spelling, grammar, punctuation and typography checked 100% locally.">
+<meta name="description" content="ERATA is a free, open-source, clean-room proofreader for Chrome, Edge, Firefox and Safari. Spelling, grammar, punctuation and typography checked 100% locally. Safari support is experimental.">
+<link rel="apple-touch-icon" href="icon-128.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%231849a9'/%3E%3Ctext x='64' y='78' font-family='Arial,sans-serif' font-weight='700' font-size='84' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3Cpath d='M18 102q11-14 23 0t23 0 23 0 23 0' fill='none' stroke='%23ff7a68' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light dark;--bg:#fff;--bg2:#f5f8ff;--fg:#1d2939;--mut:#4b5565;--line:#c7ced9;--acc:#1849a9;--accbg:#eef4ff;--onacc:#fff;--ok:#16794c;--bad:#b42318;--coral:#e5533f;--scale:100;--shadow:0 1px 3px rgba(16,24,40,.12)}
@@ -25,13 +41,13 @@ a:hover{text-decoration-thickness:.12em}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:3px}
 html.hc :focus-visible{outline-width:4px}
 .wrap{max-width:68rem;margin:0 auto;padding:0 1rem}
-.skip{position:absolute;left:.5rem;top:-4rem;background:var(--acc);color:var(--onacc);padding:.6rem 1rem;border-radius:.4rem;z-index:100;text-decoration:none;font-weight:600}
+.skip{position:absolute;inset-inline-start:.5rem;top:-4rem;background:var(--acc);color:var(--onacc);padding:.6rem 1rem;border-radius:.4rem;z-index:100;text-decoration:none;font-weight:600}
 .skip:focus{top:.5rem}
 header.top{border-bottom:1px solid var(--line);background:var(--bg)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.7rem 0}
-.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.25rem;color:var(--fg);text-decoration:none;margin-right:auto;letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.25rem;color:var(--fg);text-decoration:none;margin-inline-end:auto;letter-spacing:.02em}
 .brand svg{width:2.2rem;height:2.2rem;flex:none}
-.tools{display:flex;align-items:center;gap:.5rem}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;max-width:100%}
 select,button,.btn{font:inherit}
 select{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:.5rem;padding:.4rem .5rem;min-height:2.5rem;max-width:100%}
 .iconbtn{min-width:2.5rem;min-height:2.5rem;border:1px solid var(--line);background:var(--accbg);color:var(--acc);border-radius:.5rem;font-weight:700;cursor:pointer;padding:.2rem .6rem}
@@ -67,28 +83,28 @@ pre{background:var(--accbg);border:1px solid var(--line);border-radius:.6rem;pad
 .tablewrap:focus-visible{outline-offset:0}
 table{border-collapse:collapse;width:100%;min-width:38rem}
 table.cmp{min-width:64rem}
-caption{text-align:left;padding:.6rem .8rem;font-weight:600}
-th,td{border-top:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top;overflow-wrap:normal;word-break:normal}
+caption{text-align:start;padding:.6rem .8rem;font-weight:600}
+th,td{border-top:1px solid var(--line);padding:.55rem .7rem;text-align:start;vertical-align:top;overflow-wrap:normal;word-break:normal}
 thead th{background:var(--accbg);border-top:0;color:var(--fg)}
 tbody th{font-weight:600}
 td.er,th.er{background:var(--accbg)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
-ul.ticks{padding-left:1.2rem}
+ul.ticks{padding-inline-start:1.2rem}
 ul.ticks li{margin:.3rem 0}
 .win h3{color:var(--ok)}.lose h3{color:var(--bad)}
-ol.steps{padding-left:1.4rem}ol.steps li{margin:.3rem 0}
+ol.steps{padding-inline-start:1.4rem}ol.steps li{margin:.3rem 0}
 .demo{border:1px solid var(--line);border-radius:.8rem;padding:1rem;background:var(--bg2)}
 .demo .txt{font-size:1.2rem;line-height:2;padding:.8rem;border:1px dashed var(--line);border-radius:.6rem;background:var(--bg)}
 .mk{font:inherit;color:inherit;background:transparent;border:0;padding:0 .1em;margin:0;cursor:pointer;text-decoration:underline wavy var(--bad);text-decoration-thickness:2px;text-underline-offset:.25em;border-radius:.2rem}
 .mk:hover{background:var(--accbg)}
 .mk.fixed{text-decoration:underline solid var(--ok);text-decoration-thickness:2px;color:var(--ok);font-weight:600}
-.demo ul{padding-left:1.2rem;margin:.6rem 0}
+.demo ul{padding-inline-start:1.2rem;margin:.6rem 0}
 .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.7rem 0}
 .row .btn{padding:.4rem .9rem}
 .licbox{border:1px solid var(--line);border-radius:.6rem;padding:1rem;background:var(--bg2)}
 footer{border-top:1px solid var(--line);padding:1.6rem 0 4.5rem}
 footer ul{list-style:none;padding:0;margin:.5rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
-#a11y{position:fixed;top:3.6rem;right:.75rem;width:min(22rem,calc(100vw - 1.5rem));max-height:calc(100vh - 5rem);overflow:auto;background:var(--bg);color:var(--fg);border:2px solid var(--acc);border-radius:.8rem;padding:1rem;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#a11y{position:fixed;top:3.6rem;inset-inline-end:.75rem;width:min(22rem,calc(100vw - 1.5rem));max-height:calc(100vh - 5rem);overflow:auto;background:var(--bg);color:var(--fg);border:2px solid var(--acc);border-radius:.8rem;padding:1rem;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #a11y[hidden]{display:none}
 #a11y h2{font-size:1.2rem}
 #a11y .f{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin:.7rem 0}
@@ -96,7 +112,7 @@ footer ul{list-style:none;padding:0;margin:.5rem 0 0;display:flex;flex-wrap:wrap
 #a11y input[type=range]{width:9rem;max-width:50%}
 #a11y input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:var(--acc);flex:none}
 #a11y .row{justify-content:space-between}
-#totop{position:fixed;right:1rem;bottom:1rem;width:3rem;height:3rem;border-radius:50%;border:2px solid var(--acc);background:var(--acc);color:var(--onacc);font-size:1.4rem;line-height:1;cursor:pointer;z-index:50;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(.6rem);transition:opacity .25s,transform .25s,visibility .25s}
+#totop{position:fixed;inset-inline-end:1rem;bottom:1rem;width:3rem;height:3rem;border-radius:50%;border:2px solid var(--acc);background:var(--acc);color:var(--onacc);font-size:1.4rem;line-height:1;cursor:pointer;z-index:50;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(.6rem);transition:opacity .25s,transform .25s,visibility .25s}
 #totop.show{opacity:1;visibility:visible;transform:none}
 html.rm #totop{transition:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#totop{transition:none}}
@@ -135,13 +151,15 @@ html.rm #totop{transition:none}
  <div class="row"><button type="button" class="btn" id="a_reset" data-i18n="a_reset">Reset</button><button type="button" class="btn pri" id="a_close" data-i18n="a_close">Close</button></div>
 </div>
 
+<noscript><div class="wrap"><p><strong>ERATA</strong> — offline proofreader for your browser (spelling, grammar, punctuation and typography, 100% local, MIT licence). This page needs JavaScript to show its content. Without it, see the <a href="https://github.com/chiuta/ERATA#readme" rel="noopener noreferrer">README on GitHub</a> and the <a href="https://github.com/chiuta/ERATA/blob/main/PRIVACY.md" rel="noopener noreferrer">privacy policy</a>.</p></div></noscript>
+
 <main id="main" tabindex="-1">
  <div class="hero">
   <div class="wrap">
    <div class="grid">
     <svg class="logo" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><rect width="128" height="128" rx="26" fill="url(#g1)"/><path d="M40 28h50v14H58v16h28v14H58v16h34v14H40z" fill="#fff"/><path d="M16 108q12-16 24 0t24 0 24 0 24 0" fill="none" stroke="#ff7a68" stroke-width="9" stroke-linecap="round"/></svg>
     <div>
-     <span class="badge" data-i18n="badge">Version 0.3.0</span>
+     <span class="badge" data-i18n="badge">Version 0.5.1</span>
      <h1 data-i18n="h1">Proofreading that never leaves your browser</h1>
      <p class="lead" data-i18n="lead"></p>
      <ul class="pills"><li data-i18n="p1">100% local</li><li data-i18n="p2">Clean-room</li><li data-i18n="p3">MIT licence</li></ul>
@@ -270,7 +288,7 @@ html.rm #totop{transition:none}
 
 <footer>
  <div class="wrap">
-  <p style="margin:0"><strong>ERATA 0.3.0</strong> — <span data-i18n="foot"></span></p>
+  <p style="margin:0"><strong>ERATA 0.5.1</strong> — <span data-i18n="foot"></span></p>
   <ul>
    <li><a href="https://github.com/chiuta/ERATA" rel="noopener noreferrer" data-i18n="ftGh"></a></li>
    <li><a href="https://github.com/chiuta/ERATA/releases" rel="noopener noreferrer" data-i18n="ftRel"></a></li>
@@ -323,6 +341,7 @@ function fillList(id,arr){var ul=$(id);ul.textContent='';arr.forEach(function(t)
 function renderStatic(){
  document.title=S('title');
  var m=document.querySelector('meta[name=description]');if(m)m.setAttribute('content',S('desc'));
+ [['meta[property="og:title"]','title'],['meta[name="twitter:title"]','title'],['meta[property="og:description"]','desc'],['meta[name="twitter:description"]','desc']].forEach(function(p){var e=document.querySelector(p[0]);if(e)e.setAttribute('content',S(p[1]));});
  var nodes=document.querySelectorAll('[data-i18n]');
  for(var i=0;i<nodes.length;i++){var k=nodes[i].getAttribute('data-i18n');var v=S(k);if(typeof v==='string')nodes[i].textContent=v;}
  $('langlbl').textContent=S('langLabel');
@@ -345,7 +364,7 @@ function renderStatic(){
  var tb=$('langTable').querySelector('tbody');tb.textContent='';
  var sp=S('spell'),ru=S('rules');
  var rows=[['en',0,2],['ro',0,1],['fr',0,1],['it',0,0],['es',0,1],['pt',0,1],['de',0,0],['hu',0,0],['uk',0,0],['tr',0,0],['crh',1,2],['ru',0,0],['sr',0,0],['sk',0,0],['bg',0,0],['hr',0,0],['el',0,0],['yi',0,2],['cs',0,0],['pl',0,0],['hy',0,0],['rue',1,2],['sq',0,0],['mk',0,0],['rmy',1,2],['eo',0,0],['la',0,2]];
- rows.forEach(function(r){var tr=document.createElement('tr');var h=el('th',NAMES[r[0]]+' ('+r[0]+')');h.scope='row';h.setAttribute('lang',r[0]);tr.appendChild(h);tr.appendChild(el('td',sp[r[1]]));tr.appendChild(el('td',ru[r[2]]));tb.appendChild(tr);});
+ rows.forEach(function(r){var tr=document.createElement('tr');var h=el('th',NAMES[r[0]]+' ('+r[0]+')');h.scope='row';h.setAttribute('lang',r[0]);h.setAttribute('dir',RTL.indexOf(r[0])>-1?'rtl':'ltr');tr.appendChild(h);tr.appendChild(el('td',sp[r[1]]));tr.appendChild(el('td',ru[r[2]]));tb.appendChild(tr);});
  // privacy
  fillList('privList',S('privItems'));
  // compare
@@ -369,7 +388,7 @@ var demoState=[];
 function demoKey(){return DEMO[cur]?cur:'en';}
 function renderDemo(){
  var d=DEMO[demoKey()];
- var box=$('demoTxt');box.textContent='';box.setAttribute('lang',d.lang);
+ var box=$('demoTxt');box.textContent='';box.setAttribute('lang',d.lang);box.setAttribute('dir',RTL.indexOf(d.lang)>-1?'rtl':'ltr');
  $('demoLangName').textContent=NAMES[d.lang];
  demoState=[];
  d.segs.forEach(function(s){
@@ -392,7 +411,7 @@ function setFix(i,on){
 }
 function renderDemoList(){
  var ul=$('demoList');ul.textContent='';var n=0;
- issues().forEach(function(s,i){var li=document.createElement('li');li.setAttribute('lang',DEMO[demoKey()].lang);
+ issues().forEach(function(s,i){var li=document.createElement('li');li.setAttribute('lang',DEMO[demoKey()].lang);li.setAttribute('dir',RTL.indexOf(DEMO[demoKey()].lang)>-1?'rtl':'ltr');
   var t=s.w+' → '+s.f+' — '+s.n;if(demoState[i]){t+=' ✓';n++;}
   li.textContent=t;
   if(demoState[i]){var sr=el('span',' ('+S('demoApplied')+')');sr.style.cssText='position:absolute;left:-9999px';li.appendChild(sr);}

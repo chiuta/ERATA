@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · **Français** · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Version : 0.5.0 · Dernière mise à jour : 28 novembre 2026
+Version : 0.5.1 · Dernière mise à jour : 28 novembre 2026
+
+## 0.5.1 — 2026-11-28
+### Modifié
+- **Audit de sécurité.** La messagerie entre le script de la page et le script d’arrière-plan est restreinte ; une politique de sécurité du contenu verrouille les pages de l’extension (ni script, ni cadre, ni données distants) ; la reformulation facultative par modèle local n’accepte que des adresses http simples `localhost` / `127.0.0.1`, sans identifiants, et refuse les redirections ; la compilation est reproductible et échoue au moindre autre appel réseau, eval ou injection de HTML ; `LICENSE` et `NOTICE` sont fournis dans le paquet ; les actions CI sont épinglées sur des SHA de commit.
+- **Licences des dictionnaires.** Les avis de licence sont fournis pour chaque dictionnaire ; le bulgare est désormais redistribué sous GPL-2.0 (la révision amont figée ne contient que ce texte ; la triple licence n’est attestée que par les métadonnées npm) et rejoint la liste « GPL uniquement » ; pour le croate, le README précise que la version de la LGPL n’est pas indiquée en amont.
+
+### Corrigé
+- **Documentation, traductions et site :** commande d’installation pour Safari (`dist/safari`), affirmations périmées ou non vérifiées dans les comparaisons, tailles et versions, une ligne de prérequis, corrections d’alphabets mélangés et de terminologie dans l’interface et les README, un texte de confidentialité conforme aux permissions réelles, balises meta du site, mise en page de droite à gauche et débordement sur petits écrans.
+- Corrections diverses issues des audits du moteur et de l’extension.
 
 ## 0.5.0 — 2026-11-28
 ### Ajouté
 - **27 langues** : l'espéranto et le latin rejoignent les 25 de la 0.4.0 (interface, README, page de présentation, paquets de règles, dictionnaires). Leurs traductions sont des traductions automatiques non encore relues par des locuteurs natifs (confiance la plus faible : latin, ainsi que rue, rmy, crh, yi ; moyenne : hy, sq).
-- **Dictionnaires Hunspell intégrés pour les 27 langues** (30 fichiers de dictionnaire : en-GB, pt-PT et le serbe en alphabet latin sont des variantes). Auparavant, seuls ro, en, fr, es et pt étaient intégrés. Chaque dictionnaire conserve sa propre licence, indiquée avec la version, la date amont et le SHA-256 dans `dict/LICENSES.md` et `dict/meta.json` ; plusieurs sont uniquement sous GPL (de, it, cs, mk, eo, la, sq, yi, crh) et sont distribués sous GPL, non sous MIT.
+- **Dictionnaires Hunspell intégrés pour les 27 langues** (30 fichiers de dictionnaire : en-GB, pt-PT et le serbe en alphabet latin sont des variantes). Auparavant, seuls ro, en, fr, es et pt étaient intégrés. Chaque dictionnaire conserve sa propre licence, indiquée avec la version, la date amont et le SHA-256 dans `dict/LICENSES.md` et `dict/meta.json` ; plusieurs sont uniquement sous GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) et sont distribués sous GPL, non sous MIT.
 - **Listes de mots partielles** constituées par le projet à partir de sources libres pour le tatar de Crimée, le ruthène et le romani (couverture d'environ 92–94 % d'un texte du même domaine, 44–67 % d'un texte technique). L'orthographe avec ces listes est **désactivée par défaut** ; une option l'active et n'affiche que des indications discrètes.
 - Paquets de règles propres pour les 27 langues (environ 270 objets de règle propres à chaque langue, plus 12 règles communes et 2 contrôles de style) ; les paquets allemand et italien sont passés de quelques règles à 13 et 11 règles. Registre généré par `npm run rules`.
 - **Import de dictionnaire depuis un ZIP** (`.zip`, `.oxt`, `.xpi`) contenant exactement un `.aff` et un `.dic`, en plus de la paire de fichiers ; lu par un lecteur ZIP minimal intégré, rien n'est écrit sur le disque.

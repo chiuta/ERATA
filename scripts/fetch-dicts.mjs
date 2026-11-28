@@ -10,7 +10,7 @@
 // Surse: (1) github.com/LibreOffice/dictionaries la un commit fixat, (2) depozitul proiectului-sursă la o etichetă
 // fixată, (3) pachetele npm dictionary-* (wooorm/dictionaries) acolo unde sunt varianta cea mai nouă,
 // (4) dict-extra/<cod>/{<cod>.aff,<cod>.dic,LICENSE,SOURCE.md} — dicționare predate separat (crh, rmy, rue, sq, yi…).
-import { copyFileSync, mkdirSync, existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { copyFileSync, mkdirSync, existsSync, readFileSync, writeFileSync, readdirSync, statSync, rmSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -59,9 +59,9 @@ export const SOURCES = {
   sr: { lang: 'sr', name: 'Српски (ћирилица)', aff: lo('sr/sr.aff'), dic: lo('sr/sr.dic'), src: `${LO_SRC} sr/ (Milutin Smiljanić)`, version: '2019-04', date: '2019-04-20', license: 'LGPL-3.0 OR MPL-2.0 OR GPL-3.0', chosen: 'MPL-2.0' },
   'sr-latn': { lang: 'sr', name: 'Srpski (latinica)', aff: lo('sr/sr-Latn.aff'), dic: lo('sr/sr-Latn.dic'), src: `${LO_SRC} sr/ (Milutin Smiljanić)`, version: '2019-04', date: '2019-04-20', license: 'LGPL-3.0 OR MPL-2.0 OR GPL-3.0', chosen: 'MPL-2.0' },
   sk: { lang: 'sk', name: 'Slovenčina', aff: lo('sk_SK/sk_SK.aff'), dic: lo('sk_SK/sk_SK.dic'), src: `${LO_SRC} sk_SK/ (sk-spell)`, version: '2.4.8', date: '2024-09-13', license: 'GPL-2.0 OR LGPL-2.1 OR MPL-1.1', chosen: 'MPL-1.1' },
-  bg: { lang: 'bg', name: 'Български', aff: lo('bg_BG/bg_BG.aff'), dic: lo('bg_BG/bg_BG.dic'), src: `${LO_SRC} bg_BG/ (bgoffice)`, version: '4.x', date: '2018-06-29', license: 'GPL-2.0 OR LGPL-2.1 OR MPL-1.1', chosen: 'MPL-1.1' },
+  bg: { lang: 'bg', name: 'Български', aff: lo('bg_BG/bg_BG.aff'), dic: lo('bg_BG/bg_BG.dic'), src: `${LO_SRC} bg_BG/ (bgoffice)`, version: '4.x', date: '2018-06-29', license: 'GPL-2.0 OR LGPL-2.1 OR MPL-1.1', chosen: 'GPL-2.0', note: 'Atenție: revizia fixată din amonte (LibreOffice/dictionaries) livrează pentru bg_BG doar textul GPL-2.0 (COPYING); triplă licență GPL/LGPL/MPL este atestată de metadatele wooorm/dictionaries (dictionary-bg), nu de un fișier din sursa folosită. De verificat cu autorii bgOffice; până atunci, GPL-2.0 este singura licență dovedită.' },
   el: { lang: 'el', name: 'Ελληνικά', npm: 'dictionary-el', src: 'npm dictionary-el (wooorm/dictionaries; elspell)', date: '2019-05-05', license: 'GPL-2.0 OR LGPL-2.1 OR MPL-1.1', chosen: 'MPL-1.1' },
-  hr: { lang: 'hr', name: 'Hrvatski', npm: 'dictionary-hr', src: 'npm dictionary-hr (wooorm/dictionaries; krunose/hr-hunspell)', date: '2023-11-03', license: 'LGPL-2.1 OR SISSL', chosen: 'LGPL-2.1' },
+  hr: { lang: 'hr', name: 'Hrvatski', npm: 'dictionary-hr', src: 'npm dictionary-hr (wooorm/dictionaries; krunose/hr-hunspell)', date: '2023-11-03', license: 'LGPL-2.1 OR SISSL', chosen: 'LGPL-2.1', note: 'Fișierul license din pachetul npm dictionary-hr spune doar „LGPL/SISSL license, 2003”, fără versiunea LGPL; „LGPL-2.1” este presupunerea metadatelor wooorm/dictionaries (de verificat cu autorii).' },
   pl: { lang: 'pl', name: 'Polski', aff: lo('pl_PL/pl_PL.aff'), dic: lo('pl_PL/pl_PL.dic'), src: `${LO_SRC} pl_PL/ (sjp.pl)`, version: '20260511', date: '2026-06-10', license: 'GPL-2.0 OR LGPL-2.1 OR MPL-1.1 OR Apache-2.0 OR CC-BY-4.0', chosen: 'MPL-1.1' },
   hy: { lang: 'hy', name: 'Հայերեն', npm: 'dictionary-hy', src: 'npm dictionary-hy (wooorm/dictionaries; hyspell)', date: '2022-02-05', license: 'GPL-2.0 OR LGPL-2.1 OR MPL-1.1', chosen: 'MPL-1.1' },
   uk: { lang: 'uk', name: 'Українська', aff: lo('uk_UA/uk_UA.aff'), dic: lo('uk_UA/uk_UA.dic'), src: `${LO_SRC} uk_UA/ (brown-uk/dict_uk)`, version: '6.7.5', date: '2026-02-25', license: 'MPL-1.1', chosen: 'MPL-1.1', note: 'În amonte există dict_uk v6.8.6 (2026-11), dar fără fișiere Hunspell gata construite în depozit.' },
@@ -69,6 +69,34 @@ export const SOURCES = {
   mk: { lang: 'mk', name: 'Македонски', npm: 'dictionary-mk', src: 'npm dictionary-mk (wooorm/dictionaries)', date: '2017-08-08', license: 'GPL-3.0', chosen: 'GPL-3.0' },
   eo: { lang: 'eo', name: 'Esperanto', aff: lo('eo/eo.aff'), dic: lo('eo/eo.dic'), src: `${LO_SRC} eo/ (Esperantilo)`, version: '2021-04', date: '2021-04-11', license: 'GPL-2.0-or-later', chosen: 'GPL-2.0' },
   la: { lang: 'la', name: 'Latina', npm: 'dictionary-la', src: 'npm dictionary-la (wooorm/dictionaries; Karl Zeiler, Latin spelling dictionary)', date: '2017-08-08', license: 'GPL-2.0', chosen: 'GPL-2.0' },
+};
+
+/**
+ * Notificările de drepturi de autor și de licență ale proiectelor-sursă (README-uri/COPYING), copiate neschimbate din revizia
+ * fixată în dict/licenses/notices/<cod>/. Licențele cer ca ele să însoțească redistribuirea (de ex. nota SCOWL pentru en).
+ * Intrările npm (el, hr, hy, cs, mk, la…) iau fișierul `license` din pachetul instalat.
+ */
+const gh = (repo, rev, path) => `https://raw.githubusercontent.com/${repo}/${rev}/${path}`;
+const NOTICES = {
+  ro: ['ro/README_EN.txt', 'ro/COPYING.MPL'].map(lo),
+  en: ['en/README_en_US.txt'].map(lo),
+  'en-GB': ['en/README_en_GB.txt'].map(lo),
+  fr: ['fr_FR/dictionaries/README_dict_fr.txt'].map(lo),
+  es: ['es/README_hunspell_es.txt', 'es/LICENSE.md'].map(lo),
+  pt: ['pt_BR/README_pt_BR.txt'].map(lo),
+  'pt-PT': ['pt_PT/README_pt_PT.txt', 'pt_PT/LICENSES.txt'].map(lo),
+  de: ['de/README_de_DE_frami.txt'].map(lo),
+  it: ['it_IT/README_it_IT.txt'].map(lo),
+  hu: ['hu_HU/README_hu_HU.txt'].map(lo),
+  sr: ['sr/README.txt'].map(lo),
+  'sr-latn': ['sr/README.txt'].map(lo),
+  sk: ['sk_SK/README_en.txt', 'sk_SK/LICENSE.txt'].map(lo),
+  bg: ['bg_BG/COPYING'].map(lo),
+  pl: ['pl_PL/README_en.txt'].map(lo),
+  uk: ['uk_UA/README_uk_UA.txt'].map(lo),
+  eo: ['eo/desc_en.txt'].map(lo),
+  tr: [gh('tdd-ai/hunspell-tr', TR, 'LICENSE')],
+  ru: [gh('Goudron/ru-spelling-dictionary', RU, 'LICENSE')],
 };
 
 // Metadate pentru dicționarele predate în dict-extra/ (rezumat al fișierelor SOURCE.md, care rămân sursa de adevăr și
@@ -84,6 +112,12 @@ const EXTRA_META = {
 // texte integrale ale licențelor sub care ERATA redistribuie (SPDX license-list-data, etichetă fixată); copiate în dict/licenses/texts/
 const SPDX_TAG = 'v3.25.0';
 const TEXTS = { 'GPL-2.0': 'GPL-2.0-only', 'GPL-3.0': 'GPL-3.0-only', 'LGPL-2.1': 'LGPL-2.1-only', 'LGPL-3.0': 'LGPL-3.0-only', 'MPL-1.1': 'MPL-1.1', 'MPL-2.0': 'MPL-2.0', MIT: 'MIT' };
+/** Scrie doar dacă octeții diferă (nu atinge fișierele neschimbate: nici dată, nici citiri concurente întrerupte). */
+const put = (file, data) => {
+  const b = Buffer.isBuffer(data) ? data : Buffer.from(data);
+  if (existsSync(file) && readFileSync(file).equals(b)) return;
+  writeFileSync(file, b);
+};
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 
 async function download(url) {
@@ -138,7 +172,23 @@ if (args.has('--verify')) {
     if (!m.sha256?.aff || !m.sha256?.dic) bad.push(`${c}: lipsește sha256 al sursei`);
     for (const k of ['licenseFile', 'sourceFile']) if (m[k] && !existsSync(resolve(OUT, m[k]))) bad.push(`${c}: ${k} ${m[k]} lipsește`);
     if (!lic.includes(`| ${c}.aff, ${c}.dic |`)) bad.push(`${c}: fără rând în LICENSES.md`);
+    // fiecare dicționar are textul licenței / notificările autorilor (nu doar un rând în tabel)
+    if (!m.licenseFile && !(m.notices?.length)) bad.push(`${c}: fără fișier de licență sau notificări ale autorilor în meta.json`);
+    for (const n of m.notices || []) {
+      const f = resolve(OUT, n.file);
+      if (!existsSync(f)) bad.push(`${c}: notificare lipsă ${n.file}`);
+      else if (sha(readFileSync(f)) !== n.sha256) bad.push(`${c}: SHA-256 al ${n.file} ≠ meta.json`);
+    }
     if (m.stale) bad.push(`${c}: intrare marcată stale`);
+  }
+  // fișiere de licență orfane (nelistate) nu trebuie să rămână în dict/ (ar ajunge nedeclarate în pachet); trimiterile „../licenses/X” se rezolvă
+  const listed = new Set(Object.values(m0).flatMap((m) => [...(m.notices || []).map((n) => n.file), m.licenseFile, m.sourceFile].filter(Boolean)));
+  const walk = (d, rel) => readdirSync(d).flatMap((f) => (statSync(resolve(d, f)).isDirectory() ? (f === 'texts' && rel === 'licenses' ? [] : walk(resolve(d, f), `${rel}/${f}`)) : [`${rel}/${f}`]));
+  if (existsSync(resolve(OUT, 'licenses'))) {
+    for (const f of walk(resolve(OUT, 'licenses'), 'licenses')) {
+      if (!listed.has(f)) bad.push(`fișier orfan în dict/: ${f}`);
+      if (/\.(txt|md)$/.test(f)) for (const m of readFileSync(resolve(OUT, f), 'utf8').matchAll(/\.\.\/licenses\/([A-Za-z0-9_.-]+)/g)) if (!existsSync(resolve(OUT, 'licenses', m[1]))) bad.push(`${f}: trimitere „../licenses/${m[1]}” fără fișier`);
+    }
   }
   if (bad.length) { console.error('dict/ inconsecvent:\n  ' + bad.join('\n  ')); process.exit(1); }
   console.log(`dict/ consecvent cu meta.json (${Object.keys(m0).length} dicționare, fără rețea)`);
@@ -147,13 +197,19 @@ if (args.has('--verify')) {
 
 const wanted = Object.keys(SOURCES);
 const extraCodes = existsSync(EXTRA) ? readdirSync(EXTRA).filter((c) => /^[a-z]{2,3}(-[a-z]+)?$/i.test(c) && existsSync(resolve(EXTRA, c, `${c}.aff`)) && existsSync(resolve(EXTRA, c, `${c}.dic`))) : [];
-const complete = () => [...wanted, ...extraCodes].every((c) => existsSync(resolve(OUT, `${c}.aff`)) && existsSync(resolve(OUT, `${c}.dic`))) && existsSync(resolve(OUT, 'meta.json')) && extraCodes.every((c) => JSON.parse(readFileSync(resolve(OUT, 'meta.json'), 'utf8'))[c]);
+const complete = () => [...wanted, ...extraCodes].every((c) => existsSync(resolve(OUT, `${c}.aff`)) && existsSync(resolve(OUT, `${c}.dic`))) && existsSync(resolve(OUT, 'meta.json')) && extraCodes.every((c) => JSON.parse(readFileSync(resolve(OUT, 'meta.json'), 'utf8'))[c]) && Object.values(JSON.parse(readFileSync(resolve(OUT, 'meta.json'), 'utf8'))).every((m) => m.licenseFile || m.notices?.length);
 
 if (args.has('--if-missing') && complete()) process.exit(0);
 
 mkdirSync(OUT, { recursive: true });
 const meta = {};
 const failed = [];
+// metadatele anterioare: o sursă fixată (commit/versiune) care aduce alți octeți decât cei înregistrați este o abatere gravă
+// (amonte rescris, pachet npm substituit, cache corupt); cere --accept-changes pentru a o accepta conștient
+const prev = existsSync(resolve(OUT, 'meta.json')) ? JSON.parse(readFileSync(resolve(OUT, 'meta.json'), 'utf8')) : {};
+mkdirSync(resolve(OUT, 'licenses', 'notices'), { recursive: true });
+rmSync(resolve(OUT, 'licenses', 'notices'), { recursive: true, force: true });
+mkdirSync(resolve(OUT, 'licenses', 'notices'), { recursive: true });
 for (const [code, s] of Object.entries(SOURCES)) {
   try {
     let affBuf, dicBuf, version = s.version;
@@ -167,10 +223,26 @@ for (const [code, s] of Object.entries(SOURCES)) {
       affBuf = await download(s.aff);
       dicBuf = await download(s.dic);
     }
+    const p0 = prev[code];
+    if (p0?.sha256 && !p0.stale && !args.has('--accept-changes') && (p0.sha256.aff !== sha(affBuf) || p0.sha256.dic !== sha(dicBuf))) {
+      throw new Error(`sursa fixată a dat alți octeți decât cei înregistrați în meta.json (SHA-256); verificați amontele, apoi rulați cu --accept-changes`);
+    }
     const t = toUtf8(affBuf, dicBuf);
-    writeFileSync(resolve(OUT, `${code}.aff`), t.aff);
-    writeFileSync(resolve(OUT, `${code}.dic`), t.dic);
-    meta[code] = { lang: s.lang, name: s.name, source: s.src, version, date: s.date, license: s.license, chosen: s.chosen, quality: 'full', sha256: { aff: sha(affBuf), dic: sha(dicBuf) }, bytes: Buffer.byteLength(t.aff) + Buffer.byteLength(t.dic), files: { aff: sha(Buffer.from(t.aff)), dic: sha(Buffer.from(t.dic)) }, ...(s.note ? { note: s.note } : {}) };
+    put(resolve(OUT, `${code}.aff`), t.aff);
+    put(resolve(OUT, `${code}.dic`), t.dic);
+    const notices = [];
+    const nlist = s.npm ? [{ npmFile: 'license' }] : (NOTICES[code] || []).map((url) => ({ url }));
+    for (const n of nlist) {
+      const nb = n.npmFile ? readFileSync(resolve(root, 'node_modules', s.npm, n.npmFile)) : await download(n.url);
+      let base = (n.npmFile || n.url.split('/').pop()).replace(/[^A-Za-z0-9_.-]/g, '_');
+      if (!/\.(txt|md)$/i.test(base)) base += '.txt';
+      const file = `licenses/notices/${code}/${base}`;
+      mkdirSync(resolve(OUT, 'licenses', 'notices', code), { recursive: true });
+      writeFileSync(resolve(OUT, file), nb);
+      notices.push({ file, sha256: sha(nb), from: n.npmFile ? `${s.npm}/${n.npmFile}` : n.url });
+    }
+    if (!notices.length) throw new Error('fără notificări de licență pentru această sursă (completați NOTICES)');
+    meta[code] = { lang: s.lang, name: s.name, source: s.src, version, date: s.date, license: s.license, chosen: s.chosen, quality: 'full', sha256: { aff: sha(affBuf), dic: sha(dicBuf) }, bytes: Buffer.byteLength(t.aff) + Buffer.byteLength(t.dic), files: { aff: sha(Buffer.from(t.aff)), dic: sha(Buffer.from(t.dic)) }, notices, ...(s.note ? { note: s.note } : {}) };
   } catch (e) {
     failed.push(`${code}: ${e.message}`);
     // păstrăm ce există deja în dict/ (de exemplu fără rețea), cu metadatele din tabel
@@ -189,8 +261,8 @@ const field = (text, ...keys) => {
 for (const code of extraCodes) {
   const d = resolve(EXTRA, code);
   const t = toUtf8(readFileSync(resolve(d, `${code}.aff`)), readFileSync(resolve(d, `${code}.dic`)));
-  writeFileSync(resolve(OUT, `${code}.aff`), t.aff);
-  writeFileSync(resolve(OUT, `${code}.dic`), t.dic);
+  put(resolve(OUT, `${code}.aff`), t.aff);
+  put(resolve(OUT, `${code}.dic`), t.dic);
   const srcMd = existsSync(resolve(d, 'SOURCE.md')) ? readFileSync(resolve(d, 'SOURCE.md'), 'utf8') : '';
   const lic = existsSync(resolve(d, 'LICENSE')) ? readFileSync(resolve(d, 'LICENSE'), 'utf8') : '';
   if (lic) {
@@ -225,6 +297,21 @@ for (const code of extraCodes) {
     licenseFile: lic ? `licenses/${code}.txt` : undefined,
   };
   if (EXTRA_META[code]) Object.assign(meta[code], EXTRA_META[code], { coverageNote: EXTRA_META[code].coverage, sourceFile: `licenses/${code}-SOURCE.md` });
+  // notificările însoțitoare: textul licenței și creditele din amonte (COPYING, README-upstream.md) + textele partajate din
+  // dict-extra/licenses/ la care trimit LICENSE/SOURCE.md prin „../licenses/<fișier>” (copiate în dict/licenses/, unde trimiterea se rezolvă)
+  const notices = [];
+  const addNotice = (src, file, from) => {
+    const nb = readFileSync(src);
+    mkdirSync(dirname(resolve(OUT, file)), { recursive: true });
+    put(resolve(OUT, file), nb);
+    if (!notices.some((n) => n.file === file)) notices.push({ file, sha256: sha(nb), from });
+  };
+  for (const [from, to] of [['COPYING', 'COPYING.txt'], ['README-upstream.md', 'README-upstream.md']]) if (existsSync(resolve(d, from))) addNotice(resolve(d, from), `licenses/notices/${code}/${to}`, `dict-extra/${code}/${from}`);
+  for (const ref of new Set([...`${lic}\n${srcMd}`.matchAll(/\.\.\/licenses\/([A-Za-z0-9_.-]+)/g)].map((m) => m[1]))) {
+    if (!existsSync(resolve(EXTRA, 'licenses', ref))) throw new Error(`${code}: trimitere „../licenses/${ref}” fără fișier în dict-extra/licenses/`);
+    addNotice(resolve(EXTRA, 'licenses', ref), `licenses/${ref}`, `dict-extra/licenses/${ref}`);
+  }
+  if (notices.length) meta[code].notices = notices;
 }
 
 writeFileSync(resolve(OUT, 'meta.json'), JSON.stringify(meta, null, 1) + '\n');
@@ -243,7 +330,7 @@ for (const k of [...usedChosen].sort()) {
   }
 }
 const links = (lic) => [...new Set(Object.keys(L).filter((k) => String(lic).includes(k)))].map((k) => `[${k}](${L[k]})`).join(', ');
-const rows = Object.entries(meta).map(([code, m]) => `| ${code}.aff, ${code}.dic | ${m.name} | ${m.source} | ${m.version || '-'} | ${m.date || '-'} | ${m.license} | ${m.chosen || m.license}${m.licenseFile ? ` (text: ${m.licenseFile})` : ''} | ${m.quality === 'wordlist' ? `listă de cuvinte, acoperire parțială${m.coverageNote ? ` (${m.coverageNote})` : ''}` : 'complet'}${m.sourceFile ? `; detalii: ${m.sourceFile}` : ''} |`);
+const rows = Object.entries(meta).map(([code, m]) => `| ${code}.aff, ${code}.dic | ${m.name} | ${m.source} | ${m.version || '-'} | ${m.date || '-'} | ${m.license} | ${m.chosen || m.license}${m.licenseFile ? ` (text: ${m.licenseFile})` : ''} | ${m.quality === 'wordlist' ? `listă de cuvinte, acoperire parțială${m.coverageNote ? ` (${m.coverageNote})` : ''}` : 'complet'}${m.sourceFile ? `; detalii: ${m.sourceFile}` : ''}${m.notices?.length ? `; notificări: ${m.notices.map((n) => n.file).join(', ')}` : ''} |`);
 const usedLic = [...new Set(Object.values(meta).flatMap((m) => Object.keys(L).filter((k) => `${m.license} ${m.chosen || ''}`.includes(k))))];
 writeFileSync(
   resolve(OUT, 'LICENSES.md'),
@@ -264,6 +351,7 @@ GPL-only dictionaries stay under the GPL; their complete source is the shipped .
 |---|---|---|---|---|---|---|---|
 ${rows.join('\n')}
 
+Notificările de drepturi de autor și de licență ale proiectelor-sursă sunt copiate neschimbate în \`licenses/notices/<cod>/\` (de exemplu nota SCOWL pentru engleză).
 Textele licențelor: ${usedLic.map((k) => `[${k}](${L[k]})`).join(' · ')}.
 Textele integrale ale licențelor sub care sunt redistribuite fișierele (copii locale, SPDX ${SPDX_TAG}): ${textFiles.map((k) => `[${k}](licenses/texts/${k}.txt)`).join(' · ')}.
 Metadatele în format citibil de program: \`dict/meta.json\` (generat de scripts/fetch-dicts.mjs, cu SHA-256 al fișierelor-sursă).

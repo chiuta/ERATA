@@ -3,7 +3,20 @@ import { Hunspell, decodeBytes } from '../src/core/hunspell.js';
 import { analyzePattern } from '../src/core/userrules.js';
 
 const api = globalThis.browser ?? globalThis.chrome;
-const send = (m) => api.runtime.sendMessage(m);
+// service worker-ul poate fi adormit/repornit: erorile de conexiune se reîncearcă (mesajele sunt idempotente: setări, dicționare)
+const send = async (m) => {
+  for (let i = 0; ; i++) {
+    try {
+      return await api.runtime.sendMessage(m);
+    } catch (e) {
+      if (i >= 2) throw e;
+      await new Promise((r) => setTimeout(r, 200 * (i + 1)));
+    }
+  }
+};
+let uid = 0;
+// limba interfeței salvată trebuie să fie una cunoscută (un import ostil ar putea pune „zz”: lang/dir invalide)
+const pickUi = (u) => (typeof u === 'string' && Object.hasOwn(UI_LANGS, u) ? u : guessUiLang());
 const root = document.getElementById('root');
 let S;
 let langs = [];
@@ -23,10 +36,32 @@ const h = (tag, attrs = {}, ...kids) => {
 
 async function save(patch) {
   Object.assign(S, patch);
-  await send({ t: 'setSettings', patch });
+  try {
+    await send({ t: 'setSettings', patch });
+  } catch {
+    flash(t(ui, 'connection_lost'), true);
+    return false;
+  }
   flash();
+  return true;
 }
+/** Etichetă reală (for/id) pentru un control din grila de câmpuri: cititorul de ecran anunță numele. */
+const field = (text, ctl) => {
+  ctl.id ||= 'f' + ++uid;
+  return [h('label', { for: ctl.id }, text), ctl];
+};
+/** Titlu de secțiune focalizabil prin program: după o ștergere focusul rămâne în secțiune, nu se pierde în <body>. */
+const sec = (id, text) => h('h2', { id, tabindex: -1 }, text);
+/** După redesenare: focus pe butonul „i” al listei sau, dacă nu mai există, pe titlul secțiunii. */
+const refocus = (list, i) => {
+  const btns = document.querySelectorAll(`[data-list="${list}"] button`);
+  (btns[Math.min(i, btns.length - 1)] || document.getElementById('sec-' + list))?.focus();
+};
 let flashTimer;
+let persT = 0;
+let persFlush = () => {};
+addEventListener('pagehide', () => persFlush());
+document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && persFlush());
 function flash(msg, bad = false) {
   const el = document.getElementById('flash');
   if (!el) return;
@@ -43,8 +78,8 @@ const check = (label, key, get = () => S[key], set = (v) => save({ [key]: v })) 
   return h('label', {}, i, label);
 };
 
-function render() {
-  ui = S.ui || ui;
+function render(focusId) {
+  ui = pickUi(S.ui);
   document.documentElement.lang = ui;
   document.documentElement.dir = uiDir(ui);
   document.title = 'ERATA — ' + t(ui, 'settings');
@@ -53,22 +88,26 @@ function render() {
   root.append(h('p', { class: 'muted' }, t(ui, 'tagline') + '. ' + t(ui, 'privacy')));
 
   // General
-  const uiSel = h('select', {}, ...Object.entries(UI_LANGS).map(([c, n]) => h('option', { value: c, selected: c === ui }, n)));
+  const uiSel = h('select', { id: 'ui-lang' }, ...Object.entries(UI_LANGS).map(([c, n]) => h('option', { value: c, lang: c, dir: uiDir(c), selected: c === ui }, n)));
   uiSel.addEventListener('change', async () => {
     await save({ ui: uiSel.value });
-    render();
+    render('ui-lang');
   });
-  const defSel = h('select', {}, ...langs.map((l) => h('option', { value: l.code, selected: l.code === S.defaultLang }, l.name)));
+  const defSel = h('select', {}, ...langs.map((l) => h('option', { value: l.code, lang: l.code, dir: l.dir || 'ltr', selected: l.code === S.defaultLang }, l.name)));
   defSel.addEventListener('change', () => save({ defaultLang: defSel.value }));
   const enSel = h('select', {}, ...[['auto', 'US + GB'], ['us', 'US'], ['gb', 'GB']].map(([v, n]) => h('option', { value: v, selected: v === S.enVariant }, n)));
   enSel.addEventListener('change', () => save({ enVariant: enSel.value }));
   const long = h('input', { type: 'number', min: 15, max: 120, value: S.longSentence });
-  long.addEventListener('change', () => save({ longSentence: Math.max(15, Math.min(120, +long.value || 40)) }));
+  long.addEventListener('change', () => {
+    const v = Math.max(15, Math.min(120, Math.round(+long.value) || 40));
+    long.value = v; // valoarea afișată = valoarea salvată (nu cea tastată, în afara limitelor)
+    save({ longSentence: v });
+  });
   root.append(
     h('h2', {}, t(ui, 'general')),
     check(t(ui, 'enabled'), 'enabled'),
-    h('div', { class: 'grid' }, t(ui, 'ui_lang'), uiSel, t(ui, 'default_lang'), defSel, t(ui, 'en_variant'), enSel, t(ui, 'long_sentence'), long),
-    ...(UI_MACHINE.includes(ui) ? [h('p', { class: 'note', lang: 'en', dir: 'ltr' }, 'Machine translation, not yet reviewed by a native speaker. Corrections are welcome: https://github.com/chiuta/ERATA/issues')] : []),
+    h('div', { class: 'grid' }, ...field(t(ui, 'ui_lang'), uiSel), ...field(t(ui, 'default_lang'), defSel), ...field(t(ui, 'en_variant'), enSel), ...field(t(ui, 'long_sentence'), long)),
+    ...(UI_MACHINE.includes(ui) ? [h('p', { class: 'note muted', lang: 'en', dir: 'ltr' }, 'Machine translation, not yet reviewed by a native speaker. Corrections are welcome: https://github.com/chiuta/ERATA/issues')] : []),
     check(t(ui, 'badge'), 'badge'),
     check(t(ui, 'hide_native'), 'hideNative')
   );
@@ -83,25 +122,36 @@ function render() {
 
   // Dicționar personal
   const pers = h('textarea', { rows: 6, 'aria-label': t(ui, 'personal') }, S.personal.join('\n'));
-  pers.addEventListener('change', () => save({ personal: [...new Set(pers.value.split(/\n+/).map((x) => x.trim()).filter(Boolean))] }));
+  const savePers = () => {
+    clearTimeout(persT);
+    persT = 0;
+    return save({ personal: [...new Set(pers.value.split(/\n+/).map((x) => x.trim()).filter(Boolean))] });
+  };
+  // se salvează și la tastare (după o pauză) și la închiderea paginii: un cuvânt tastat nu se pierde dacă fila se închide cu focusul în câmp
+  pers.addEventListener('change', savePers);
+  pers.addEventListener('input', () => {
+    clearTimeout(persT);
+    persT = setTimeout(savePers, 500);
+  });
+  persFlush = () => persT && savePers(); // render() rulează de mai multe ori: ascultătorii globali sunt legați o singură dată (mai jos)
   root.append(h('h2', {}, t(ui, 'personal')), pers);
 
   // Reguli dezactivate
-  const dis = h('div', { class: 'row' });
-  for (const id of S.disabledRules) {
-    dis.append(h('button', { class: 'danger', title: t(ui, 'remove'), 'aria-label': `${t(ui, 'remove')}: ${id}`, onclick: () => save({ disabledRules: S.disabledRules.filter((x) => x !== id) }).then(render) }, id + ' ✕'));
-  }
+  const dis = h('div', { class: 'row', 'data-list': 'rules' });
+  S.disabledRules.forEach((id, i) => {
+    dis.append(h('button', { class: 'danger', dir: 'ltr', title: t(ui, 'remove'), 'aria-label': `${t(ui, 'remove')}: ${id}`, onclick: () => save({ disabledRules: S.disabledRules.filter((x) => x !== id) }).then(() => (render(), refocus('rules', i))) }, id + ' ✕'));
+  });
   if (!S.disabledRules.length) dis.append(h('span', { class: 'muted' }, t(ui, 'empty')));
-  root.append(h('h2', {}, t(ui, 'disabled_rules')), dis);
+  root.append(sec('sec-rules', t(ui, 'disabled_rules')), dis);
 
   // Site-uri dezactivate
-  const sites = h('div', { class: 'row' });
-  for (const s of S.disabledSites) sites.append(h('button', { class: 'danger', title: t(ui, 'remove'), 'aria-label': `${t(ui, 'remove')}: ${s}`, onclick: () => save({ disabledSites: S.disabledSites.filter((x) => x !== s) }).then(render) }, s + ' ✕'));
+  const sites = h('div', { class: 'row', 'data-list': 'sites' });
+  S.disabledSites.forEach((s, i) => sites.append(h('button', { class: 'danger', dir: 'ltr', title: t(ui, 'remove'), 'aria-label': `${t(ui, 'remove')}: ${s}`, onclick: () => save({ disabledSites: S.disabledSites.filter((x) => x !== s) }).then(() => (render(), refocus('sites', i))) }, s + ' ✕')));
   if (!S.disabledSites.length) sites.append(h('span', { class: 'muted' }, t(ui, 'empty')));
-  root.append(h('h2', {}, t(ui, 'disabled_sites')), sites);
+  root.append(sec('sec-sites', t(ui, 'disabled_sites')), sites);
 
   // Reguli proprii
-  root.append(h('h2', {}, t(ui, 'rules')), customRules());
+  root.append(sec('sec-userrules', t(ui, 'rules')), customRules());
 
   // Dicționare importate
   root.append(h('h2', {}, t(ui, 'langs_title')), langTable());
@@ -115,10 +165,12 @@ function render() {
   file.setAttribute('aria-label', t(ui, 'import'));
   file.addEventListener('change', async () => {
     try {
+      if (file.files[0].size > 2 * 1024 * 1024) throw new Error('size'); // setările sunt câțiva KB: un fișier mare nu e un export ERATA
       const raw = JSON.parse(await file.files[0].text());
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('shape');
       // doar chei cunoscute; fundalul validează tipurile, iar noi reîncărcăm starea validată (nu cea brută)
       const patch = Object.fromEntries(Object.entries(raw).filter(([k]) => k !== '__proto__' && Object.hasOwn(S, k)));
+      if ('ui' in patch && !Object.hasOwn(UI_LANGS, patch.ui)) delete patch.ui;
       if (!Object.keys(patch).length) throw new Error('empty');
       await send({ t: 'setSettings', patch });
       S = (await send({ t: 'getSettings' })).settings;
@@ -149,6 +201,7 @@ function render() {
       ['Esc', t(ui, 'close')],
     ].map(([k, v]) => h('li', {}, h('code', { dir: 'ltr' }, k), ' — ', v)))
   );
+  if (focusId) document.getElementById(focusId)?.focus();
 }
 
 function download(name, text) {
@@ -159,37 +212,54 @@ function download(name, text) {
 
 function customRules() {
   const wrap = h('div');
-  const tbl = h('table');
+  const tbl = h('table', { 'aria-label': t(ui, 'rules') });
   const draw = () => {
-    tbl.replaceChildren(h('tr', {}, ...[t(ui, 'pattern'), t(ui, 'replacement'), t(ui, 'message'), t(ui, 'language'), ''].map((x) => h('th', {}, x))));
+    tbl.replaceChildren(h('tr', {}, ...[t(ui, 'pattern'), t(ui, 'replacement'), t(ui, 'message'), t(ui, 'language'), ''].map((x) => h('th', { scope: 'col' }, x))));
     S.userRules.forEach((r, i) =>
       tbl.append(
-        h('tr', {}, h('td', {}, h('code', {}, r.pattern)), h('td', {}, r.replacement ?? ''), h('td', {}, r.message ?? ''), h('td', {}, r.lang || 'all'),
-          h('td', {}, h('button', { class: 'danger', title: t(ui, 'remove'), 'aria-label': `${t(ui, 'remove')}: ${r.pattern}`, onclick: () => save({ userRules: S.userRules.filter((_, j) => j !== i) }).then(draw) }, '✕')))
+        h('tr', {}, h('td', {}, h('code', { dir: 'ltr' }, r.pattern)), h('td', {}, r.replacement ?? ''), h('td', {}, r.message ?? ''), h('td', {}, r.lang || 'all'),
+          h('td', {}, h('button', { class: 'danger', title: t(ui, 'remove'), 'aria-label': `${t(ui, 'remove')}: ${r.pattern}`, onclick: () => save({ userRules: S.userRules.filter((_, j) => j !== i) }).then(() => (draw(), refocusRule(i))) }, '✕')))
       )
     );
   };
-  draw();
-  const p = h('input', { type: 'text', placeholder: '\\bteh\\b', 'aria-label': t(ui, 'pattern') });
-  const rp = h('input', { type: 'text', placeholder: 'the', 'aria-label': t(ui, 'replacement') });
-  const ms = h('input', { type: 'text', placeholder: '…', 'aria-label': t(ui, 'message') });
+  // după ștergere: focus pe butonul rândului următor, sau pe câmpul „tipar” când tabelul s-a golit
+  const refocusRule = (i) => {
+    const b = tbl.querySelectorAll('button.danger');
+    (b[Math.min(i, b.length - 1)] || p).focus();
+  };
+  const p = h('input', { type: 'text', class: 'grow', dir: 'ltr', placeholder: '\\bteh\\b', autocomplete: 'off', spellcheck: 'false', 'aria-label': t(ui, 'pattern') });
+  const rp = h('input', { type: 'text', class: 'grow', placeholder: 'the', autocomplete: 'off', spellcheck: 'false', 'aria-label': t(ui, 'replacement') });
+  const ms = h('input', { type: 'text', class: 'grow', placeholder: '…', autocomplete: 'off', 'aria-label': t(ui, 'message') });
   const lg = h('select', { 'aria-label': t(ui, 'language') }, h('option', { value: 'all' }, '*'), ...langs.map((l) => h('option', { value: l.code }, l.code)));
   const err = h('span', { class: 'muted', role: 'alert' });
   const add = h('button', {
     onclick: async () => {
       if (!p.value) return;
-      // aceeași analiză statică ca în fundal și în motor: nu acceptăm în tăcere un tipar care va fi aruncat
-      if (!analyzePattern(p.value).ok) {
+      // același test ca în fundal și în motor: nu acceptăm în tăcere un tipar care va fi aruncat (sau care nu se compilează)
+      let valid = true;
+      try {
+        new RegExp(p.value, 'giu');
+      } catch {
+        valid = false;
+      }
+      if (!valid || !analyzePattern(p.value).ok) {
         err.textContent = t(ui, 'pattern_unsafe');
+        p.setAttribute('aria-invalid', 'true');
+        p.focus();
         return;
       }
       err.textContent = '';
-      await save({ userRules: [...S.userRules, { id: 'USER_' + Date.now().toString(36), pattern: p.value, flags: 'giu', replacement: rp.value, message: ms.value || t(ui, 'custom_rule'), lang: lg.value }] });
+      p.removeAttribute('aria-invalid');
+      await save({ userRules: [...S.userRules, { id: 'USER_' + Date.now().toString(36) + (S.userRules.length % 36).toString(36), pattern: p.value, flags: 'giu', replacement: rp.value, message: ms.value || t(ui, 'custom_rule'), lang: lg.value }] });
       p.value = rp.value = ms.value = '';
       draw();
+      p.focus();
     },
   }, t(ui, 'add'));
-  wrap.append(tbl, h('div', { class: 'row', style: 'margin-top:8px' }, p, rp, ms, lg, add), err);
+  // Enter în oricare dintre câmpuri adaugă regula (fără ca utilizatorul să caute butonul)
+  for (const i of [p, rp, ms]) i.addEventListener('keydown', (e) => e.key === 'Enter' && !e.isComposing && (e.preventDefault(), add.click()));
+  p.setAttribute('aria-describedby', (err.id = 'rule-err'));
+  wrap.append(h('div', { class: 'tw' }, tbl), h('div', { class: 'row', style: 'margin-top:8px' }, p, rp, ms, lg, add), err);
   return wrap;
 }
 
@@ -199,12 +269,12 @@ const stateText = (l) =>
 /** Toate limbile de verificare, cu starea dicționarului fiecăreia. */
 function langTable() {
   const wrap = h('div');
-  const tbl = h('table');
+  const tbl = h('table', { 'aria-label': t(ui, 'langs_title') });
   const draw = (list, loaded = []) => {
     tbl.replaceChildren(
       ...list.map((l) =>
         h('tr', {},
-          h('td', {}, h('code', {}, l.code)),
+          h('td', {}, h('code', { dir: 'ltr' }, l.code)),
           h('td', { lang: l.code, dir: l.dir || 'ltr' }, l.name),
           h('td', {}, stateText(l) + (l.loaded || loaded.includes(l.code) ? ` · ${t(ui, 'dict_state_loaded')}` : '')))
       )
@@ -214,7 +284,7 @@ function langTable() {
   send({ t: 'dictStatus' }).then((r) => r?.ok && draw(r.languages)).catch(() => {});
   wrap.append(
     h('p', { class: 'muted' }, t(ui, 'langs_note')),
-    tbl,
+    h('div', { class: 'tw' }, tbl),
     check(t(ui, 'partial_spelling'), 'partialSpelling'),
     h('p', { class: 'muted' }, h('a', { href: api.runtime.getURL('dict/LICENSES.md'), target: '_blank', rel: 'noopener' }, t(ui, 'dict_licenses')))
   );
@@ -281,8 +351,11 @@ function dictImport() {
   const list = h('div', { class: 'row' });
   // alegerea limbii: una dintre limbile cunoscute sau un cod nou
   const sel = h('select', { 'aria-label': t(ui, 'import_lang') }, ...langs.map((l) => h('option', { value: l.code }, `${l.code} — ${l.name}`)), h('option', { value: '' }, t(ui, 'import_other')));
-  const code = h('input', { type: 'text', placeholder: t(ui, 'dict_code'), size: 8, 'aria-label': t(ui, 'dict_code'), hidden: true });
-  sel.addEventListener('change', () => (code.hidden = sel.value !== ''));
+  const code = h('input', { type: 'text', placeholder: t(ui, 'dict_code'), size: 8, dir: 'ltr', autocomplete: 'off', spellcheck: 'false', 'aria-label': t(ui, 'dict_code'), hidden: true });
+  sel.addEventListener('change', () => {
+    code.hidden = sel.value !== '';
+    if (!code.hidden) code.focus();
+  });
   const files = h('input', { type: 'file', accept: '.zip,.aff,.dic,.oxt,.xpi', multiple: true, 'aria-label': t(ui, 'import_zip') });
   const msg = h('span', { class: 'muted', role: 'status' });
   const say = (text, bad = false) => {
@@ -311,14 +384,19 @@ function dictImport() {
     }
   };
 
+  const MAX_FILE = 150 * 1024 * 1024; // un pachet de dicționar real are câțiva MB; fișierul se citește integral în memorie
   const go = h('button', {
     onclick: async () => {
+      if (go.disabled) return;
       const c = (sel.value || code.value).trim().toLowerCase();
       const picked = [...files.files];
-      if (!/^[a-z]{2,3}(-[a-z0-9]+)?$/i.test(c) || !picked.length) {
+      if (!/^[a-z]{2,3}(-[a-z0-9]+)?$/i.test(c) || !picked.length || picked.some((f) => f.size > MAX_FILE)) {
         say(t(ui, 'import_invalid'), true);
         return;
       }
+      go.disabled = true; // un singur import o dată: două importuri paralele s-ar suprapune peste același depozit IndexedDB
+      go.setAttribute('aria-busy', 'true');
+      say(t(ui, 'loading'));
       try {
         // fie un ZIP (și .oxt/.xpi sunt ZIP-uri) cu exact un .aff și un .dic, fie perechea de fișiere
         let affB, dicB;
@@ -369,6 +447,9 @@ function dictImport() {
         await refresh();
       } catch {
         say(t(ui, 'import_invalid'), true);
+      } finally {
+        go.disabled = false;
+        go.removeAttribute('aria-busy');
       }
     },
   }, t(ui, 'import'));
@@ -380,6 +461,7 @@ function dictImport() {
       ...imported.map((l) =>
         h('button', {
           class: 'danger',
+          dir: 'ltr',
           title: t(ui, 'dict_remove'),
           'aria-label': `${t(ui, 'dict_remove')}: ${l.code}`,
           onclick: async () => {
@@ -389,6 +471,7 @@ function dictImport() {
             });
             await send({ t: 'reloadDicts' });
             await refresh();
+            (list.querySelector('button') || files).focus(); // butonul apăsat a dispărut: focusul nu se pierde
           },
         }, `${l.code} ✕`)
       )
@@ -402,30 +485,33 @@ function dictImport() {
 
 function llmSection() {
   const L = S.llm;
-  const ep = h('input', { type: 'text', value: L.endpoint, size: 44, 'aria-label': t(ui, 'llm_endpoint') });
-  const md = h('input', { type: 'text', value: L.model, size: 16, 'aria-label': t(ui, 'llm_model') });
+  const ep = h('input', { type: 'text', value: L.endpoint, dir: 'ltr', autocomplete: 'off', spellcheck: 'false', inputmode: 'url' });
+  const md = h('input', { type: 'text', value: L.model, dir: 'ltr', autocomplete: 'off', spellcheck: 'false' });
   const on = h('input', { type: 'checkbox' });
   on.checked = L.enabled;
   const apply = async () => {
     const llm = { enabled: on.checked, endpoint: ep.value.trim(), model: md.value.trim() };
+    let refused = false;
     if (llm.enabled) {
       try {
         const u = new URL(llm.endpoint);
-        if (!['127.0.0.1', 'localhost'].includes(u.hostname)) throw new Error('local-only');
+        if (!['127.0.0.1', 'localhost'].includes(u.hostname) || !/^https?:$/.test(u.protocol)) throw new Error('local-only');
         const origin = `${u.protocol}//${u.hostname}/*`;
         const ok = await api.permissions.request({ origins: [origin] });
-        if (!ok) llm.enabled = false;
+        if (!ok) ((llm.enabled = false), (refused = true));
       } catch {
         llm.enabled = false;
+        refused = true;
       }
       on.checked = llm.enabled;
     }
     await save({ llm });
+    if (refused) flash(`${t(ui, 'llm_endpoint')}: http://127.0.0.1 / http://localhost`, true); // după salvare (altfel „✓ salvat” acoperă eroarea); nu dezactivăm în tăcere
   };
   on.addEventListener('change', apply);
   ep.addEventListener('change', apply);
   md.addEventListener('change', apply);
-  return h('div', {}, h('p', { class: 'muted' }, t(ui, 'llm_note')), h('label', {}, on, t(ui, 'enabled')), h('div', { class: 'grid' }, t(ui, 'llm_endpoint'), ep, t(ui, 'llm_model'), md));
+  return h('div', {}, h('p', { class: 'muted' }, t(ui, 'llm_note')), h('label', {}, on, t(ui, 'enabled')), h('div', { class: 'grid' }, ...field(t(ui, 'llm_endpoint'), ep), ...field(t(ui, 'llm_model'), md)));
 }
 
 (async () => {

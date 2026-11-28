@@ -3,7 +3,7 @@
   "message": "ERATA — offline proofreader"
  },
  "extDesc": {
-  "message": "Spelling, grammar and typography checker that runs 100% locally: ro, en, fr, es, pt. No account, your text is never sent anywhere."
+  "message": "Spelling, grammar and typography checker that runs 100% locally, in 27 languages. No account, your text is never sent anywhere."
  },
  "cmdFixAll": {
   "message": "Fix all in the active field"

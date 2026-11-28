@@ -3,7 +3,7 @@
   "message": "ERATA — offline korektor"
  },
  "extDesc": {
-  "message": "Kontrola pravopisu, gramatiky a typografie, která běží 100 % lokálně: ro, en, fr, es, pt. Bez účtu, text se nikam neodesílá."
+  "message": "Kontrola pravopisu, gramatiky a typografie, která běží 100 % lokálně, v 27 jazycích. Bez účtu, text se nikam neodesílá."
  },
  "cmdFixAll": {
   "message": "Opravit vše v aktivním poli"

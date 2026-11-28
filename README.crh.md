@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · **Qırımtatarca** · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Versiya: 0.5.0 · Soñki yañartuv: 28 noyabr 2026
+Versiya: 0.5.1 · Soñki yañartuv: 28 noyabr 2026
 
 ERATA — imlâni, grammatikanı, punktuatsiyanı ve tipografiyanı **tamamen cihazıñızda** tekşergen brauzer keñeytmesidir. Hesap, server ve telemetriya yoq: metniñiz kompyuteriñizden asla çıqmaz. ERATA sıfırdan, clean-room usulında yazılğandır ([CLEANROOM.md](CLEANROOM.md) faylına baqıñız) ve MIT litsenziyasınen neşir etilgen.
 
@@ -13,7 +13,7 @@ ERATA — imlâni, grammatikanı, punktuatsiyanı ve tipografiyanı **tamamen ci
 - **Diakritik işaretlerniñ restavratsiyası** (ro, fr, es, pt), yalıñız tüzetüv bir manalı olğan yerlerde qullanılır.
 - Erişilebilir işaretler: hata türleri yalıñız renknen degil, sızıq şeklinen de (dalğalı, tutaş, kesik, noqtalı) farq etilir.
 - Şahsiy luğat, kendi regex qaideleriñiz, er sayt içün ayrı açmaq/qapatmaq imkânı, ayarlarnı import ve eksport etmek, istegen Hunspell luğatını import etmek.
-- Text Studio saifesi, «Hepsini tüzet», oqulışlılıq balı, eki üslüp tekşerüvi (pek uzun cümleler, yaqın tekrarlar).
+- Metin studiyası saifesi, «Hepsini tüzet», oqulışlılıq balı, eki üslüp tekşerüvi (pek uzun cümleler, yaqın tekrarlar).
 - İhtiyariy qayta yazuv: **mahalliy** modelnen (OpenAI API'sine uyğun endpoint, yalıñız `localhost` üzerinde), ilkin ayarında qapalı.
 - 27 tilde arayüz: 8 asıl til (ro, en, fr, it, es, pt, de, hu), Romaniyanıñ milliy azlıq tilleri ve 0.5.0’nıñ yañılığı olaraq esperanto ile latin tili. Arayüz tili teşkerilgen tilden bağımsızdır.
 
@@ -55,7 +55,7 @@ Sazlap yaki qullanıp olğan er şey bir yerde.
 | Русский (ru) | quruluşlı | 1.0.9 | 2026-08-19 | MPL-2.0 | tam | 15 |
 | Српски (sr) | quruluşlı | 2019-04 | 2019-04-20 | MPL-2.0 | tam | 13 |
 | Slovenčina (sk) | quruluşlı | 2.4.8 | 2024-09-13 | MPL-1.1 | tam | 11 |
-| Български (bg) | quruluşlı | 4.x | 2018-06-29 | MPL-1.1 | tam | 14 |
+| Български (bg) | quruluşlı | 4.x | 2018-06-29 | GPL-2.0 | tam | 14 |
 | Hrvatski (hr) | quruluşlı | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | tam | 12 |
 | Ελληνικά (el) | quruluşlı | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | tam | 12 |
 | ייִדיש (yi) | quruluşlı | 9f537e5 | 2017-05-11 | GPL-3.0 | tam | 6 |
@@ -70,7 +70,7 @@ Sazlap yaki qullanıp olğan er şey bir yerde.
 | Latina (la) | quruluşlı | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | tam | 5 |
 
 - **Keyfiyet.** *Tam* — asıl Hunspell lugatı. *Söz tizmesi* (crh, rmy, rue) — bu proyekt serbest menbalardan tertiplegen qısmiy tizme: aynı saha metininiñ taqriben %92–94’ini, texnik metinniñ ise sadece %44–67’sini qaplay. Bu üç tilde yazılış teşkerüvi **kendiliginden öçük**; ayarlardan açsañız, sadece sessiz işaretler köstere ve yañlış alarmlar köbek ola.
-- **Ruhsatlar.** Lugatlar — öz ruhsatlarına tabi üçünci taraf malümatıdır, MIT degil. Bir qaçı sadece GPL (de, it, cs, mk, eo, la, sq, yi, crh) ve UTF-8’ge çevirmekten ğayrı deñiştirilmey GPL altında bere; müellifler birqaç ruhsat teklif etken yerde, sutun ERATA’nıñ tarqatqan ruhsatını köstere. Tafsilât: [dict/LICENSES.md](dict/LICENSES.md).
+- **Ruhsatlar.** Lugatlar — öz ruhsatlarına tabi üçünci taraf malümatıdır, MIT degil. Bir qaçı sadece GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) ve UTF-8’ge çevirmekten ğayrı deñiştirilmey GPL altında bere; müellifler birqaç ruhsat teklif etken yerde, sutun ERATA’nıñ tarqatqan ruhsatını köstere. Tafsilât: [dict/LICENSES.md](dict/LICENSES.md). hr içün asıl dosyada tek “LGPL/SISSL” yazılğan; yani LGPL versiyası (2.1) orada köstermegen.
 - **Qaideler.** Er til ayrıca 12 umumiy qaide ve 2 üslüp teşkerüvi ala. Sanlar qaide ob’ektlerini sayıp çıqara (çoqusı birqaç nümüneni birleştire) ve doğrulıq aqqında bir şey aytmay; en derin romança, en, es, pt, fr, la ve rmy’de ise sadece birqaçı bar.
 - Er bir diger Hunspell lugatı `.aff` + `.dic` jübü olaraq yaki bir jüpni ihtiva etken ZIP/`.oxt`/`.xpi` paketi olaraq içeri alına bile; til tanıtqıcı sadece yuqarıdaki 27 tilni bile. Hafızada eñ çoq dört lugat qala (LRU); sıqılğan paket taqriben 37 MB.
 
@@ -85,9 +85,10 @@ Bütün tekşerüv keñeytmeniñ içinde keçer. ERATA serveri, hesap, telemetri
 ```bash
 npm i && npm run dicts && npm run build
 ```
+- **Telepler:** Chromium esaslı brauzerler (Chrome, Edge, Opera) 120 yaki daha yañı versiya; Firefox 142 yaki daha yañı; Safari 17 yaki daha yañı (tekşerilmegen).
 - **Chrome / Edge / Opera:** `chrome://extensions` saifesini açıñız, “Developer mode” rejimini açıñız, “Load unpacked” saylañız ve `dist/chrome` papkasını saylañız.
 - **Firefox:** `about:debugging` saifesini açıñız, “Load Temporary Add-on” saylañız ve `dist/firefox/manifest.json` faylını saylañız.
-- **Safari (Xcode vastasınen, yalıñız macOS):** `xcrun safari-web-extension-converter dist/chrome`, soñra yaratılğan Xcode proyektini build etip çalıştırıñız. Safari versiyası müellif tarafından **sınalmağan**; baqıñız [docs/SAFARI.md](docs/SAFARI.md).
+- **Safari (Xcode vastasınen, yalıñız macOS):** `xcrun safari-web-extension-converter dist/safari`, soñra yaratılğan Xcode proyektini build etip çalıştırıñız. Safari versiyası müellif tarafından **sınalmağan**; baqıñız [docs/SAFARI.md](docs/SAFARI.md).
 
 ## Clean-room
 ERATA, LanguageTool'nıñ yaki başqa er bir tekşericiniñ kodundan, qaidelerinden (XML/Java), malümatlarından yaki mesaj metinlerinden hiç bir şeyni özünde saqlamaz ve ondan hiç bir şey almaz. Hunspell parseri, qaideler, til añıqlayıcı ve teklif algoritmaları açıq format tasvirlerinden ve grammatika ile tipografiya haqqında umumiy bilgilerden sıfırdan yazılğandır. Birge berilgen luğatlar öz litsenziyaları olğan müstaqil Hunspell proyektleridir ([dict/LICENSES.md](dict/LICENSES.md)). Tam usul: [CLEANROOM.md](CLEANROOM.md).
@@ -99,15 +100,16 @@ Menbalar ve eskertüvlernen tam metin: [docs/COMPARISON.md](docs/COMPARISON.md).
 - **Harper:** o da tamamen mahalliy ve pek faal, amma yalıñız inglis tili içün.
 - **Brauzerniñ öz imlâ tekşerüvi:** esas rejimde mahalliy, yalıñız imlâ, grammatika yoq.
 - **Vale ve LTeX+:** redaktorlar ve komanda satırı içün programmistler aletleri, brauzer keñeytmeleri degil.
-- **ERATA nerede faydalı:** rumın, fransuz, ispan, portugal ve inglis tilleri içün imlâ tekşerüvini maqsatlı qaidelernen birleştirgen mahalliy brauzer keñeytmesi; diakritik işaretlerniñ restavratsiyası, kendi qaideler ve import etilgen luğatlar da bar. Rumın tili içün tapılğan menbalar, mevcut çözümlerniñ qıyaslanğanda zayıf olğanını köstere (Microsoft Editor'da yalıñız imlâ; LanguageTool rumın tilini faal degil dep işaretler); bu açıq beyanatlarğa dayanır, ölçüv testine degil.
+- **ERATA nerede faydalı:** rumın, fransuz, ispan, portugal ve inglis tilleri içün imlâ tekşerüvini maqsatlı qaidelernen birleştirgen mahalliy brauzer keñeytmesi; diakritik işaretlerniñ restavratsiyası, kendi qaideler ve import etilgen luğatlar da bar. Rumın tili içün tapılğan menbalar, mevcut çözümlerniñ qıyaslanğanda zayıf olğanını köstere (Microsoft Editor'da yalıñız imlâ; LanguageTool proyekt saifesi rumın tili içün yaqında qaide deñişmesi köstermey); bu açıq beyanatlarğa dayanır, ölçüv testine degil.
 - **Nerede yeñilir:** ERATA’da 27 tilge bölünğen taqriben 270 tilge ait qaide ob’ekti, ayrıca 12 umumiy qaide ve 2 üslüp teşkerüvi bar (qaba, teşkerilmegen ob’ekt sayımı); LanguageTool’da ise büyük tiller içün minglerce qaide bar. 0.4.0’dan berli qoşulğan tillerniñ çoqusında 5–15 qaide bar ve esasen lugat yazılışına dayana. Serbest korpusta kesinlik/tolulıq ölçümi yoq: baalav toplamlarını müellif yazdı.
 
 ## Belli sıñırlar
 - Köpten berli qullanılğan tekşericilerge nisbeten grammatika qaideleri pek az; mevcut sözlerniñ yañlış qullanıluvı içün statistik qatlam yoq.
+- Saha metniniñ yalıñız ilk 80 000 areketi tekşerile; qalğanı tekşerilmey.
 - Google Docs yoq (canvas redaktor), mobil yoq, desktop yaki metin redaktorı integratsiyası yoq.
 - Avtomatik brauzer testleri yalıñız Chromium'da işler. Firefox `web-ext lint`'ten keçer, amma burada brauzerde çalıştırılmağan. Safari sınalmağan.
 - Qırımtatar, rusin ve romani tillerinde sadece qısmiy söz tizmeleri bar: yazılış teşkerüvi kendiliginden öçük ve açılğanda daha çoq yañlış alarm bere. Diger lugatlar yaş ve keyfiyet cihetinden fark ete (bazıları 2017–2019 yıllarındandır).
-- Quruluşlı GPL lugatları MIT degil, öz ruhsatları altında tarqatıla. Paket 30 lugat ihtiva etkeni içün sıqılğan alda taqriben 37 MB (açılğanda taqriben 145 MB).
+- Quruluşlı GPL lugatları MIT degil, öz ruhsatları altında tarqatıla. Paket 30 lugat ihtiva etkeni içün sıqılğan alda taqriben 37 MB (açılğanda taqriben 150 MB).
 - Arayüz ve vesiqa tercimeleri teşkerilmegen maşina tercimeleridir ve baalav toplamlarını müellif yazdı; bular serbest ölçü degil.
 - Müstaqil erişilebilirlik auditi yoq.
 - Proyekt yañı (ilk neşirler 18 noyabr 2026 tarihli): daa qullanıcı toplulığı yaki keçmiş tecribe yoq.
@@ -118,7 +120,7 @@ Node.js >= 24 kerek.
 npm i            # bağlılıqlarnı quray
 npm run dicts    # Hunspell lugatlarını dict/ ğa köçürir
 npm test         # birim testleri
-npm run build    # dist/chrome ve dist/firefox yaratır
+npm run build    # dist/chrome, dist/firefox, dist/safari yaratır
 ```
 `npm run pack` ilâveten `.zip` arhivlerini yaratır.
 

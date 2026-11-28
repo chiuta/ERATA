@@ -101,9 +101,9 @@ export default {
     },
     WRONG_OPEN_QUOTE: {
       bad: [
-        ['Ella dijo “sí” sin dudar.', '“', 'Ella dijo «sí” sin dudar.'],
-        ['El título “Don Quijote” es famoso.', '“', 'El título «Don Quijote” es famoso.'],
-        ['Gritó “corred” a la multitud.', '“', 'Gritó «corred” a la multitud.'],
+        ['Ella dijo “sí” sin dudar.', '“', 'Ella dijo «sí» sin dudar.'],
+        ['El título “Don Quijote” es famoso.', '“', 'El título «Don Quijote» es famoso.'],
+        ['Gritó “corred” a la multitud.', '“', 'Gritó «corred» a la multitud.'],
       ],
       good: ['Ella dijo «sí» sin dudar.', 'El título «Don Quijote» es famoso.', 'Gritó «corred» a la multitud.'],
     },

@@ -9,7 +9,7 @@ const deaccent = (s) => s.normalize('NFD').replace(/[\u0301]/g, '').normalize('N
 
 export const esPack = {
   abbr: L('sr sra srta dr dra etc pág av núm ud uds art ej vs tel no'),
-  repeatOk: L('que ya muy poco mucho'),
+  repeatOk: L('que ya muy poco mucho sí no tan tan-tan ahora bien lejos cerca despacio rápido todo'),
   /** Verbo + pronombre enclítico: «extráigalo», «dámelo», «hacerlo», «diciéndoselo». */
   altSpell(w, spell) {
     const m = ES_CLITIC.exec(w);
@@ -82,6 +82,9 @@ export const esRules = [
       const before = textBefore(ctx.text, w.start);
       if (!before || /[.!?:«“"—–\-(\[¿¡]$/u.test(before)) continue;
       // Nombres propios: «Julio Cortázar», «Santo Domingo», «a Julio», «Viernes Santo»
+      // fiestas y eventos con nombre propio: «el Dos de Mayo», «Primero de Mayo», «Cinco de Mayo», «Domingo de Ramos», «Lunes de Pascua»
+      if (lower === 'mayo' && /(?:^|\s)(?:dos|primero|cinco|uno|1|2|5)\s+de\s*$/iu.test(before)) continue;
+      if (/^(?:domingo|lunes|martes|jueves|viernes|sábado)$/.test(lower) && /^ de (?:Ramos|Pascua|Resurrección|Carnaval|Gloria|Dolores)/u.test(ctx.text.slice(w.end, w.end + 20))) continue;
       const after = ctx.text.slice(w.end, w.end + 3);
       if (/^[ \u00a0]\p{Lu}/u.test(after) && !/^[ \u00a0]\p{Lu}{2}/u.test(after)) continue;
       if (/^(?:julio|domingo|mayo|abril|marzo)$/.test(lower) && /(?:^|\s)(?:santo|san|don|doña|señor|señora|sr|sra|dr|dra|doctor|doctora)$/iu.test(before)) continue;

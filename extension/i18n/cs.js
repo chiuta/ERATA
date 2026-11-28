@@ -56,7 +56,7 @@ export default {
  "export": "Exportovat",
  "import": "Importovat",
  "llm_title": "Přepsání lokálním modelem (volitelné)",
- "llm_note": "Ve výchozím stavu vypnuto. Text se odesílá pouze na níže uvedenou adresu — nejlépe localhost.",
+ "llm_note": "Ve výchozím stavu vypnuto. Text se odesílá pouze na níže uvedenou adresu, která musí být na tomto zařízení (localhost nebo 127.0.0.1).",
  "llm_endpoint": "Koncový bod (kompatibilní s OpenAI)",
  "llm_model": "Model",
  "remove": "Odebrat",

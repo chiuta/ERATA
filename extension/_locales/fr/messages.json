@@ -3,7 +3,7 @@
   "message": "ERATA — correcteur hors ligne"
  },
  "extDesc": {
-  "message": "Correcteur d’orthographe, de grammaire et de typographie 100 % local : ro, en, fr, es, pt. Sans compte, sans envoi du texte."
+  "message": "Correcteur d’orthographe, de grammaire et de typographie 100 % local, en 27 langues. Sans compte, sans envoi du texte."
  },
  "cmdFixAll": {
   "message": "Tout corriger dans le champ actif"

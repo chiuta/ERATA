@@ -21,10 +21,11 @@
  <div class="row" style="margin-bottom:8px">
    <select id="lang"></select>
    <button id="fix"></button><button id="restore"></button><button id="copy">⧉</button>
+   <span id="flash" class="muted" role="status"></span>
  </div>
  <div class="cols">
-   <textarea id="txt" rows="18" spellcheck="false"></textarea>
-   <ul id="issues" aria-live="polite"></ul>
+   <textarea id="txt" rows="18" spellcheck="false" dir="auto"></textarea>
+   <ul id="issues"></ul>
  </div>
 </main>
 <script src="studio.js"></script>

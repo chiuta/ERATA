@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · **Português** · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Versão: 0.5.0 · Última atualização: 28 de novembro de 2026
+Versão: 0.5.1 · Última atualização: 28 de novembro de 2026
+
+## 0.5.1 — 2026-11-28
+### Alterado
+- **Auditoria de segurança.** A mensagem entre o script da página e o script de segundo plano está restringida; uma política de segurança de conteúdo bloqueia as páginas da extensão (sem scripts, frames ou dados remotos); a reformulação opcional com modelo local só aceita endereços http simples `localhost` / `127.0.0.1`, sem credenciais, e recusa redirecionamentos; a compilação é reproduzível e falha perante qualquer outra chamada de rede, eval ou injeção de HTML; `LICENSE` e `NOTICE` seguem no pacote; as ações de CI estão fixadas em SHA de commit.
+- **Licenças dos dicionários.** São fornecidos os avisos de licença de cada dicionário; o búlgaro é agora redistribuído sob GPL-2.0 (a revisão fixada da origem contém apenas esse texto; a licença tripla só consta nos metadados do npm) e passa para a lista «apenas GPL»; para o croata, o README indica que a versão da LGPL não está especificada na origem.
+
+### Corrigido
+- **Documentação, traduções e site:** comando de instalação para Safari (`dist/safari`), afirmações desatualizadas ou por verificar nas comparações, tamanhos e versões, uma linha de requisitos, correções de alfabetos misturados e de terminologia na interface e nos README, um texto de privacidade conforme às permissões reais, metaetiquetas do site, disposição da direita para a esquerda e transbordo em ecrãs pequenos.
+- Correções diversas das auditorias do motor e da extensão.
 
 ## 0.5.0 — 2026-11-28
 ### Adicionado
 - **27 idiomas**: o esperanto e o latim juntam-se aos 25 da 0.4.0 (interface, README, página de apresentação, pacotes de regras, dicionários). As suas traduções são traduções automáticas ainda não revistas por falantes nativos (menor confiança: latim, além de rue, rmy, crh, yi; moderada: hy, sq).
-- **Dicionários Hunspell incluídos para os 27 idiomas** (30 ficheiros de dicionário: en-GB, pt-PT e o sérvio em alfabeto latino são variantes). Antes, apenas ro, en, fr, es e pt estavam incluídos. Cada dicionário mantém a sua própria licença, indicada com a versão, a data original e o SHA-256 em `dict/LICENSES.md` e `dict/meta.json`; vários são apenas GPL (de, it, cs, mk, eo, la, sq, yi, crh) e são distribuídos sob a GPL, não sob MIT.
+- **Dicionários Hunspell incluídos para os 27 idiomas** (30 ficheiros de dicionário: en-GB, pt-PT e o sérvio em alfabeto latino são variantes). Antes, apenas ro, en, fr, es e pt estavam incluídos. Cada dicionário mantém a sua própria licença, indicada com a versão, a data original e o SHA-256 em `dict/LICENSES.md` e `dict/meta.json`; vários são apenas GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) e são distribuídos sob a GPL, não sob MIT.
 - **Listas de palavras parciais** construídas pelo projeto a partir de fontes livres para o tártaro da Crimeia, o ruteno e o romani (cobertura de cerca de 92–94 % de um texto do mesmo domínio, 44–67 % de um texto técnico). A ortografia com elas está **desativada por predefinição**; uma opção ativa-a e mostra apenas indicações discretas.
 - Pacotes de regras próprios para os 27 idiomas (cerca de 270 objetos de regra específicos de cada idioma, mais 12 regras partilhadas e 2 verificações de estilo); os pacotes de alemão e italiano passaram de um punhado de regras para 13 e 11. Registo gerado por `npm run rules`.
 - **Importação de dicionários a partir de um ZIP** (`.zip`, `.oxt`, `.xpi`) que contenha exatamente um `.aff` e um `.dic`, além do par de ficheiros; lido por um leitor de ZIP mínimo integrado, nada é escrito no disco.

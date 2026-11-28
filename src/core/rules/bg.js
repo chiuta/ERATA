@@ -64,7 +64,7 @@ export const bgRules = [
   rule('BG_LATIN_MIX', 'spelling', (ctx) => mixedScript(ctx, HOMO, MSG.mix)),
 
   rule('BG_BUKVI', 'spelling', (ctx) => {
-    const hits = ctx.words.filter((w) => /ь(?!о)|[ыэё]/iu.test(w.text) && /^[\p{Script=Cyrillic}-]+$/u.test(w.text));
+    const hits = ctx.words.filter((w) => /ь(?!о)|[ыэё]/iu.test(w.text) && /^[\p{Script=Cyrillic}-]+$/u.test(w.text) && !/[іїєґў]/iu.test(w.text)); // cuvinte ucrainene/belaruse (Українська) nu sunt rusisme
     if (!hits.length || hits.length > 4) return; // много такива думи — вероятно цитат на друг език
     const map = { ь: 'ъ', Ь: 'Ъ', ы: 'и', Ы: 'И', э: 'е', Э: 'Е' };
     for (const w of hits) {

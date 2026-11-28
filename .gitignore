@@ -1,6 +1,13 @@
 node_modules/
 dist/
 *.zip
+*.crx
+*.xpi
+*.pem
+*.key
+*.p12
+.env
+.env.*
 .DS_Store
 # Dicționarele (dict/*.aff, dict/*.dic) SE VERSIONEAZĂ în depozit, inclusiv cele mari (cel mai mare, tr.dic, are ~36 MB < limita
 # GitHub de 100 MB/fișier). CI rulează fără rețea pentru ele: `node scripts/fetch-dicts.mjs --verify` verifică SHA-256 față de dict/meta.json.

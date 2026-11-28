@@ -2,24 +2,25 @@
 
 [English](../../../PRIVACY.md) · [Română](../ro/PRIVACY.md) · **Français** · [Italiano](../it/PRIVACY.md) · [Español](../es/PRIVACY.md) · [Português](../pt/PRIVACY.md) · [Deutsch](../de/PRIVACY.md) · [Magyar](../hu/PRIVACY.md) · [Українська](../uk/PRIVACY.md) · [Türkçe](../tr/PRIVACY.md) · [Qırımtatarca](../crh/PRIVACY.md) · [Русский](../ru/PRIVACY.md) · [Српски](../sr/PRIVACY.md) · [Slovenčina](../sk/PRIVACY.md) · [Български](../bg/PRIVACY.md) · [Hrvatski](../hr/PRIVACY.md) · [Ελληνικά](../el/PRIVACY.md) · [ייִדיש](../yi/PRIVACY.md) · [Čeština](../cs/PRIVACY.md) · [Polski](../pl/PRIVACY.md) · [Հայերեն](../hy/PRIVACY.md) · [Русиньскый](../rue/PRIVACY.md) · [Shqip](../sq/PRIVACY.md) · [Македонски](../mk/PRIVACY.md) · [Romani](../rmy/PRIVACY.md) · [Esperanto](../eo/PRIVACY.md) · [Latina](../la/PRIVACY.md)
 
-Version : 0.5.0 · Dernière mise à jour : 28 novembre 2026
+Version : 0.5.1 · Dernière mise à jour : 28 novembre 2026
 
 **Votre texte ne quitte jamais votre appareil.** ERATA n'a ni serveur, ni compte, ni télémétrie, ni statistiques d'usage.
 
 ## Ce que l'extension fait de votre texte
-- Toutes les vérifications (orthographe, grammaire, ponctuation, typographie, détection de la langue) s'exécutent **en local**, à l'intérieur de l'extension.
+- Toutes les vérifications (orthographe, grammaire, ponctuation, typographie, détection de la langue) s'exécutent **en local**, à l'intérieur de l'extension. Le texte du champ dans lequel vous écrivez est lu sur les pages où l’extension s’exécute et n’est transmis qu’au script d’arrière-plan de l’extension, via la messagerie des extensions du navigateur ; il n’est jamais envoyé sur le réseau.
 - Les dictionnaires de toutes les langues prises en charge sont des fichiers livrés dans l'extension. Ils sont chargés depuis le paquet de l'extension à la première utilisation d'une langue ; rien n'est téléchargé.
-- L'extension ne demande **aucune permission réseau**. Un audit du journal réseau dans Chromium n'a enregistré aucune requête externe provenant de l'extension.
+- L’extension ne demande **aucune permission réseau ni d’hôte** à l’installation ; la seule permission capable d’accéder au réseau est celle, facultative et limitée à localhost, décrite ci-dessous. Ses pages sont verrouillées par une politique de sécurité du contenu qui n’autorise ni script, ni cadre, ni données distants. Un audit automatisé du journal réseau dans Chromium n’a enregistré aucune requête externe de l’extension, et la compilation échoue si le code contient un autre appel réseau, un eval ou une injection de HTML.
+- Autorisations : `storage` et `activeTab`, plus un script de contenu sur chaque page et chaque cadre (`<all_urls>`) ; les navigateurs décrivent cela comme un accès à vos données sur tous les sites web. Le script ne réagit qu’aux champs de texte modifiables et transmet leur texte au processus d’arrière-plan de l’extension, jamais à un site web ni à un serveur distant (voir l’exception ci-dessous).
 
 ## La seule exception, facultative
-- La « reformulation avec un modèle local » est **désactivée par défaut**. Si vous l'activez, une phrase que vous choisissez peut être envoyée à un point de terminaison sur `localhost` / `127.0.0.1` que vous configurez vous-même. La permission n'est demandée qu'au moment où vous activez la fonction, et aucun autre hôte n'est autorisé.
+- La « reformulation avec un modèle local » est **désactivée par défaut**. Si vous l'activez, une phrase que vous choisissez peut être envoyée à un point de terminaison sur `localhost` / `127.0.0.1` que vous configurez vous-même. La permission n'est demandée qu'au moment où vous activez la fonction, et aucun autre hôte n'est autorisé: seules les adresses http simples sur `localhost` / `127.0.0.1` sont acceptées, sans identifiants dans l’adresse, et une redirection vers toute autre adresse est refusée.
 
 ## Ce qui est stocké, et où
 - Les réglages, votre dictionnaire personnel, vos propres règles et les dictionnaires que vous importez sont conservés dans le `storage.local` du navigateur et dans IndexedDB, sur cet appareil uniquement.
 - Rien n'est synchronisé avec un compte et rien n'est partagé avec l'auteur.
 
 ## Champs qui ne sont jamais vérifiés
-- Les champs de mot de passe, d'adresse e-mail et de carte de paiement, ainsi que tout champ marqué `data-erata="off"`, sont ignorés.
+- Les champs de mot de passe, d’e-mail, de carte de paiement, de code à usage unique, d’adresse et autres champs d’identité similaires (reconnus par leur type, leurs indices d’autocomplétion et des noms de mots entiers), ainsi que tout champ marqué `data-erata="off"`, sont ignorés.
 - Un champ qui a été, à un moment quelconque, de type `password` reste exclu, même après l'usage d'un bouton « afficher le mot de passe ».
 
 ## Changements entre les versions

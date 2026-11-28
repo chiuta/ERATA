@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · **Čeština** · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Verze: 0.5.0 · Poslední aktualizace: 28. listopadu 2026
+Verze: 0.5.1 · Poslední aktualizace: 28. listopadu 2026
 
 ERATA je rozšíření prohlížeče, které kontroluje pravopis, gramatiku, interpunkci a typografii **zcela na vašem zařízení**. Žádný účet, žádný server, žádná telemetrie: váš text nikdy neopustí váš počítač. Vznikla metodou clean-room (viz [CLEANROOM.md](CLEANROOM.md)) a je vydána pod licencí MIT.
 
@@ -13,7 +13,7 @@ ERATA je rozšíření prohlížeče, které kontroluje pravopis, gramatiku, int
 - **Doplňování diakritiky** (ro, fr, es, pt), použité jen tam, kde je oprava jednoznačná.
 - Přístupné značky: druhy chyb se liší tvarem čáry (vlnovka, plná, čárkovaná, tečkovaná), nejen barvou.
 - Osobní slovník, vlastní pravidla na bázi regulárních výrazů, přepínač pro jednotlivé weby, import a export nastavení, import libovolného slovníku Hunspell.
-- Stránka Text Studio, „Opravit vše“, skóre čitelnosti, dvě kontroly stylu (velmi dlouhé věty, blízká opakování).
+- Stránka Textové studio, „Opravit vše“, skóre čitelnosti, dvě kontroly stylu (velmi dlouhé věty, blízká opakování).
 - Volitelné přepsání pomocí **lokálního** modelu (koncový bod kompatibilní s OpenAI pouze na `localhost`), ve výchozím stavu vypnuté.
 - Rozhraní v 27 jazycích: 8 základních (ro, en, fr, it, es, pt, de, hu), jazyky národnostních menšin Rumunska a, novinka 0.5.0, esperanto a latina. Jazyk rozhraní je nezávislý na kontrolovaném jazyce.
 
@@ -55,7 +55,7 @@ Od 0.5.0 má každý z 27 jazyků vestavěný slovník, ale kvalita, stáří a 
 | Русский (ru) | vestavěný | 1.0.9 | 2026-08-19 | MPL-2.0 | úplný | 15 |
 | Српски (sr) | vestavěný | 2019-04 | 2019-04-20 | MPL-2.0 | úplný | 13 |
 | Slovenčina (sk) | vestavěný | 2.4.8 | 2024-09-13 | MPL-1.1 | úplný | 11 |
-| Български (bg) | vestavěný | 4.x | 2018-06-29 | MPL-1.1 | úplný | 14 |
+| Български (bg) | vestavěný | 4.x | 2018-06-29 | GPL-2.0 | úplný | 14 |
 | Hrvatski (hr) | vestavěný | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | úplný | 12 |
 | Ελληνικά (el) | vestavěný | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | úplný | 12 |
 | ייִדיש (yi) | vestavěný | 9f537e5 | 2017-05-11 | GPL-3.0 | úplný | 6 |
@@ -70,7 +70,7 @@ Od 0.5.0 má každý z 27 jazyků vestavěný slovník, ale kvalita, stáří a 
 | Latina (la) | vestavěný | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | úplný | 5 |
 
 - **Kvalita.** *Úplný* je skutečný slovník Hunspell. *Seznam slov* (crh, rmy, rue) je částečný seznam, který tento projekt sestavil ze svobodných zdrojů: pokrývá asi 92–94 % textu ze stejné oblasti, ale jen 44–67 % technického textu. Pravopis pro tyto tři jazyky je **ve výchozím stavu vypnutý**; pokud jej zapnete v nastavení, zobrazuje jen nenápadné nápovědy, s více falešnými poplachy.
-- **Licence.** Slovníky jsou data třetích stran s vlastními licencemi, nikoli MIT. Několik z nich je jen pod GPL (de, it, cs, mk, eo, la, sq, yi, crh) a dodává se pod GPL, beze změn kromě překódování do UTF-8; nabízejí-li autoři více licencí, sloupec ukazuje tu, pod kterou je ERATA šíří. Podrobnosti: [dict/LICENSES.md](dict/LICENSES.md).
+- **Licence.** Slovníky jsou data třetích stran s vlastními licencemi, nikoli MIT. Několik z nich je jen pod GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) a dodává se pod GPL, beze změn kromě překódování do UTF-8; nabízejí-li autoři více licencí, sloupec ukazuje tu, pod kterou je ERATA šíří. Podrobnosti: [dict/LICENSES.md](dict/LICENSES.md). U hr původní soubor uvádí jen „LGPL/SISSL“, takže verze LGPL (2.1) tam není určena.
 - **Pravidla.** Každý jazyk dostává také 12 společných pravidel a 2 kontroly stylu. Čísla počítají objekty-pravidla (mnohé sdružují více vzorů) a o správnosti nic neříkají; nejhlubší je rumunština, zatímco en, es, pt, fr, la a rmy mají jen několik.
 - Libovolný jiný slovník Hunspell lze importovat jako dvojici `.aff` + `.dic` nebo jako balíček ZIP/`.oxt`/`.xpi` s jednou dvojicí; detektor jazyka zná jen 27 jazyků výše. V paměti zůstávají nejvýše čtyři slovníky (LRU); zabalený balíček má asi 37 MB.
 
@@ -85,9 +85,10 @@ ERATA se zatím sestavuje ze zdrojového kódu.
 ```bash
 npm i && npm run dicts && npm run build
 ```
+- **Požadavky:** prohlížeče založené na Chromiu (Chrome, Edge, Opera) ve verzi 120 nebo novější; Firefox 142 nebo novější; Safari 17 nebo novější (netestováno).
 - **Chrome / Edge / Opera:** otevřete `chrome://extensions`, zapněte režim pro vývojáře, zvolte „Načíst nezabalené rozšíření“ a vyberte `dist/chrome`.
 - **Firefox:** otevřete `about:debugging`, zvolte „Načíst dočasný doplněk“ a vyberte `dist/firefox/manifest.json`.
-- **Safari (přes Xcode, pouze macOS):** `xcrun safari-web-extension-converter dist/chrome`, poté sestavte a spusťte vygenerovaný projekt Xcode. Sestavení pro Safari autor **netestoval**; viz [docs/SAFARI.md](docs/SAFARI.md).
+- **Safari (přes Xcode, pouze macOS):** `xcrun safari-web-extension-converter dist/safari`, poté sestavte a spusťte vygenerovaný projekt Xcode. Sestavení pro Safari autor **netestoval**; viz [docs/SAFARI.md](docs/SAFARI.md).
 
 ## Clean-room
 ERATA neobsahuje a neodvozuje nic z kódu, pravidel (XML/Java), dat ani textů hlášení nástroje LanguageTool či jakéhokoli jiného korektoru. Parser Hunspellu, pravidla, detektor jazyka i algoritmy návrhů byly napsány od základu podle veřejných popisů formátů a obecných znalostí gramatiky a typografie. Přibalené slovníky jsou nezávislé projekty Hunspell s vlastními licencemi ([dict/LICENSES.md](dict/LICENSES.md)). Úplný postup: [CLEANROOM.md](CLEANROOM.md).
@@ -99,15 +100,16 @@ ERATA neobsahuje a neodvozuje nic z kódu, pravidel (XML/Java), dat ani textů h
 - **Harper:** rovněž plně lokální a velmi aktivně vyvíjený, ale pouze pro angličtinu.
 - **Nativní kontrola pravopisu v prohlížeči:** v základním režimu lokální, jen pravopis, žádná gramatika.
 - **Vale a LTeX+:** nástroje pro vývojáře určené pro editory a příkazový řádek, nikoli rozšíření prohlížeče.
-- **Kde je ERATA užitečná:** lokální rozšíření prohlížeče, které spojuje kontrolu pravopisu a cílená pravidla pro rumunštinu, francouzštinu, španělštinu, portugalštinu a angličtinu s doplňováním diakritiky, vlastními pravidly a importovanými slovníky. U rumunštiny nalezené zdroje naznačují, že zavedená konkurence je poměrně slabá (Microsoft Editor kontroluje jen pravopis; LanguageTool označuje rumunštinu jako neaktivní); odráží to veřejná prohlášení, nikoli srovnávací test.
+- **Kde je ERATA užitečná:** lokální rozšíření prohlížeče, které spojuje kontrolu pravopisu a cílená pravidla pro rumunštinu, francouzštinu, španělštinu, portugalštinu a angličtinu s doplňováním diakritiky, vlastními pravidly a importovanými slovníky. U rumunštiny nalezené zdroje naznačují, že zavedená konkurence je poměrně slabá (Microsoft Editor kontroluje jen pravopis; stránka projektu LanguageTool pro rumunštinu neukazuje nedávné změny pravidel); odráží to veřejná prohlášení, nikoli srovnávací test.
 - **Kde prohrává:** ERATA má asi 270 objektů-pravidel specifických pro jazyky, rozdělených mezi 27 jazyků, plus 12 společných pravidel a 2 kontroly stylu (hrubý, neauditovaný počet objektů), oproti tisícům pravidel na hlavní jazyk v LanguageTool; většina jazyků přidaných od 0.4.0 má 5 až 15 pravidel a opírá se hlavně o pravopis ze slovníku. Měření přesnosti/úplnosti na nezávislém korpusu neexistuje: hodnoticí sady napsal autor.
 
 ## Známá omezení
 - Mnohem méně gramatických pravidel než dlouho zavedené kontrolory; žádná statistická vrstva pro chyby v existujících slovech (real-word errors).
+- Kontroluje se jen prvních 80 000 znaků textu pole; zbytek zůstává nezkontrolován.
 - Žádné Google Docs (editor na plátně), žádné mobilní zařízení, žádná integrace s desktopem ani textovými procesory.
 - Automatizované testy v prohlížeči běží pouze v Chromiu. Firefox projde kontrolou `web-ext lint`, ale zde nebyl v prohlížeči spuštěn. Safari je netestováno.
 - Krymská tatarština, rusínština a romština mají jen částečné seznamy slov: pravopis je ve výchozím stavu vypnutý a po zapnutí dává více falešných poplachů. Ostatní slovníky se liší stářím a kvalitou (některé pocházejí z let 2017–2019).
-- Vestavěné slovníky GPL se dodávají pod vlastními licencemi, nikoli MIT. Balíček má zabalený asi 37 MB (rozbalený asi 145 MB), protože obsahuje 30 slovníků.
+- Vestavěné slovníky GPL se dodávají pod vlastními licencemi, nikoli MIT. Balíček má zabalený asi 37 MB (rozbalený asi 150 MB), protože obsahuje 30 slovníků.
 - Překlady rozhraní a dokumentů jsou nezkontrolované strojové překlady a hodnoticí sady napsal autor, takže nejde o nezávislé měřítko.
 - Žádný nezávislý audit přístupnosti.
 - Projekt je nový (první vydání z 18. listopadu 2026): zatím žádná uživatelská základna ani historie.
@@ -118,7 +120,7 @@ Vyžaduje Node.js >= 24.
 npm i            # nainstaluje závislosti
 npm run dicts    # zkopíruje slovníky Hunspell do dict/
 npm test         # jednotkové testy
-npm run build    # vytvoří dist/chrome a dist/firefox
+npm run build    # vytvoří dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` navíc vytvoří archivy `.zip`.
 

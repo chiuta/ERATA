@@ -5,11 +5,11 @@ import { NBSP, NNBSP } from '../text.js';
 const L = (s) => new Set(s.split(/\s+/).filter(Boolean));
 
 export const frPack = {
-  abbr: L('m mme mlle dr pr etc cf env av bd fig p vol no ex apr chap'),
-  repeatOk: L('nous vous que ça si très bien'),
+  abbr: L('m mme mlle mm dr pr etc cf env av bd boul mgr cie sté éd fig p pp vol no nos ex apr chap art op cit ibid tél sq st ste mr hab'),
+  repeatOk: L('nous vous que ça si très bien non oui peu loin tout vite doucement bon'),
 };
 
-const H_ASPIRE_OR_SEMI = L('onze onzième onzièmes onzièmement oui ouistiti yacht yaourt yoga yen yéti yeti yucca ukase uhlan ululer');
+const H_ASPIRE_OR_SEMI = L('onze onzième onzièmes onzièmement oui ouistiti ouate ouananiche yacht yaourt yoga yen yéti yeti yucca ukase uhlan ululer ukulélé ukulele');
 const MONTHS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' ');
 const DAYS = 'lundi mardi mercredi jeudi vendredi samedi dimanche'.split(' ');
 const LOWER = new Set([...MONTHS, ...DAYS]);
@@ -31,15 +31,18 @@ export const frRules = [
   }),
 
   rule('FR_ELISION', 'grammar', (ctx) => {
-    scan(ctx, /\b(ce|je|me|te|se|ne|de|que|le|la)(?: | )(\p{L}[\p{L}'’-]*)/giu, (m) => {
+    // (?<![-‑–\p{L}]): « Convertissez-le en projet », « dis-le à Paul » — après un trait d’union, le pronom ne s’élide pas
+    scan(ctx, /(?<![-‑–\p{L}\p{M}'’])(ce|je|me|te|se|ne|de|que|le|la)(?: | )(\p{L}[\p{L}'’-]*)/giu, (m) => {
       const next = m[2].toLowerCase();
       if (!/^[aeiouyàâäéèêëîïôöùûüœ]/u.test(next)) return null;
       if (H_ASPIRE_OR_SEMI.has(next)) return null;
       const art = m[1].toLowerCase();
-      // « à la une » (première page) : pas d’élision
-      if (art === 'la' && next === 'une' && /(?:^|\s)(?:à|en|sur|dans|pour|faire|fait|fera|font|fais)$/iu.test(textBefore(ctx.text, m.index, 12))) return null;
+      // « y » initial : « le yaourt, le yiddish, le Yémen, la yourte » — seul « y » après un pronom s’élide (j’y, n’y)
+      if (next[0] === 'y' && !/^(?:je|me|te|se|ne|ce|que)$/.test(art)) return null;
+      if (art === 'la' && next === 'une') return null; // « la une » (première page) / « l’une » : ambigu
       if (art === 'ce' && !/^(est|était|etait|a|ont|en)$/u.test(next)) return null; // « ce on » etc.
-      if ((art === 'le' || art === 'la') && /^[aeiouyàâäéèêëîïôöùûüœ]{1,2}$/.test(next) && next.length <= 1) return null;
+      // titre en anglais ou nom propre en majuscules (« Buy Me a Coffee ») : pas d’élision
+      if (/^\p{Lu}/u.test(m[1]) && /(?:^|\s)\p{Lu}[\p{L}'’]*\s+$/u.test(ctx.text.slice(Math.max(0, m.index - 16), m.index))) return null;
       const base = art === 'que' ? 'qu' : art === 'ce' ? 'c' : art[0];
       return {
         offset: m.index,
@@ -80,6 +83,12 @@ export const frRules = [
       if (!LOWER.has(lower) || w.text === lower || w.text === w.text.toUpperCase()) continue;
       const before = textBefore(ctx.text, w.start);
       if (!before || /[.!?:«“"—–\-(\[]$/u.test(before)) continue;
+      // prénoms et noms (Avril Lavigne), événements (Mai 68, le 14 Juillet, le 8 Mai, Mardi gras)
+      const tail = ctx.text.slice(w.end, w.end + 8);
+      if (/^[ \u00a0]\p{Lu}\p{Ll}/u.test(tail)) continue;
+      if (/^[ \u00a0-]?\d{2}(?!\d)/u.test(tail) && lower !== 'mars') continue;
+      if (/(?:^|[\s-])(?:14|1er|8|11|1|15)[ \u00a0]?$/u.test(before) && /^(?:juillet|mai|novembre|août)$/.test(lower)) continue;
+      if (lower === 'mardi' && /^[ \u00a0](?:gras|saint|sainte)/u.test(tail)) continue;
       // « Mars » : planète ou dieu, sauf s’il suit un quantième ou une préposition de date
       if (lower === 'mars' && !/(?:\d(?:er)?|(?:^|[\s-])(?:en|fin|début|debut|mi|avant|après|apres|depuis|pendant|dès|des|mois de)|\bd['’])$/iu.test(before)) continue;
       ctx.add({ offset: w.start, length: w.text.length, rep: [lower], msg: M('Les mois et les jours s’écrivent en minuscules', 'Months and weekdays are lowercase', { fr: 'Les mois et les jours s’écrivent en minuscules' }), autofix: true });

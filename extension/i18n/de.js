@@ -56,7 +56,7 @@ export default {
  "export": "Exportieren",
  "import": "Importieren",
  "llm_title": "Umformulieren mit lokalem Modell (optional)",
- "llm_note": "Standardmäßig aus. Der Text wird nur an die unten angegebene Adresse gesendet, am besten localhost.",
+ "llm_note": "Standardmäßig aus. Der Text wird nur an die unten angegebene Adresse gesendet, die auf diesem Gerät liegen muss (localhost oder 127.0.0.1).",
  "llm_endpoint": "Adresse (OpenAI-kompatibel)",
  "llm_model": "Modell",
  "remove": "Entfernen",

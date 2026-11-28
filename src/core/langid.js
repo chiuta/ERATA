@@ -183,6 +183,26 @@ export const STOPWORDS = {
     וועלן קען קענען דאַרף וויל וועגן דורך אונטער איבער צווישן אָן`),
 };
 
+// Cuvinte frecvente în fraze scurte (salut, mulțumiri, întrebări): fără ele, fragmentele de 3–5 cuvinte rămân fără verdict sau se confundă cu limbi vecine.
+const SHORT_PHRASE = {
+  ru: 'привет дела спасибо большое где находится вокзал люблю читать книги друг мой это очень пожалуйста',
+  uk: 'привіт справи дякую дуже де знаходиться вокзал люблю читати книги друг мій це будь ласка',
+  bg: 'здравей благодаря много къде намира гарата обичам чета книги приятел това моят',
+  sr: 'здраво хвала пуно где налази станица волим читам књиге пријатељ ово мој',
+  mk: 'благодарам многу каде наоѓа станицата сакам читам книги пријател ова мојот',
+  hr: 'bok hvala puno gdje nalazi kolodvor volim čitati knjige prijatelj ovo moj kako',
+  sk: 'ahoj ďakujem pekne kde stanica rád čítam knihy priateľ toto môj máš',
+  cs: 'ahoj děkuji pěkně kde nádraží rád čtu knihy přítel tohle můj máš',
+  tr: 'merhaba nasılsın teşekkür ederim istasyon nerede okumayı severim arkadaşım benim',
+  pl: 'cześć dziękuję bardzo lubię czytać książki przyjaciel mój masz',
+  hu: 'szia köszönöm szépen szeretek könyveket olvasni barátom vagy',
+  eo: 'saluton kiel vi fartas amiko dankon',
+  la: 'salve quid agis amicus',
+  ro: 'salut faci',
+  de: 'hallo wie geht’s',
+};
+for (const [l, w] of Object.entries(SHORT_PHRASE)) for (const x of w.split(' ')) STOPWORDS[l].add(x);
+
 // Număr de limbi în care apare fiecare cuvânt funcțional → greutate 1/k (cuvânt → [[limbă, greutate], …]).
 const LANGS = Object.keys(STOPWORDS);
 const WORD_INDEX = (() => {

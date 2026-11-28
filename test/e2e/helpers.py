@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-EXT = os.path.join(ROOT, 'dist', 'chrome')
+EXT = os.environ.get('ERATA_EXT') or os.path.join(ROOT, 'dist', 'chrome')
 NETLOG = '/tmp/erata-audit-netlog.json'
 fails = []
 

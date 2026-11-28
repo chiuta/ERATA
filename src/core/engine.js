@@ -2,13 +2,13 @@
 // regulile gramaticale/tipografice/de stil și sugestiile. Funcționează în orice mediu JS.
 
 import { Hunspell } from './hunspell.js';
-import { tokenize, splitParagraphs, chunkRanges, isCodeLike, caseShape, scriptOf } from './text.js';
+import { tokenize, splitParagraphs, chunkRanges, isCodeLike, caseShape, scriptOf, cleanWord } from './text.js';
 import { detectLanguage, detectParagraphLanguage, analysisText, scoreLanguages, foreignQuoteSpans, STOPWORDS } from './langid.js';
 import { commonRules } from './rules/common.js';
 import { RULE_PACKS } from './rules/index.js';
 import { styleRules, readability } from './style.js';
 import { M } from './rules/util.js';
-import { lexiconHas } from './lexicon.js';
+import { lexiconHas, latinPhraseSpans } from './lexicon.js';
 import { compileUserRule, expandReplacement } from './userrules.js';
 
 // ---- registrul limbilor ----
@@ -194,6 +194,19 @@ const CURLY = /[’ʼ]/;
 const CURLY_G = /[’ʼ]/g;
 const ASCII_WORD = /^[A-Za-z'’\-]+$/;
 const SENT_END = /[.!?…\u0589]/;
+const INVIS = /[\u00AD\u200C\u200D\u2060\uFEFF\u2010\u2011´`‘]/;
+// elisiune + sigle (dell'ONU, un'ONG, l'UE) sau sigle + sufix după apostrof (TBMM'de, NATO'nun, 5'inci)
+const ACRO_APOS = /^(?:\p{Ll}{1,8}['’ʼ]\p{Lu}{2,}\d*|(?:\p{Lu}{2,}|\p{N}+)\d*['’ʼ]\p{Ll}{1,12})$/u;
+const isAcronymApostrophe = (w) => w.length <= 24 && ACRO_APOS.test(w);
+
+/** Rând de meniu / listă de denumiri („Română · Deutsch · Magyar · Українська”): fără alarme lingvistice. */
+export function isMenuLine(text) {
+  if (text.length > 600) return false;
+  const seps = text.match(/ [·•|] /g);
+  if (!seps || seps.length < 3) return false;
+  const items = text.split(/ [·•|] /);
+  return items.every((x) => x.trim().split(/\s+/).length <= 3);
+}
 
 /** Normalizează opțiunile primite din exterior: tipuri greșite, limbi inexistente, liste murdare. */
 export function normalizeOptions(options) {
@@ -656,19 +669,19 @@ export class Erata {
   /** Un nume propriu necunoscut care apare de cel puțin două ori în text nu este o greșeală de scriere. */
   _dropRepeatedNames(all, text) {
     const names = new Set();
-    for (const m of all) if (m.nm) names.add(m.word);
+    for (const m of all) if (m.nm) names.add(m.wk ?? m.word);
     if (names.size) {
       const counts = new Map();
       for (const x of text.matchAll(/(?<![\p{L}\p{M}\p{N}])\p{Lu}\p{Ll}+(?![\p{L}\p{M}\p{N}])/gu)) if (names.has(x[0])) counts.set(x[0], (counts.get(x[0]) || 0) + 1);
       let j = 0;
       for (let i = 0; i < all.length; i++) {
         const m = all[i];
-        if (m.nm && (counts.get(m.word) || 0) >= 2) continue;
+        if (m.nm && (counts.get(m.wk ?? m.word) || 0) >= 2) continue;
         all[j++] = m;
       }
       all.length = j;
     }
-    for (const m of all) if ('nm' in m) delete m.nm;
+    for (const m of all) { if ('nm' in m) delete m.nm; if ('wk' in m) delete m.wk; }
   }
 
   async _checkParagraph(text, lang, opts) {
@@ -690,7 +703,7 @@ export class Erata {
       lang,
       pack,
       opts,
-      spell: (w) => (sp ? sp.spell(w) : true),
+      spell: (w) => (sp ? sp.spell(INVIS.test(w) ? cleanWord(w) : w) : true),
       protectedAt: (pos) => {
         let lo = 0, hi = prot.length - 1;
         while (lo <= hi) {
@@ -746,7 +759,10 @@ export class Erata {
       const nameMemo = new Map();
       let nameBudget = LIMITS.nameChecks;
       for (const t of words) {
-        const w = t.text;
+        const raw = t.text;
+        // caractere invizibile (silabisire moale, ZWSP), cratime și apostrofuri tipografice: se verifică forma curată
+        const dirty = INVIS.test(raw);
+        const w = dirty ? cleanWord(raw) : raw;
         if (w.length < 2) continue;
         // se verifică doar cuvintele scrise într-un script al limbii paragrafului; restul (alt script, scripturi amestecate) se ignoră
         if (!ASCII_WORD.test(w) || !latinOk) {
@@ -754,6 +770,7 @@ export class Erata {
           if (!sc || !sp.scripts.includes(sc)) continue;
         }
         if (/^\p{Lu}+$/u.test(w) && w.length <= 6 && !ctx.spell(w)) continue; // acronim
+        if (isAcronymApostrophe(w)) continue; // dell'ONU, un'ONG, TBMM'de, NATO'nun
         if (isCodeLike(text, t) || personal.has(w.toLowerCase())) continue;
         if (ctx.spell(w)) continue;
         if (w.includes('-') && pack.hyphenOk && pack.hyphenOk.call(pack, w.split('-'), ctx.spell)) continue;
@@ -771,23 +788,40 @@ export class Erata {
           if (nm && !atSentenceStart(text, t.start, abbr)) continue; // nume propriu în interiorul propoziției
         }
         const mk = (o, word) => {
-          const rec = { o, l: word.length, id: 'SPELLING', c: 'spelling', m: pickMsg(partial ? SPELL_PARTIAL_MSG : SPELL_MSG, ui), r: null, word, pr: PRIORITY.DICT };
+          const rec = { o, l: dirty && o === t.start ? raw.length : word.length, id: 'SPELLING', c: 'spelling', m: pickMsg(partial ? SPELL_PARTIAL_MSG : SPELL_MSG, ui), r: null, word: text.slice(o, o + (dirty && o === t.start ? raw.length : word.length)), pr: PRIORITY.DICT };
+          rec.wk = word;
           if (partial) rec.sev = 'hint';
           if (nm) rec.nm = true;
           out.push(rec);
         };
         // compus cu cratimă/makef: se semnalează doar părțile necunoscute (regulile tipografice rămân vizibile)
-        if (/[-\u05BE\u058A]/.test(w)) {
+        if (!dirty && /[-\u05BE\u058A]/.test(w)) {
           let pos = 0;
           let flagged = 0;
           const parts = w.split(/([-\u05BE\u058A])/);
-          for (const part of parts) {
-            if (part.length >= 2 && !/^[-\u05BE\u058A]$/.test(part) && !ctx.spell(part) && !personal.has(part.toLowerCase())) {
-              mk(t.start + pos, part);
-              flagged++;
+          for (let pi = 0; pi < parts.length; pi++) {
+            const part = parts[pi];
+            // părți de 1–2 litere (Wi-Fi, X-ray, e-mail, Dipl.-Ing.) nu se semnalează; o parte cu majusculă necunoscută
+            // (Müller-Thurgau, Hewlett-Packard) este nume propriu, la fel ca un cuvânt izolat
+            if (part.length >= 3 && !/^[-\u05BE\u058A]$/.test(part) && !ctx.spell(part) && !personal.has(part.toLowerCase()) && !/^\p{Lu}+$/u.test(part)) {
+              let isName = false;
+              if (TITLE_RE.test(part) && (pi > 0 || !atSentenceStart(text, t.start, abbr))) {
+                let nmp = nameMemo.get(part);
+                if (nmp === undefined) {
+                  nmp = nameBudget > 0 ? !sp.nearMiss(part) : true;
+                  nameBudget--;
+                  nameMemo.set(part, nmp);
+                }
+                isName = nmp;
+              }
+              if (!isName) {
+                mk(t.start + pos, part);
+                flagged++;
+              }
             }
             pos += part.length;
           }
+          if (!flagged && parts.length > 1) continue;
           if (flagged) continue;
         }
         mk(t.start, w);
@@ -819,11 +853,13 @@ export class Erata {
 
     // 3. filtrare după categorii + rezolvare suprapuneri
     // citatele clar străine (≥4 cuvinte) nu primesc alarme de ortografie/gramatică/stil
-    const foreign = foreignQuoteSpans(text, lang);
+    const foreign = foreignQuoteSpans(text, lang).concat(latinPhraseSpans(text, lang));
     const inForeign = foreign.length
       ? (m) => (m.c === 'spelling' || m.c === 'grammar' || m.c === 'style') && foreign.some((f) => m.o >= f.start && m.o + m.l <= f.end)
       : () => false;
-    let kept = out.filter((m) => opts.categories[m.c] !== false && !disabled.has(m.id) && !inForeign(m));
+    // meniuri / liste de denumiri („Română · Deutsch · Українська”): nu se verifică ca proză
+    const menu = isMenuLine(text);
+    let kept = out.filter((m) => opts.categories[m.c] !== false && !disabled.has(m.id) && !inForeign(m) && !(menu && (m.c === 'spelling' || m.c === 'grammar' || m.c === 'style')));
     // o regulă a limbii (sau a utilizatorului) care propune o înlocuire pentru exact același interval câștigă în fața alarmei de ortografie
     // (un barbarism absent din dicționar își păstrează mesajul util)
     if (kept.some((m) => m.id === 'SPELLING')) {

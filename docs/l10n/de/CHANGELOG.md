@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · **Deutsch** · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Version: 0.5.0 · Zuletzt aktualisiert: 28. November 2026
+Version: 0.5.1 · Zuletzt aktualisiert: 28. November 2026
+
+## 0.5.1 — 2026-11-28
+### Geändert
+- **Sicherheitsaudit.** Die Nachrichtenübermittlung zwischen Seitenskript und Hintergrundskript ist eingeschränkt; eine Content-Security-Policy sperrt die Erweiterungsseiten (keine entfernten Skripte, Frames oder Daten); das optionale Umformulieren mit lokalem Modell akzeptiert nur einfache http-Adressen `localhost` / `127.0.0.1`, ohne Zugangsdaten, und lehnt Weiterleitungen ab; der Build ist reproduzierbar und schlägt bei jedem anderen Netzwerkaufruf, eval oder HTML-Injektion fehl; `LICENSE` und `NOTICE` liegen dem Paket bei; CI-Aktionen sind auf Commit-SHAs festgelegt.
+- **Wörterbuch-Lizenzen.** Für jedes Wörterbuch werden Lizenzhinweise mitgeliefert; Bulgarisch wird nun unter GPL-2.0 weitergegeben (die festgelegte Upstream-Revision enthält nur diesen Text; die Dreifachlizenz ist nur durch npm-Metadaten belegt) und kommt auf die „nur GPL“-Liste; beim Kroatischen vermerkt die README, dass die LGPL-Version upstream nicht angegeben ist.
+
+### Behoben
+- **Dokumentation, Übersetzungen und Website:** Safari-Installationsbefehl (`dist/safari`), veraltete oder ungeprüfte Aussagen in den Vergleichen, Größen und Versionen, eine Voraussetzungszeile, Korrekturen gemischter Schriften und der Terminologie in Oberfläche und READMEs, ein Datenschutztext passend zu den tatsächlichen Berechtigungen, Meta-Tags der Website, Rechts-nach-links-Layout und Überlauf auf kleinen Bildschirmen.
+- Diverse Korrekturen aus den Audits von Engine und Erweiterung.
 
 ## 0.5.0 — 2026-11-28
 ### Hinzugefügt
 - **27 Sprachen**: Esperanto und Latein kommen zu den 25 der Version 0.4.0 hinzu (Oberfläche, README, Präsentationsseite, Regelpakete, Wörterbücher). Ihre Übersetzungen sind maschinelle Übersetzungen, die noch nicht von Muttersprachlern geprüft wurden (geringstes Vertrauen: Latein sowie rue, rmy, crh, yi; mittleres: hy, sq).
-- **Mitgelieferte Hunspell-Wörterbücher für alle 27 Sprachen** (30 Wörterbuchdateien: en-GB, pt-PT und lateinschriftliches Serbisch sind Varianten). Zuvor waren nur ro, en, fr, es und pt enthalten. Jedes Wörterbuch behält seine eigene Lizenz, aufgeführt mit Version, Datum des Originals und SHA-256 in `dict/LICENSES.md` und `dict/meta.json`; mehrere stehen ausschließlich unter der GPL (de, it, cs, mk, eo, la, sq, yi, crh) und werden unter der GPL ausgeliefert, nicht unter MIT.
+- **Mitgelieferte Hunspell-Wörterbücher für alle 27 Sprachen** (30 Wörterbuchdateien: en-GB, pt-PT und lateinschriftliches Serbisch sind Varianten). Zuvor waren nur ro, en, fr, es und pt enthalten. Jedes Wörterbuch behält seine eigene Lizenz, aufgeführt mit Version, Datum des Originals und SHA-256 in `dict/LICENSES.md` und `dict/meta.json`; mehrere stehen ausschließlich unter der GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) und werden unter der GPL ausgeliefert, nicht unter MIT.
 - **Teilweise Wortlisten**, vom Projekt aus freien Quellen für Krimtatarisch, Russinisch und Romani erstellt (Abdeckung etwa 92–94 % eines Textes derselben Domäne, 44–67 % eines Fachtextes). Die Rechtschreibprüfung mit ihnen ist **standardmäßig aus**; eine Option aktiviert sie und zeigt nur dezente Hinweise.
 - Eigene Regelpakete für alle 27 Sprachen (etwa 270 sprachspezifische Regelobjekte, dazu 12 gemeinsame Regeln und 2 Stilprüfungen); die Pakete für Deutsch und Italienisch wuchsen von einer Handvoll auf 13 bzw. 11 Regeln. Register erzeugt mit `npm run rules`.
 - **Wörterbuchimport aus einer ZIP-Datei** (`.zip`, `.oxt`, `.xpi`), die genau eine `.aff` und eine `.dic` enthält, zusätzlich zum Dateipaar; gelesen von einem minimalen eingebauten ZIP-Leser, es wird nichts auf die Festplatte geschrieben.

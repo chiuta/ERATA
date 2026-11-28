@@ -83,3 +83,42 @@ PAGES = {
     'ime': HEAD + ta('', 't') + inp('top:160px', 'i') + ce('top:210px', 'c'),
     'blank': HEAD,
 }
+
+
+# ---- audit extins: editoare care își țin singure starea, câmpuri deghizate, text CJK, câmp mare ----
+# „Draft/Slate/Lexical”: beforeinput anulat, modelul propriu, redesenare completă, FĂRĂ eveniment „input”
+PAGES['x_draft'] = HEAD + """<div id=ed contenteditable style="position:absolute;left:30px;top:30px;width:400px;height:100px;font:20px monospace;border:1px solid #444"><div data-block><span data-text id=sp></span></div></div>
+<script>
+let model='';window.beforeInputs=0;window.getModel=()=>model;
+const ed=document.getElementById('ed');
+function render(){ed.innerHTML='<div data-block><span data-text id=sp></span></div>';document.getElementById('sp').textContent=model}
+ed.addEventListener('beforeinput',e=>{e.preventDefault();window.beforeInputs++;
+ const sel=getSelection();let a=model.length,b=model.length;const sp=document.getElementById('sp');
+ if(sel.rangeCount){const r=sel.getRangeAt(0),t=sp.firstChild;const off=(n,o)=>n===t?o:(n===sp?(o?model.length:0):model.length);a=off(r.startContainer,r.startOffset);b=off(r.endContainer,r.endOffset)}
+ if(e.inputType==='insertText'||e.inputType==='insertReplacementText')model=model.slice(0,a)+(e.data??'')+model.slice(b);
+ else if(e.inputType==='deleteContentBackward')model=a===b?model.slice(0,Math.max(0,a-1))+model.slice(b):model.slice(0,a)+model.slice(b);
+ render();const t=document.getElementById('sp').firstChild;const p=a+(e.data||'').length;
+ if(t){const r=document.createRange();r.setStart(t,Math.min(p,t.length));r.collapse(true);sel.removeAllRanges();sel.addRange(r)}
+});
+</script>"""
+PAGES['x_disguised'] = HEAD + ''.join(
+    f'<input data-t="{n}" {a} style="position:absolute;left:20px;top:{20 + i * 50}px;width:300px;height:30px;font:18px monospace;{st}">'
+    for i, (n, a, st) in enumerate([
+        ('masked-css', '', '-webkit-text-security:disc'),
+        ('cardnumber', 'name="cardnumber"', ''),
+        ('verification_code', 'name="verification_code"', ''),
+        ('placeholder-parola', 'placeholder="Parolă"', ''),
+        ('aria-password', 'aria-label="Password"', ''),
+        ('maxlength-6', 'maxlength="6"', ''),
+        ('placeholder-mot-de-passe', 'placeholder="Mot de passe"', ''),
+        ('control-bio', 'name="bio"', ''),
+    ])
+) + ('<textarea data-t="textarea-street" autocomplete="street-address" style="position:absolute;left:380px;top:20px;width:300px;height:50px;font:18px monospace"></textarea>'
+     '<div data-t="ce-readonly" contenteditable aria-readonly="true" style="position:absolute;left:380px;top:100px;width:300px;height:30px;font:18px monospace"></div>'
+     '<div data-t="ce-masked" contenteditable style="position:absolute;left:380px;top:150px;width:300px;height:30px;font:18px monospace;-webkit-text-security:disc"></div>')
+PAGES['x_wrap'] = HEAD + ta('width:420px;height:110px', 'ta')
+PAGES['x_lat'] = HEAD + ta('width:600px;height:300px', 'ta') + ce('left:30px;top:340px;width:600px;height:300px', 'ce') \
+    + '<div id=sc style="position:absolute;left:660px;top:20px;width:200px;height:300px;overflow:auto"><div style="height:100000px">x</div></div>'
+PAGES['x_popover'] = HEAD + """<div id=pop popover=manual style="position:fixed;left:20px;top:20px;width:520px;height:220px;margin:0;padding:0;border:2px solid #444;background:#fff">
+<textarea id=f style="position:absolute;left:20px;top:20px;width:300px;height:100px;font:20px/28px monospace;padding:6px;border:2px solid #444;box-sizing:border-box"></textarea></div>
+<script>document.getElementById('pop').showPopover()</script>"""

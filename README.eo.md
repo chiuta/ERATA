@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · **Esperanto** · [Latina](README.la.md)
 
-Versio: 0.5.0 · Laste ĝisdatigita: la 28-an de novembro 2026
+Versio: 0.5.1 · Laste ĝisdatigita: la 28-an de novembro 2026
 
 ERATA estas retumila etendaĵo, kiu kontrolas literumadon, gramatikon, interpunkcion kaj tipografion **tute en via aparato**. Ne estas konto, servilo aŭ telemetrio: via teksto neniam forlasas vian komputilon. Ĝi estas verkita laŭ la metodo clean-room (vidu [CLEANROOM.md](CLEANROOM.md)) kaj eldonita sub la permesilo MIT.
 
@@ -55,7 +55,7 @@ Ekde 0.5.0 ĉiu el la 27 lingvoj havas enigitan vortaron, sed kvalito, aĝo kaj 
 | Русский (ru) | enigita | 1.0.9 | 2026-08-19 | MPL-2.0 | plena | 15 |
 | Српски (sr) | enigita | 2019-04 | 2019-04-20 | MPL-2.0 | plena | 13 |
 | Slovenčina (sk) | enigita | 2.4.8 | 2024-09-13 | MPL-1.1 | plena | 11 |
-| Български (bg) | enigita | 4.x | 2018-06-29 | MPL-1.1 | plena | 14 |
+| Български (bg) | enigita | 4.x | 2018-06-29 | GPL-2.0 | plena | 14 |
 | Hrvatski (hr) | enigita | dictionary-hr@2.0.0 | 2023-11-03 | LGPL-2.1 | plena | 12 |
 | Ελληνικά (el) | enigita | dictionary-el@4.0.0 | 2019-05-05 | MPL-1.1 | plena | 12 |
 | ייִדיש (yi) | enigita | 9f537e5 | 2017-05-11 | GPL-3.0 | plena | 6 |
@@ -70,7 +70,7 @@ Ekde 0.5.0 ĉiu el la 27 lingvoj havas enigitan vortaron, sed kvalito, aĝo kaj 
 | Latina (la) | enigita | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | plena | 5 |
 
 - **Kvalito.** *Plena* estas vera Hunspell-vortaro. *Vortlisto* (crh, rmy, rue) estas parta listo, kiun ĉi tiu projekto konstruis el liberaj fontoj: ĝi kovras ĉirkaŭ 92–94 % de teksto el la sama fako, sed nur 44–67 % de teknika teksto. Ortografio por tiuj tri estas **implicite malŝaltita**; se vi ŝaltas ĝin en la opcioj, ĝi montras nur diskretajn sugestojn, kun pli da falsaj alarmoj.
-- **Permesiloj.** La vortaroj estas datumoj de triaj partioj sub siaj propraj permesiloj, ne sub MIT. Pluraj estas nur GPL (de, it, cs, mk, eo, la, sq, yi, crh) kaj estas liveritaj sub GPL, neŝanĝitaj krom konverto al UTF-8; kie la aŭtoroj proponas plurajn permesilojn, la kolumno montras tiun, sub kiu ERATA redistribuas ilin. Detaloj: [dict/LICENSES.md](dict/LICENSES.md).
+- **Permesiloj.** La vortaroj estas datumoj de triaj partioj sub siaj propraj permesiloj, ne sub MIT. Pluraj estas nur GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) kaj estas liveritaj sub GPL, neŝanĝitaj krom konverto al UTF-8; kie la aŭtoroj proponas plurajn permesilojn, la kolumno montras tiun, sub kiu ERATA redistribuas ilin. Detaloj: [dict/LICENSES.md](dict/LICENSES.md). Pri hr, la fonta dosiero diras nur «LGPL/SISSL», do la versio de LGPL (2.1) ne estas tie specifita.
 - **Reguloj.** Ĉiu lingvo ricevas ankaŭ 12 komunajn regulojn kaj 2 stilkontrolojn. La nombroj kalkulas regul-objektojn (multaj kunigas plurajn ŝablonojn) kaj nenion diras pri korekteco; la rumana estas la plej profunda, dum en, es, pt, fr, la kaj rmy havas nur kelkajn.
 - Ĉiu alia Hunspell-vortaro povas esti importita kiel paro `.aff` + `.dic` aŭ kiel ZIP/`.oxt`/`.xpi`-pako kun unu paro; la lingvodetektilo konas nur la 27 lingvojn supre. Plejmulte kvar vortaroj restas en memoro (LRU); la pakita pako grandas ĉirkaŭ 37 MB.
 
@@ -85,9 +85,10 @@ ERATA provizore estas konstruata el la fontkodo.
 ```bash
 npm i && npm run dicts && npm run build
 ```
+- **Postuloj:** foliumiloj surbaze de Chromium (Chrome, Edge, Opera) en versio 120 aŭ pli nova; Firefox 142 aŭ pli nova; Safari 17 aŭ pli nova (netestita).
 - **Chrome / Edge / Opera:** malfermu `chrome://extensions`, ŝaltu la programistan reĝimon (Developer mode), elektu “Load unpacked” kaj indiku `dist/chrome`.
 - **Firefox:** malfermu `about:debugging`, elektu “Load Temporary Add-on” kaj indiku `dist/firefox/manifest.json`.
-- **Safari (per Xcode, nur macOS):** `xcrun safari-web-extension-converter dist/chrome`, poste konstruu kaj lanĉu la generitan Xcode-projekton. La Safari-versio **ne estas testita** de la aŭtoro; vidu [docs/SAFARI.md](docs/SAFARI.md).
+- **Safari (per Xcode, nur macOS):** `xcrun safari-web-extension-converter dist/safari`, poste konstruu kaj lanĉu la generitan Xcode-projekton. La Safari-versio **ne estas testita** de la aŭtoro; vidu [docs/SAFARI.md](docs/SAFARI.md).
 
 ## Clean-room
 ERATA enhavas kaj derivas nenion el la kodo, la reguloj (XML/Java), la datumoj aŭ la mesaĝtekstoj de LanguageTool aŭ de iu ajn alia korektilo. La Hunspell-analizilo, la reguloj, la lingvodetektilo kaj la sugestaj algoritmoj estis verkitaj de nulo laŭ publikaj formatpriskriboj kaj ĝenerala scio pri gramatiko kaj tipografio. La inkluzivitaj vortaroj estas sendependaj Hunspell-projektoj kun propraj permesiloj ([dict/LICENSES.md](dict/LICENSES.md)). Plena metodo: [CLEANROOM.md](CLEANROOM.md).
@@ -99,15 +100,16 @@ Plena teksto kun fontoj kaj rezervoj: [docs/COMPARISON.md](docs/COMPARISON.md). 
 - **Harper:** ankaŭ tute loka kaj tre aktiva, sed nur por la angla.
 - **Denaska literumkontrolo de la retumilo:** loka en sia baza reĝimo, nur literumado, sen gramatiko.
 - **Vale kaj LTeX+:** programistaj iloj por redaktiloj kaj la komandlinio, ne retumilaj etendaĵoj.
-- **Kie ERATA utilas:** loka retumila etendaĵo, kiu kunigas literumadon kaj celitajn regulojn por la rumana, franca, hispana, portugala kaj angla, kun restarigo de diakritaj signoj, propraj reguloj kaj importitaj vortaroj. Por la rumana, la trovitaj fontoj sugestas, ke la establitaj produktoj estas kompare maldikaj (nur literumado en Microsoft Editor; LanguageTool markas la rumanan neaktiva); tio spegulas publikajn deklarojn, ne komparan mezuradon.
+- **Kie ERATA utilas:** loka retumila etendaĵo, kiu kunigas literumadon kaj celitajn regulojn por la rumana, franca, hispana, portugala kaj angla, kun restarigo de diakritaj signoj, propraj reguloj kaj importitaj vortaroj. Por la rumana, la trovitaj fontoj sugestas, ke la establitaj produktoj estas kompare maldikaj (nur literumado en Microsoft Editor; la projektopaĝo de LanguageTool montras neniujn lastatempajn regulŝanĝojn por la rumana); tio spegulas publikajn deklarojn, ne komparan mezuradon.
 - **Kie ĝi malgajnas:** ERATA havas ĉirkaŭ 270 lingvospecifajn regul-objektojn disajn tra 27 lingvoj, plus 12 komunajn regulojn kaj 2 stilkontrolojn (proksimuma, ne reviziita nombro de objektoj), kontraŭ miloj da reguloj por ĉiu granda lingvo en LanguageTool; la plimulto de la lingvoj aldonitaj ekde 0.4.0 havas 5 ĝis 15 regulojn kaj fidas ĉefe la vortaran ortografion. Ne ekzistas mezuro de precizeco/revoko sur sendependa korpuso: la taksajn arojn verkis la aŭtoro.
 
 ## Konataj limoj
 - Multe malpli da gramatikaj reguloj ol ĉe longe establitaj korektiloj; neniu statistika tavolo por eraroj, kiuj mem estas ekzistantaj vortoj.
+- Kontrolatas nur la unuaj 80 000 signoj de la teksto de kampo; la resto restas nekontrolita.
 - Neniu Google Docs (canvas-redaktilo), neniu poŝtelefona versio, neniu integriĝo kun labortablaj programoj aŭ tekstprilaboriloj.
 - La aŭtomataj retumilaj testoj ruliĝas nur en Chromium. Firefox trapasas `web-ext lint`, sed ĉi tie ne estis rulita en retumilo. Safari ne estas testita.
 - La krimtatara, la rusina kaj la romaa havas nur partajn vortlistojn: ortografio estas implicite malŝaltita kaj, kiam ŝaltita, donas pli da falsaj alarmoj. La aliaj vortaroj malsamas laŭ aĝo kaj kvalito (kelkaj devenas de 2017–2019).
-- La enigitaj GPL-vortaroj estas liveritaj sub siaj propraj permesiloj, ne sub MIT. La pako grandas ĉirkaŭ 37 MB pakite (ĉirkaŭ 145 MB malpakite), ĉar ĝi enhavas 30 vortarojn.
+- La enigitaj GPL-vortaroj estas liveritaj sub siaj propraj permesiloj, ne sub MIT. La pako grandas ĉirkaŭ 37 MB pakite (ĉirkaŭ 150 MB malpakite), ĉar ĝi enhavas 30 vortarojn.
 - La tradukoj de la interfaco kaj de la dokumentoj estas nereviziitaj maŝintradukoj, kaj la taksajn arojn verkis la aŭtoro, do ili ne estas sendependa mezurilo.
 - Neniu sendependa revizio de alirebleco.
 - La projekto estas nova (la unuaj eldonoj datiĝas de la 18-a de novembro 2026): ankoraŭ sen uzantaro kaj sen pruvita historio.
@@ -118,7 +120,7 @@ Necesas Node.js >= 24.
 npm i            # instali la dependaĵojn
 npm run dicts    # kopii la Hunspell-vortarojn en dict/
 npm test         # unuopaj testoj
-npm run build    # kreas dist/chrome kaj dist/firefox
+npm run build    # kreas dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` krome kreas `.zip`-arkivojn.
 

@@ -10,6 +10,8 @@
   names    regex-ul de nume restrâns la semnale reale
   rules    regulile utilizatorului: aceeași analiză anti-ReDoS ca în motor (fundal + pagina de opțiuni)
   hostile  5000 de textarea, 1 MB, SPA rapid, all:unset, z-index extrem, html transformat
+  editors  editoare tip Draft/Slate (fără „input”), câmpuri sensibile deghizate, CJK, latență 200 KB, derulare străină
+  ui       popup/opțiuni/studio în 27 de limbi la 320 px, contrast, popup fără gazdă/fundal, studio: răspuns învechit, undo, plafon
 Rulare: python3 test/e2e/audit.py [secțiune ...]  (implicit toate)."""
 import asyncio, os, re, shutil, subprocess, sys, json, time
 from playwright.async_api import async_playwright
@@ -1163,7 +1165,235 @@ async def sec_hostile(env):
 
 
 # =====================================================================================================================
-SECTIONS = {'legacy': sec_legacy, 'kbd': sec_kbd, 'ime': sec_ime, 'geom': sec_geom, 'theme': sec_theme, 'sw': sec_sw, 'leak': sec_leak, 'privacy': sec_privacy, 'names': sec_names, 'rules': sec_rules, 'hostile': sec_hostile}
+# editors: editoare care își țin singure starea, câmpuri deghizate, text CJK, latență pe câmp mare, derulare străină
+async def sec_editors(env):
+    await set_settings(env.sw, ui='ro', badge=False)
+    # --- „Draft/Slate/Lexical”: beforeinput anulat, FĂRĂ „input”; verificarea trebuie să urmărească tastarea, iar corecția să treacă prin pagină
+    page, errs = await open_page(env, 'x_draft')
+    await page.bring_to_front()
+    await page.click('#ed'); await page.keyboard.type('Mama merge la scoala.', delay=8); await page.wait_for_timeout(1800)
+    red = int(RED(pixels(await screenshot(page))).sum())
+    check('editor tip Draft (fără „input”): sublinierea apare după tastare (reverificare prin mutații DOM)', red >= 12, red)
+    await page.keyboard.press('Alt+Shift+Space'); await page.wait_for_timeout(1300)
+    await page.keyboard.press('Enter'); await page.wait_for_timeout(900)
+    model = await page.evaluate('getModel()'); dom = await page.inner_text('#ed')
+    check('editor tip Draft: corecția trece prin modelul paginii (beforeinput anulat ⇒ nu scriem pe lângă ea)', model == 'Mama merge la școala.' and dom == model, (model, dom))
+    await page.keyboard.type(' ok', delay=8); await page.wait_for_timeout(300)
+    check('editor tip Draft: după corecție editorul rămâne coerent (text + model)', await page.evaluate('getModel()') == await page.inner_text('#ed') and (await page.inner_text('#ed')).endswith(' ok'), (await page.evaluate('getModel()'), await page.inner_text('#ed')))
+    check('editor tip Draft: fără erori JS', not errs, errs)
+    await page.close()
+
+    # --- câmpuri sensibile „deghizate”: mascate prin CSS, nume compuse, etichete în mai multe limbi, câmpuri scurte, adresă, readonly
+    page, errs = await open_page(env, 'x_disguised')
+    await page.bring_to_front()
+    items = ['masked-css', 'cardnumber', 'verification_code', 'placeholder-parola', 'aria-password', 'maxlength-6', 'placeholder-mot-de-passe', 'textarea-street', 'ce-readonly', 'ce-masked', 'control-bio']
+    scanned = []
+    for n in items:
+        sel = f'[data-t="{n}"]'
+        await page.evaluate("(s)=>{const e=document.querySelector(s);if(e.value!==undefined)e.value='scoala';else e.textContent='scoala';e.dispatchEvent(new Event('input',{bubbles:true}));e.focus()}", sel)
+        await page.wait_for_timeout(800)
+        if int(RED(pixels(await screenshot(page))).sum()) >= 12:
+            scanned.append(n)
+        await page.evaluate("(s)=>document.querySelector(s).blur()", sel)
+    check('câmpuri deghizate (text-security, cardnumber, verification_code, „Parolă”/„Mot de passe”/aria „Password”, maxlength≤8, adresă, readonly, ce mascat) NU sunt verificate', [n for n in scanned if n != 'control-bio'] == [], scanned)
+    check('control: câmp obișnuit (name=bio) rămâne verificat', 'control-bio' in scanned, scanned)
+    check('câmpuri deghizate: fără erori JS', not errs, errs)
+    await page.close()
+
+    # --- text CJK înaintea cuvântului: cuvântul „scoala.” se rupe la rând întreg; sublinierea cade pe rândul al doilea (nu în golul din dreapta rândului 1)
+    page, errs = await open_page(env, 'x_wrap')
+    await page.bring_to_front()
+    await page.evaluate("()=>{const t=document.getElementById('ta');t.value='你好世界你好世界 Mama merge la scoala.';t.dispatchEvent(new Event('input',{bubbles:true}));t.focus()}")
+    await page.wait_for_timeout(1500)
+    truth = await page.evaluate(TWIN_JS, ['#ta', 'scoala', None])
+    box = bbox_of(RED(pixels(await screenshot(page))), (truth[0] - 40, truth[1] - 12, truth[2] + 40, truth[3] + 12))
+    check('CJK + cuvânt rupt la rând: sublinierea cade pe cuvânt (oglinda conține restul paragrafului)', underline_matches(box, tuple(truth)), (box, truth))
+    check('CJK: fără erori JS', not errs, errs)
+    await page.close()
+
+    # --- interfața RTL (idiș): cardul are dir=rtl, iar săgețile urmează ordinea vizuală (ArrowLeft = următorul buton)
+    await set_settings(env.sw, ui='yi', badge=False)
+    page, errs = await open_page(env, 'x_wrap')
+    await page.bring_to_front()
+    cdp = await env.ctx.new_cdp_session(page)
+    await cdp.send('Accessibility.enable')
+    await page.evaluate("()=>{const t=document.getElementById('ta');t.value='la scoala';t.dispatchEvent(new Event('input',{bubbles:true}));t.focus()}")
+    await page.wait_for_timeout(1500)
+    await page.keyboard.press('Alt+Shift+Space'); await page.wait_for_timeout(1500)
+    async def btn_idx():
+        btns = [n for n in await ax_nodes(cdp) if n['role'] == 'button']
+        return next((i for i, n in enumerate(btns) if n['focused']), None), len(btns)
+    i0 = await btn_idx()
+    await page.keyboard.press('ArrowLeft'); await page.wait_for_timeout(200)
+    i1 = await btn_idx()
+    await page.keyboard.press('ArrowRight'); await page.wait_for_timeout(200)
+    i2 = await btn_idx()
+    check('RTL (idiș): ArrowLeft mută focusul pe următorul buton (i+1), ArrowRight înapoi — ordine vizuală', i0[0] is not None and i1[0] == i0[0] + 1 and i2[0] == i0[0], (i0, i1, i2))
+    check('RTL: fără erori JS', not errs, errs)
+    await page.close()
+    await set_settings(env.sw, ui='ro', badge=False)
+
+    # --- câmp într-un popover (top layer, ca <dialog>): UI-ul trebuie mutat în popover, altfel e acoperit
+    page, errs = await open_page(env, 'x_popover')
+    await page.bring_to_front()
+    await page.evaluate("()=>{const f=document.getElementById('f');f.value='la scoala';f.dispatchEvent(new Event('input',{bubbles:true}));f.focus()}")
+    await page.wait_for_timeout(1700)
+    truth = await page.evaluate(TWIN_JS, ['#f', 'scoala', None])
+    box = bbox_of(RED(pixels(await screenshot(page))), (truth[0] - 40, truth[1] - 12, truth[2] + 40, truth[3] + 12))
+    check('popover (top layer): sublinierea e vizibilă pe cuvânt (UI mutat în popover)', underline_matches(box, tuple(truth)), (box, truth))
+    check('popover: fără erori JS', not errs, errs)
+    await page.close()
+
+    # --- latență la tastare și derulare străină în câmpuri mari (200 000 de caractere, mii de potriviri)
+    page, errs = await open_page(env, 'x_lat')
+    await page.bring_to_front()
+    await page.evaluate("""()=>{window.__lt=[];new PerformanceObserver(l=>{for(const e of l.getEntries())__lt.push(Math.round(e.duration))}).observe({entryTypes:['longtask']})}""")
+    big = ('Mama merge la scoala si copiii se joaca in padure. ' * 4000)[:200000]
+    for sel, name in (('#ta', 'textarea'), ('#ce', 'contenteditable')):
+        await page.evaluate("([s,t])=>{const e=document.querySelector(s);if(e.value!==undefined)e.value=t;else e.textContent=t;e.dispatchEvent(new Event('input',{bubbles:true}));e.focus()}", [sel, big])
+        await page.wait_for_timeout(3000)
+        await page.keyboard.press('Control+End')
+        await page.evaluate('window.__lt=[]')
+        t0 = time.time()
+        await page.keyboard.type('x' * 40, delay=30)
+        dt = time.time() - t0
+        await page.wait_for_timeout(1200)
+        lt = await page.evaluate('__lt')
+        slow = [x for x in lt if x > 100]
+        check(f'{name} 200 KB cu mii de potriviri: 40 de taste fără blocaje repetate (≤5 sarcini >100 ms; înainte: câte una pe tastă) și <8 s', len(slow) <= 5 and dt < 8, (len(slow), max(lt or [0]), round(dt, 1)))
+    await page.click('#ta'); await page.wait_for_timeout(600)
+    frames = await page.evaluate("""async()=>{const s=document.getElementById('sc');const t=performance.now();await new Promise(r=>{let f=0;(function step(){s.scrollTop+=37;if(++f<120)requestAnimationFrame(step);else r()})()});return performance.now()-t}""")
+    check('derularea unui container străin de câmpul activ nu declanșează redesenări (120 de cadre <2,8 s)', frames < 2800, round(frames))
+    check('câmp mare: fără erori JS', not errs, errs)
+    await page.close()
+
+
+# =====================================================================================================================
+# ui: pagini ale extensiei (popup, opțiuni, studio) în toate cele 27 de limbi UI + robustețe
+UI_JS_OVER = """()=>{const out=[];const de=document.documentElement;
+ if(de.scrollWidth>de.clientWidth+1) out.push('PAGE-HSCROLL '+de.scrollWidth+'>'+de.clientWidth);
+ for(const e of document.querySelectorAll('body *')){
+  if(e.closest('.tw'))continue;
+  const cs=getComputedStyle(e); if(cs.display==='none'||cs.visibility==='hidden')continue;
+  const r=e.getBoundingClientRect(); if(!r.width)continue;
+  if(r.right>de.clientWidth+1||r.left<-1) out.push('OFF '+e.tagName+'#'+e.id+'.'+e.className+' '+Math.round(r.left)+'..'+Math.round(r.right));
+  if((cs.overflow!=='visible'||cs.textOverflow==='ellipsis')&&(e.scrollWidth>e.clientWidth+1)&&!['TEXTAREA','BODY','HTML','SELECT','INPUT'].includes(e.tagName)) out.push('CLIP '+e.tagName+'#'+e.id+' '+e.scrollWidth+'>'+e.clientWidth);}
+ return out.slice(0,6)}"""
+CONTRAST_JS = """()=>{
+ const P=s=>{const m=s.match(/rgba?\\(([\\d.]+),\\s*([\\d.]+),\\s*([\\d.]+)(?:,\\s*([\\d.]+))?\\)/);return m?[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]:null};
+ const bgOf=e=>{for(let n=e;n;n=n.parentElement){const c=P(getComputedStyle(n).backgroundColor);if(c&&c[3]>0.5)return c}return [255,255,255,1]};
+ const out=[];
+ for(const e of document.querySelectorAll('body *')){
+  const cs=getComputedStyle(e); if(cs.display==='none'||cs.visibility==='hidden')continue;
+  let txt=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())?e.textContent.trim().slice(0,24):'';
+  if(e.tagName==='INPUT'&&e.type!=='checkbox'&&e.type!=='file'){txt=e.value||e.placeholder||'';}
+  if(e.tagName==='SELECT'||e.tagName==='TEXTAREA')txt=(e.value||'x').slice(0,10);
+  if(!txt)continue;
+  let fg=P(cs.color),bg=bgOf(e);if(fg[3]<1)fg=[0,1,2].map(i=>fg[i]*fg[3]+bg[i]*(1-fg[3]));
+  out.push({tag:e.tagName+'.'+e.className,txt,fg:fg.slice(0,3),bg:bg.slice(0,3),size:parseFloat(cs.fontSize),w:cs.fontWeight});
+ }return out}"""
+
+
+async def sec_ui(env):
+    ctx, sw, eid = env.ctx, env.sw, env.eid
+    langs = ['en', 'ro', 'fr', 'it', 'es', 'pt', 'de', 'hu', 'uk', 'tr', 'crh', 'ru', 'sr', 'sk', 'bg', 'hr', 'el', 'yi', 'cs', 'pl', 'hy', 'rue', 'sq', 'mk', 'rmy', 'eo', 'la']
+    base = f'chrome-extension://{eid}'
+    bad, errs = [], []
+    # 1. fiecare limbă UI: direcție corectă și fără depășire orizontală/text tăiat la 320 px (reflow WCAG 1.4.10) pe popup, opțiuni, studio
+    await sw.evaluate("()=>chrome.storage.local.set({settings:{disabledSites:['un-site-cu-nume-foarte-lung.example.com'],disabledRules:['STYLE_LONG_SENTENCE'],userRules:[{id:'U1',pattern:'\\\\bfoarte-lung-tipar-fara-spatii-0123456789\\\\b',flags:'giu',replacement:'x',message:'m',lang:'all'}]}})")
+    for L in langs:
+        await sw.evaluate("(l)=>chrome.storage.local.get('settings').then(r=>chrome.storage.local.set({settings:{...r.settings,ui:l}}))", L)
+        await asyncio.sleep(0.25)
+        for name in ('popup', 'options', 'studio'):
+            pg = await ctx.new_page()
+            pg.on('pageerror', lambda e: errs.append(str(e)))
+            pg.on('console', lambda m: errs.append('console:' + m.text) if m.type == 'error' else None)
+            await pg.set_viewport_size({'width': 320, 'height': 800})
+            await pg.goto(f'{base}/{name}.html'); await pg.wait_for_timeout(350)
+            o = await pg.evaluate(UI_JS_OVER)
+            d = await pg.evaluate("[document.documentElement.dir,document.documentElement.lang]")
+            if o or d != ['rtl' if L == 'yi' else 'ltr', L]:
+                bad.append((L, name, d, o[:3]))
+            await pg.close()
+    check('27 limbi UI × popup/opțiuni/studio la 320 px: fără depășire orizontală, fără text tăiat, dir/lang corecte (rtl doar idiș)', not bad, bad[:6])
+    check('27 limbi UI: fără erori JS/consolă', not errs, errs[:4])
+    await sw.evaluate("()=>chrome.storage.local.set({settings:{ui:'ro',disabledSites:['example.com'],disabledRules:['X_RULE'],userRules:[{id:'U1',pattern:'teh',flags:'giu',replacement:'the',message:'m',lang:'all'}]}})")
+
+    # 2. contrast WCAG AA în mod luminos și închis (popup/opțiuni/studio cu conținut real)
+    low = []
+    for scheme in ('light', 'dark'):
+        for name in ('popup', 'options', 'studio'):
+            pg = await ctx.new_page(); await pg.emulate_media(color_scheme=scheme)
+            await pg.goto(f'{base}/{name}.html'); await pg.wait_for_timeout(500)
+            if name == 'studio':
+                await pg.fill('#txt', 'Mama si copiii merg la scoala. i have a apple'); await pg.wait_for_timeout(1500)
+            for r in await pg.evaluate(CONTRAST_JS):
+                c = contrast(r['fg'], r['bg']); need = 3 if (r['size'] >= 24 or (r['size'] >= 18.66 and int(r['w']) >= 700)) else 4.5
+                if c < need:
+                    low.append((scheme, name, round(c, 2), r['tag'], r['txt']))
+            await pg.close()
+    check('contrast WCAG AA (≥4.5:1) pe popup/opțiuni/studio, luminos + închis (butoanele „✕” în mod închis aveau 2,15:1)', not low, low[:5])
+
+    # 3. popup: eticheta „site” ascunsă când nu există gazdă (atributul hidden nu era respectat: label{display:flex} îl anula)
+    async def popup_with(init, w=300):
+        pg = await ctx.new_page()
+        errs_ = []
+        pg.on('pageerror', lambda e: errs_.append(str(e)))
+        await pg.add_init_script(init)
+        await pg.set_viewport_size({'width': w, 'height': 600})
+        await pg.goto(f'{base}/popup.html'); await pg.wait_for_timeout(1600)
+        return pg, errs_
+    pg, e_ = await popup_with("chrome.tabs.query=async()=>[{id:1,url:'about:blank'}]")
+    vis = await pg.evaluate("()=>{const l=document.getElementById('site').closest('label');return getComputedStyle(l).display}")
+    check('popup fără gazdă (about:blank): comutatorul „pe acest site” nu rămâne vizibil, fără etichetă', vis == 'none', vis)
+    await pg.close()
+    longhost = 'a' * 60 + '.' + 'b' * 60 + '.' + 'c' * 60 + '.example.com'
+    pg, e_ = await popup_with(f"chrome.tabs.query=async()=>[{{id:1,url:'https://{longhost}/x'}}]")
+    o = await pg.evaluate(UI_JS_OVER)
+    check('popup cu nume de gazdă de 200 de caractere: fără depășire orizontală', not o, o)
+    await pg.close()
+    pg, e_ = await popup_with("chrome.runtime.sendMessage=async()=>{throw new Error('Could not establish connection. Receiving end does not exist.')}")
+    st = await pg.inner_text('#status')
+    check('popup cu fundalul indisponibil: mesaj de conexiune (nu pagină goală), butoanele Studio/Setări rămân', st.strip() != '' and await pg.locator('#studio').inner_text() != '' and await pg.locator('#opts').inner_text() != '' and not e_, (st, e_))
+    await pg.close()
+
+    # 4. studio: rezultat învechit nu se aplică; Ctrl+Z; direcție text; plafon de elemente; copiere
+    pg = await ctx.new_page(); errs_ = []
+    pg.on('pageerror', lambda e: errs_.append(str(e)))
+    # întârzie răspunsul la fixAll cu 900 ms ca să putem modifica textul în acest interval
+    await pg.add_init_script("""(()=>{const o=chrome.runtime.sendMessage.bind(chrome.runtime);chrome.runtime.sendMessage=async(m)=>{const r=await o(m);if(m&&m.t==='fixAll')await new Promise(x=>setTimeout(x,900));return r}})()""")
+    await pg.goto(f'{base}/studio.html'); await pg.wait_for_timeout(600)
+    await pg.select_option('#lang', 'ro')
+    await pg.fill('#txt', 'Mama si copiii merg la scoala.'); await pg.wait_for_timeout(900)
+    await pg.click('#fix')
+    await pg.fill('#txt', 'ALT TEXT SCRIS DE UTILIZATOR PESTE LUNGIME MAI MARE DECAT CEL VERIFICAT, scoala'); await pg.wait_for_timeout(1800)
+    v = await pg.input_value('#txt')
+    check('studio: „Corectează tot” nu aplică poziții vechi peste un text modificat între timp', v == 'ALT TEXT SCRIS DE UTILIZATOR PESTE LUNGIME MAI MARE DECAT CEL VERIFICAT, scoala', v)
+    await pg.fill('#txt', 'Mama si copiii merg la scoala.'); await pg.wait_for_timeout(900)
+    await pg.click('#fix'); await pg.wait_for_timeout(1800)
+    fixed = await pg.input_value('#txt')
+    await pg.focus('#txt'); await pg.keyboard.press('Control+z'); await pg.wait_for_timeout(300)
+    undone = await pg.input_value('#txt')
+    check('studio: corecția în bloc se poate anula cu Ctrl+Z (insertText, nu înlocuirea valorii)', fixed != 'Mama si copiii merg la scoala.' and undone == 'Mama si copiii merg la scoala.', (fixed, undone))
+    check('studio: textarea și contextul problemelor au dir=auto (idiș/arabă/ebraică în interfață LTR și invers); lista nu e aria-live', await pg.evaluate("()=>document.getElementById('txt').dir==='auto'&&!document.getElementById('issues').hasAttribute('aria-live')"))
+    await pg.fill('#txt', 'שלום עולם scoala ' + 'la scoala ' * 600); await pg.wait_for_timeout(2500)
+    n_li = await pg.evaluate("document.querySelectorAll('#issues li').length")
+    ctxdir = await pg.evaluate("(()=>{const p=document.querySelector('#issues li div:not(.muted):not(.sug)');return p&&p.dir})()")
+    check('studio: 600+ probleme ⇒ cel mult 200 de elemente în listă; contextul are dir=auto', 0 < n_li <= 200 and ctxdir == 'auto', (n_li, ctxdir))
+    await pg.click('#copy'); await pg.wait_for_timeout(300)
+    check('studio: butonul de copiere confirmă (regiune role=status) și nu aruncă erori', (await pg.inner_text('#flash')).strip() != '' and not errs_, (await pg.inner_text('#flash'), errs_))
+    await pg.close()
+    pg = await ctx.new_page(); errs_ = []
+    pg.on('pageerror', lambda e: errs_.append(str(e)))
+    await pg.add_init_script("chrome.runtime.sendMessage=async()=>{throw new Error('Could not establish connection. Receiving end does not exist.')}")
+    await pg.goto(f'{base}/studio.html'); await pg.wait_for_timeout(1500)
+    await pg.fill('#txt', 'text'); await pg.click('#fix'); await pg.wait_for_timeout(1500)
+    check('studio cu fundalul indisponibil: pagina rămâne utilizabilă, fără excepții', await pg.input_value('#txt') == 'text' and not errs_, errs_)
+    await pg.close()
+
+
+# =====================================================================================================================
+SECTIONS = {'legacy': sec_legacy, 'kbd': sec_kbd, 'ime': sec_ime, 'geom': sec_geom, 'theme': sec_theme, 'sw': sec_sw, 'leak': sec_leak, 'privacy': sec_privacy, 'names': sec_names, 'rules': sec_rules, 'hostile': sec_hostile, 'editors': sec_editors, 'ui': sec_ui}
 
 
 async def launch(env, tag):

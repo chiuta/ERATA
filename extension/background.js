@@ -43,6 +43,48 @@ const ready = (async () => {
 })();
 
 const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+const CATEGORY_KEYS = ['spelling', 'grammar', 'punctuation', 'typography', 'style'];
+const LANG_RE = /^(?:auto|[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})?)$/;
+/** Cod de limbă acceptat (nimic altceva nu ajunge în motor sau în promptul LLM-ului local). */
+export const cleanLang = (l) => (typeof l === 'string' && LANG_RE.test(l) ? l : undefined);
+
+/**
+ * Punctul final LLM: doar http://127.0.0.1 sau http://localhost (orice port/cale), fără credențiale în URL.
+ * https/ftp/ws etc. sunt respinse (permisiunea opțională este cerută doar pentru http://127.0.0.1/* și http://localhost/*).
+ * @returns {URL} sau aruncă
+ */
+export function localEndpoint(str) {
+  const u = new URL(str);
+  if (u.protocol !== 'http:') throw new Error('local-only');
+  if (!['127.0.0.1', 'localhost'].includes(u.hostname)) throw new Error('local-only');
+  if (u.username || u.password) throw new Error('local-only');
+  return u;
+}
+
+/**
+ * Plafon suplimentar anti-ReDoS peste `isSafePattern` din motor: tiparele cu 3+ repetări variabile (`*`, `+`, `{n,}`, `{n,m}`
+ * cu m-n ≥ 2), precum `[a-z]*[a-z]*[a-z]*c` sau `a{0,99}a{0,99}a{0,99}b`, trec de analiza din motor, dar sunt polinomiale de
+ * grad ≥ 4 și blochează fundalul extensiei pe o fereastră de 1500 de caractere.
+ */
+export function variableRepeats(pattern) {
+  let n = 0;
+  for (let i = 0; i < pattern.length; i++) {
+    const c = pattern[i];
+    if (c === '\\') i++;
+    else if (c === '[') {
+      for (i++; i < pattern.length && pattern[i] !== ']'; i++) if (pattern[i] === '\\') i++;
+    } else if (c === '*' || c === '+') n++;
+    else if (c === '{') {
+      const m = /^\{(\d+)(?:(,)(\d*))?\}/.exec(pattern.slice(i, i + 24));
+      if (m) {
+        if (m[2] && (m[3] === '' || +m[3] - +m[1] >= 2)) n++;
+        i += m[0].length - 1;
+      }
+    }
+  }
+  return n;
+}
+export const MAX_VARIABLE_REPEATS = 2;
 const strArr = (x, max = 5000) => (Array.isArray(x) ? x.filter((v) => typeof v === 'string' && v.length < 200).slice(0, max) : null);
 /** Acceptă doar câmpuri cu tipul corect; restul revin la valorile implicite. */
 function sanitize(raw) {
@@ -57,7 +99,7 @@ function sanitize(raw) {
   }
   if (isObj(o.categories)) {
     out.categories = {};
-    for (const [k, v] of Object.entries(o.categories)) if (typeof v === 'boolean') out.categories[k] = v;
+    for (const k of CATEGORY_KEYS) if (typeof o.categories[k] === 'boolean') out.categories[k] = o.categories[k]; // doar cheile cunoscute (nu „__proto__” etc.)
   }
   if (Array.isArray(o.userRules)) {
     const uiL = out.ui || guessUiLang(); // mesajul implicit al regulilor proprii în limba interfeței
@@ -65,6 +107,8 @@ function sanitize(raw) {
       .filter((r) => isObj(r) && isSafePattern(r.pattern)) // aceeași validare anti-ReDoS ca în motor (nu o variantă mai slabă)
       .slice(0, 200)
       .map((r) => ({
+        // regulile peste plafonul anti-ReDoS se păstrează (utilizatorul nu pierde date), dar rămân oprite
+        ...(r.enabled === false || variableRepeats(r.pattern) > MAX_VARIABLE_REPEATS ? { enabled: false } : {}),
         id: String(r.id || 'USER_RULE').slice(0, 40),
         pattern: r.pattern,
         flags: typeof r.flags === 'string' ? [...new Set(r.flags.replace(/[^ims]/g, ''))].join('') + 'u' : 'iu',
@@ -77,7 +121,12 @@ function sanitize(raw) {
   if (isObj(o.llm)) {
     out.llm = {};
     if (typeof o.llm.enabled === 'boolean') out.llm.enabled = o.llm.enabled;
-    if (typeof o.llm.endpoint === 'string' && o.llm.endpoint.length < 300) out.llm.endpoint = o.llm.endpoint;
+    if (typeof o.llm.endpoint === 'string' && o.llm.endpoint.length < 300) {
+      try {
+        localEndpoint(o.llm.endpoint); // un punct final care nu e local nu se păstrează nici măcar dezactivat
+        out.llm.endpoint = o.llm.endpoint;
+      } catch {}
+    }
     if (typeof o.llm.model === 'string' && o.llm.model.length < 100) out.llm.model = o.llm.model;
   }
   return out;
@@ -177,29 +226,39 @@ async function refreshCustomLangs() {
 }
 
 // ---------- LLM local (opțional) ----------
+const LLM_TEXT_MAX = 5000; // se trimite o propoziție, nu un document
+const LLM_REPLY_MAX = 200_000; // octeți acceptați în răspuns
 async function rewrite(text, lang) {
   const cfg = settings.llm;
   if (!cfg.enabled || !cfg.endpoint) throw new Error('llm-disabled');
-  const u = new URL(cfg.endpoint);
-  if (!['127.0.0.1', 'localhost'].includes(u.hostname)) throw new Error('local-only');
+  if (typeof text !== 'string' || !text || text.length > LLM_TEXT_MAX) throw new Error('bad-text');
+  const u = localEndpoint(cfg.endpoint);
   const origin = `${u.protocol}//${u.hostname}/*`;
   const has = await api.permissions.contains({ origins: [origin] });
   if (!has) throw new Error('permission');
-  const r = await fetch(cfg.endpoint, {
+  const code = cleanLang(lang);
+  const r = await fetch(u.href, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
+    redirect: 'error', // o redirecționare spre alt gazdă nu este urmată
+    credentials: 'omit',
+    cache: 'no-store',
+    referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(60000),
     body: JSON.stringify({
       model: cfg.model || undefined,
       temperature: 0.3,
       messages: [
-        { role: 'system', content: `Rewrite the user's text in ${lang || 'the same language'}: fix errors, keep meaning, tone and language. Reply with the rewritten text only.` },
+        { role: 'system', content: `Rewrite the user's text in ${code && code !== 'auto' ? code : 'the same language'}: fix errors, keep meaning, tone and language. Reply with the rewritten text only.` },
         { role: 'user', content: text },
       ],
     }),
   });
   if (!r.ok) throw new Error('http ' + r.status);
-  const j = await r.json();
-  return j.choices?.[0]?.message?.content?.trim() || '';
+  const raw = await r.text();
+  if (raw.length > LLM_REPLY_MAX) throw new Error('reply-too-large');
+  const c = JSON.parse(raw)?.choices?.[0]?.message?.content;
+  return typeof c === 'string' ? c.trim().slice(0, LLM_TEXT_MAX * 4) : '';
 }
 
 // ---------- mesaje ----------
@@ -215,42 +274,45 @@ function clip(text) {
   return text.slice(0, hi >= 0xd800 && hi <= 0xdbff ? 79999 : 80000);
 }
 
-const handlers = {
+const MAX_PERSONAL = 5000;
+const goodStr = (x, max) => typeof x === 'string' && x.length <= max;
+
+/** Handlere accesibile din scripturile de conținut (care rulează în pagini nesigure). */
+const contentHandlers = {
   async getSettings() {
     // fiecare limbă cu starea ei: status = 'bundled' | 'imported' | 'none'; quality = 'full' | 'wordlist' | null
     return { settings, languages: engine.languages(), dictMeta };
   },
-  async setSettings({ patch }) {
-    settings = merge(settings, patch);
-    // câmpurile eliminate de sanitizare nu trebuie salvate corupte
-    await api.storage.local.set({ settings });
-    return { ok: true };
-  },
   async check({ text, lang }) {
-    return engine.check(clip(text), engineOpts(lang ? { lang } : {}));
+    return engine.check(clip(text), engineOpts(cleanLang(lang) ? { lang: cleanLang(lang) } : {}));
   },
   async suggest({ word, lang, context }) {
-    return engine.suggest(word, engineOpts({ lang: lang || settings.lang, context }));
-  },
-  async fixAll({ text, lang }) {
-    return engine.fixAll(text, engineOpts(lang ? { lang } : {}));
-  },
-  async restore({ text, lang }) {
-    return engine.restoreDiacritics(text, engineOpts(lang ? { lang } : {}));
+    if (!goodStr(word, 200)) return { lang: settings.lang, suggestions: [] };
+    return engine.suggest(word, engineOpts({ lang: cleanLang(lang) || settings.lang, context: goodStr(context, 20000) ? context : undefined }));
   },
   async addWord({ word }) {
-    const w = word.trim();
-    if (w && !settings.personal.includes(w)) settings.personal = [...settings.personal, w];
+    const w = goodStr(word, 200) ? word.trim() : '';
+    if (!w || w.length >= 200) throw new Error('bad-word');
+    if (!settings.personal.includes(w)) {
+      if (settings.personal.length >= MAX_PERSONAL) throw new Error('limit');
+      settings.personal = [...settings.personal, w];
+    }
     await api.storage.local.set({ settings });
     return { ok: true };
   },
   async disableRule({ id }) {
-    if (!settings.disabledRules.includes(id)) settings.disabledRules = [...settings.disabledRules, id];
+    if (!goodStr(id, 80) || !id) throw new Error('bad-id');
+    if (!settings.disabledRules.includes(id)) {
+      if (settings.disabledRules.length >= MAX_PERSONAL) throw new Error('limit');
+      settings.disabledRules = [...settings.disabledRules, id];
+    }
     await api.storage.local.set({ settings });
     return { ok: true };
   },
   async toggleSite({ host }) {
+    if (!goodStr(host, 199)) throw new Error('bad-host');
     const set = new Set(settings.disabledSites);
+    if (!set.has(host) && set.size >= MAX_PERSONAL) throw new Error('limit');
     set.has(host) ? set.delete(host) : set.add(host);
     settings.disabledSites = [...set];
     await api.storage.local.set({ settings });
@@ -258,6 +320,25 @@ const handlers = {
   },
   async openOptions() {
     await api.runtime.openOptionsPage();
+    return { ok: true };
+  },
+  async rewrite({ text, lang }) {
+    return { text: await rewrite(text, lang) };
+  },
+  async fixAll({ text, lang }) {
+    return engine.fixAll(text, engineOpts(cleanLang(lang) ? { lang: cleanLang(lang) } : {}));
+  },
+  async restore({ text, lang }) {
+    return engine.restoreDiacritics(text, engineOpts(cleanLang(lang) ? { lang: cleanLang(lang) } : {}));
+  },
+};
+
+/** Handlere doar pentru paginile extensiei (fereastra pop-up, setări, Studio): un script de conținut compromis nu le poate chema. */
+const extensionHandlers = {
+  async setSettings({ patch }) {
+    settings = merge(settings, patch);
+    // câmpurile eliminate de sanitizare nu trebuie salvate corupte
+    await api.storage.local.set({ settings });
     return { ok: true };
   },
   async reloadDicts() {
@@ -273,13 +354,26 @@ const handlers = {
     engine.unload(typeof lang === 'string' ? lang : undefined);
     return { loaded: engine.loadedDicts() };
   },
-  async rewrite({ text, lang }) {
-    return { text: await rewrite(text, lang) };
-  },
 };
 
+/** Mesajul vine dintr-o pagină a extensiei (nu dintr-un script de conținut, nici de la altă extensie)? */
+export function isExtensionPage(sender) {
+  if (!sender || (sender.id && sender.id !== api.runtime.id)) return false; // altă extensie ⇒ respins
+  const base = api.runtime.getURL('');
+  return typeof sender.url === 'string' ? sender.url.startsWith(base) : !sender.tab;
+}
+
+/** Alege handlerul pentru un mesaj, sau null (tip necunoscut / drepturi insuficiente). Căutarea e doar pe chei proprii. */
+export function pickHandler(msg, sender) {
+  const t = isObj(msg) && typeof msg.t === 'string' ? msg.t : null;
+  if (!t) return null;
+  if (Object.hasOwn(contentHandlers, t)) return contentHandlers[t];
+  if (Object.hasOwn(extensionHandlers, t)) return isExtensionPage(sender) ? extensionHandlers[t] : null;
+  return null;
+}
+
 api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  const h = handlers[msg?.t];
+  const h = pickHandler(msg, sender);
   if (!h) return false;
   ready
     .then(() => h(msg))

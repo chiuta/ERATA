@@ -14,8 +14,8 @@ const PT_VARIANTS = [
 ];
 
 export const ptPack = {
-  abbr: L('sr sra srta dr dra etc pág av ex art tel lda ltda'),
-  repeatOk: L('que já muito'),
+  abbr: L('sr sra srta dr dra etc pág págs av ex art tel lda ltda cap caps eng exmo exma cia vol vols ibid op cit univ prof profª'),
+  repeatOk: L('que já muito devagar sim não pois bem longe perto depressa pouco tudo ah'),
   altSpell(w, spell) {
     for (const f of PT_VARIANTS) {
       const v = f(w);
@@ -42,6 +42,11 @@ export const ptRules = [
       if (!LOWER.has(lower) || w.text === lower || w.text === w.text.toUpperCase()) continue;
       const before = textBefore(ctx.text, w.start);
       if (!before || /[.!?:«“"—–\-(\[]$/u.test(before)) continue;
+      // feriados e eventos com nome próprio: «25 de Abril», «1.º de Maio», «10 de Junho», «5 de Outubro», «1 de Dezembro», «Maio de 68»
+      const hd = /(\d{1,2})\.?[ºo]?\s+de\s*$/iu.exec(before);
+      if (hd && { abril: '25', maio: '1', junho: '10', outubro: '5', dezembro: '1', novembro: '1', agosto: '15' }[lower] === hd[1]) continue;
+      if (/^ de \d{2}(?!\d)/u.test(ctx.text.slice(w.end, w.end + 7))) continue;
+      if (/^[ \u00a0]\p{Lu}\p{Ll}/u.test(ctx.text.slice(w.end, w.end + 3))) continue; // «Abril Despedaçado», «Domingo Monteiro»
       ctx.add({ offset: w.start, length: w.text.length, rep: [lower], msg: M('Meses e dias escrevem-se com minúscula', 'Months and weekdays are lowercase'), autofix: true });
     }
   }),

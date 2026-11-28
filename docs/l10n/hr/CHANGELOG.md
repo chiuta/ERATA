@@ -2,12 +2,21 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · **Hrvatski** · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Verzija: 0.5.0 · Posljednje ažuriranje: 28. studenoga 2026.
+Verzija: 0.5.1 · Posljednje ažuriranje: 28. studenoga 2026.
+
+## 0.5.1 — 2026-11-28
+### Promijenjeno
+- **Sigurnosna revizija.** Razmjena poruka između skripte stranice i pozadinske skripte je ograničena; politika sigurnosti sadržaja zaključava stranice proširenja (bez udaljenih skripti, okvira i podataka); neobvezno preoblikovanje lokalnim modelom prihvaća samo obične http adrese `localhost` / `127.0.0.1`, bez vjerodajnica, i odbija preusmjeravanja; izgradnja je ponovljiva i ne uspijeva pri svakom drugom mrežnom pozivu, evalu ili umetanju HTML-a; `LICENSE` i `NOTICE` nalaze se u paketu; CI akcije vezane su uz SHA-ove commitova.
+- **Licencije rječnika.** Za svaki rječnik isporučuju se obavijesti o licenciji; bugarski se sada distribuira pod GPL-2.0 (fiksirana revizija izvora sadrži samo taj tekst; trostruku licenciju potvrđuju samo metapodaci npm-a) i ulazi u popis „samo GPL“; za hrvatski README bilježi da verzija LGPL-a u izvoru nije navedena.
+
+### Ispravljeno
+- **Dokumentacija, prijevodi i web-stranica:** naredba za instalaciju u Safari (`dist/safari`), zastarjele ili neprovjerene tvrdnje u usporedbama, veličine i verzije, redak sa zahtjevima, ispravci miješanih pisama i terminologije u sučelju i README-ima, tekst o privatnosti u skladu sa stvarnim dozvolama, meta oznake stranice, raspored zdesna nalijevo i prelijevanje na malim zaslonima.
+- Razni ispravci iz revizija jezgre i proširenja.
 
 ## 0.5.0 — 2026-11-28
 ### Dodano
 - **27 jezika**: esperanto i latinski pridružuju se 25 jezika iz verzije 0.4.0 (sučelje, README, prezentacijska stranica, paketi pravila, rječnici). Njihovi prijevodi su strojni i još ih nisu pregledali izvorni govornici (najniža pouzdanost: latinski, te rue, rmy, crh, yi; umjerena: hy, sq).
-- **Ugrađeni Hunspell rječnici za svih 27 jezika** (30 datoteka rječnika: en-GB, pt-PT i srpski latinicom su varijante). Prije su bili ugrađeni samo ro, en, fr, es i pt. Svaki rječnik zadržava vlastitu licenciju, navedenu zajedno s verzijom, datumom izvornika i SHA-256 u `dict/LICENSES.md` i `dict/meta.json`; nekoliko ih je samo pod GPL-om (de, it, cs, mk, eo, la, sq, yi, crh) i isporučuje se pod GPL-om, a ne MIT-om.
+- **Ugrađeni Hunspell rječnici za svih 27 jezika** (30 datoteka rječnika: en-GB, pt-PT i srpski latinicom su varijante). Prije su bili ugrađeni samo ro, en, fr, es i pt. Svaki rječnik zadržava vlastitu licenciju, navedenu zajedno s verzijom, datumom izvornika i SHA-256 u `dict/LICENSES.md` i `dict/meta.json`; nekoliko ih je samo pod GPL-om (de, it, cs, bg, mk, eo, la, sq, yi, crh) i isporučuje se pod GPL-om, a ne MIT-om.
 - **Djelomični popisi riječi** koje je projekt izradio iz slobodnih izvora za krimskotatarski, rusinski i romski (pokrivenost oko 92–94 % tekstova iz iste domene, 44–67 % tehničkih tekstova). Provjera pravopisa s njima je **zadano isključena**; opcija je uključuje i prikazuje samo diskretne savjete.
 - Vlastiti paketi pravila za svih 27 jezika (oko 270 jezično specifičnih objekata pravila plus 12 zajedničkih i 2 stilske provjere); njemački i talijanski paket narasli su s nekoliko pravila na 13 i 11. Registar se generira naredbom `npm run rules`.
 - **Uvoz rječnika iz ZIP-a** (`.zip`, `.oxt`, `.xpi`) koji sadrži točno jedan `.aff` i jedan `.dic`, uz par datoteka; čita ga minimalni ugrađeni ZIP čitač, ništa se ne zapisuje na disk.

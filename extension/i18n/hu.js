@@ -56,7 +56,7 @@ export default {
  "export": "Exportálás",
  "import": "Importálás",
  "llm_title": "Átfogalmazás helyi modellel (opcionális)",
- "llm_note": "Alapból ki van kapcsolva. A szöveg csak az alábbi címre kerül elküldésre, lehetőleg localhost.",
+ "llm_note": "Alapból ki van kapcsolva. A szöveg csak az alábbi címre kerül elküldésre, amelynek ezen az eszközön kell lennie (localhost vagy 127.0.0.1).",
  "llm_endpoint": "Cím (OpenAI-kompatibilis)",
  "llm_model": "Modell",
  "remove": "Törlés",
