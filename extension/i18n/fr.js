@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "règles et typographie uniquement",
  "dict_state_wordlist_short": "liste de mots partielle",
  "dict_state_wordlist_off": "liste de mots partielle : orthographe désactivée par défaut",
- "shortcuts": "Raccourcis clavier"
+ "shortcuts": "Raccourcis clavier",
+ "personal_export": "Exporter les mots (.txt)",
+ "personal_import": "Importer des mots (.txt)",
+ "personal_imported": "{n} nouveaux mots ajoutés",
+ "sample_text": "Essayer un texte d’exemple"
 };

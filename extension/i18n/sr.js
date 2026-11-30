@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "само правила и типографија",
  "dict_state_wordlist_short": "делимичан списак речи",
  "dict_state_wordlist_off": "делимичан списак речи: правопис је подразумевано искључен",
- "shortcuts": "Пречице на тастатури"
+ "shortcuts": "Пречице на тастатури",
+ "personal_export": "Извези речи (.txt)",
+ "personal_import": "Увези речи (.txt)",
+ "personal_imported": "Додато нових речи: {n}",
+ "sample_text": "Пробај пример текста"
 };

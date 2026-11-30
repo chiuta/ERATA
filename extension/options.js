@@ -1,6 +1,7 @@
 import { t, UI_LANGS, UI_MACHINE, guessUiLang, uiDir } from './ui-strings.js';
 import { Hunspell, decodeBytes } from '../src/core/hunspell.js';
 import { analyzePattern } from '../src/core/userrules.js';
+import { formatPersonal, parsePersonal } from '../src/core/personal.js';
 
 const api = globalThis.browser ?? globalThis.chrome;
 // service worker-ul poate fi adormit/repornit: erorile de conexiune se reîncearcă (mesajele sunt idempotente: setări, dicționare)
@@ -134,7 +135,32 @@ function render(focusId) {
     persT = setTimeout(savePers, 500);
   });
   persFlush = () => persT && savePers(); // render() rulează de mai multe ori: ascultătorii globali sunt legați o singură dată (mai jos)
-  root.append(h('h2', {}, t(ui, 'personal')), pers);
+  // export / import ca fișier .txt (un cuvânt pe linie); importul se îmbină cu lista existentă
+  const persFile = h('input', { type: 'file', accept: '.txt,text/plain', hidden: true });
+  persFile.setAttribute('aria-label', t(ui, 'personal_import'));
+  persFile.addEventListener('change', async () => {
+    try {
+      const f = persFile.files[0];
+      if (!f || f.size > 1024 * 1024) throw new Error('size');
+      const text = await f.text();
+      if (!text.trim()) throw new Error('empty');
+      // lista curentă = ce se vede în câmp (inclusiv un cuvânt tastat și nesalvat încă)
+      const r = parsePersonal(text, parsePersonal(pers.value).list);
+      if (r.added) {
+        if (await save({ personal: r.list })) { pers.value = r.list.join('\n'); flash(t(ui, 'personal_imported', { n: r.added })); }
+      } else flash(t(ui, 'personal_imported', { n: 0 }));
+    } catch {
+      flash(t(ui, 'import_invalid'), true);
+    }
+    persFile.value = '';
+  });
+  root.append(
+    h('h2', {}, t(ui, 'personal')), pers,
+    h('div', { class: 'row' },
+      h('button', { onclick: () => download('erata-personal-dictionary.txt', formatPersonal(S.personal), 'text/plain') }, t(ui, 'personal_export')),
+      h('button', { onclick: () => persFile.click() }, t(ui, 'personal_import')),
+      persFile)
+  );
 
   // Reguli dezactivate
   const dis = h('div', { class: 'row', 'data-list': 'rules' });
@@ -204,8 +230,8 @@ function render(focusId) {
   if (focusId) document.getElementById(focusId)?.focus();
 }
 
-function download(name, text) {
-  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name });
+function download(name, text, mime = 'application/json') {
+  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: mime })), download: name });
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

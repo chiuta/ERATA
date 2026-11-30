@@ -1,4 +1,5 @@
 import { t, guessUiLang, uiDir, UI_LANGS } from './ui-strings.js';
+import { SAMPLES, sampleLang } from '../src/core/samples.js';
 
 const api = globalThis.browser ?? globalThis.chrome;
 // service worker-ul poate fi adormit: erorile de conexiune se reîncearcă (toate mesajele Studio sunt idempotente)
@@ -138,6 +139,7 @@ const schedule = (d = 350) => {
   $('lang').setAttribute('aria-label', t(ui, 'language'));
   $('copy').setAttribute('aria-label', t(ui, 'copy'));
   $('copy').title = t(ui, 'copy');
+  $('sample').textContent = t(ui, 'sample_text');
   $('fix').textContent = t(ui, 'fix_all');
   $('restore').textContent = t(ui, 'restore');
   const LANG_NOTE = { get none() { return t(ui, 'dict_state_none_short'); }, get wordlist() { return t(ui, 'dict_state_wordlist_short'); } };
@@ -166,6 +168,14 @@ const schedule = (d = 350) => {
       schedule(0);
     }
   };
+  // testul de 30 de secunde: pune în câmp un text de probă (sintetic, cu greșeli intenționate) și îl verifică pe loc
+  $('sample').addEventListener('click', () => {
+    const l = sampleLang($('lang').value, ui);
+    $('txt').value = SAMPLES[l];
+    if (Object.hasOwn(SAMPLES, $('lang').value) === false) $('lang').value = l;
+    $('txt').focus({ preventScroll: true });
+    schedule(0);
+  });
   $('fix').addEventListener('click', bulk('fixAll'));
   $('restore').addEventListener('click', bulk('restore'));
   let copyT = 0;

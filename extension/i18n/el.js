@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "μόνο κανόνες και τυπογραφία",
  "dict_state_wordlist_short": "μερική λίστα λέξεων",
  "dict_state_wordlist_off": "μερική λίστα λέξεων: η ορθογραφία είναι απενεργοποιημένη από προεπιλογή",
- "shortcuts": "Συντομεύσεις πληκτρολογίου"
+ "shortcuts": "Συντομεύσεις πληκτρολογίου",
+ "personal_export": "Εξαγωγή λέξεων (.txt)",
+ "personal_import": "Εισαγωγή λέξεων (.txt)",
+ "personal_imported": "Προστέθηκαν {n} νέες λέξεις",
+ "sample_text": "Δοκιμάστε ένα δείγμα κειμένου"
 };

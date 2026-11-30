@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "faqat qaideler ve tipografiya",
  "dict_state_wordlist_short": "qısmiy söz cedveli",
  "dict_state_wordlist_off": "qısmiy söz cedveli: imlâ teşkerüvi kendiliginden qapalı",
- "shortcuts": "Klaviatura qısqa tuşları"
+ "shortcuts": "Klaviatura qısqa tuşları",
+ "personal_export": "Kelimelerni eksport et (.txt)",
+ "personal_import": "Kelimelerni import et (.txt)",
+ "personal_imported": "{n} yañı kelime ilâve etildi",
+ "sample_text": "Nümüne metnini sına"
 };

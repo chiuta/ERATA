@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "נאָר כּללים און טיפּאָגראַפֿיע",
  "dict_state_wordlist_short": "טײלװײַזע װערטערליסטע",
  "dict_state_wordlist_off": "טײלװײַזע װערטערליסטע: אָרטאָגראַפֿיע איז אױסגעשאַלטן לױט דער פֿאַרמעגונג",
- "shortcuts": "קלאַװיאַטור־קירצװעגן"
+ "shortcuts": "קלאַװיאַטור־קירצװעגן",
+ "personal_export": "עקספּאָרטירן װערטער (.txt)",
+ "personal_import": "אימפּאָרטירן װערטער (.txt)",
+ "personal_imported": "{n} נײַע װערטער צוגעגעבן",
+ "sample_text": "פּרובירן אַ מוסטער טעקסט"
 };

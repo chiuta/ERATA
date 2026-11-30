@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "tylko reguły i typografia",
  "dict_state_wordlist_short": "częściowa lista słów",
  "dict_state_wordlist_off": "częściowa lista słów: pisownia domyślnie wyłączona",
- "shortcuts": "Skróty klawiszowe"
+ "shortcuts": "Skróty klawiszowe",
+ "personal_export": "Eksportuj słowa (.txt)",
+ "personal_import": "Importuj słowa (.txt)",
+ "personal_imported": "Dodano nowych słów: {n}",
+ "sample_text": "Wypróbuj przykładowy tekst"
 };

@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "solo regole e tipografia",
  "dict_state_wordlist_short": "elenco di parole parziale",
  "dict_state_wordlist_off": "elenco di parole parziale: ortografia disattivata per impostazione predefinita",
- "shortcuts": "Scorciatoie da tastiera"
+ "shortcuts": "Scorciatoie da tastiera",
+ "personal_export": "Esporta le parole (.txt)",
+ "personal_import": "Importa parole (.txt)",
+ "personal_imported": "{n} nuove parole aggiunte",
+ "sample_text": "Prova un testo di esempio"
 };

@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "само правила и типография",
  "dict_state_wordlist_short": "частичен списък с думи",
  "dict_state_wordlist_off": "частичен списък с думи: правописът е изключен по подразбиране",
- "shortcuts": "Клавишни комбинации"
+ "shortcuts": "Клавишни комбинации",
+ "personal_export": "Експортиране на думи (.txt)",
+ "personal_import": "Импортиране на думи (.txt)",
+ "personal_imported": "Добавени нови думи: {n}",
+ "sample_text": "Опитайте примерен текст"
 };

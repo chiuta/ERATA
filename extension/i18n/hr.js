@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "samo pravila i tipografija",
  "dict_state_wordlist_short": "djelomičan popis riječi",
  "dict_state_wordlist_off": "djelomičan popis riječi: pravopis je prema zadanim postavkama isključen",
- "shortcuts": "Tipkovnički prečaci"
+ "shortcuts": "Tipkovnički prečaci",
+ "personal_export": "Izvezi riječi (.txt)",
+ "personal_import": "Uvezi riječi (.txt)",
+ "personal_imported": "Dodano novih riječi: {n}",
+ "sample_text": "Isprobaj primjer teksta"
 };

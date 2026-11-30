@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "pouze pravidla a typografie",
  "dict_state_wordlist_short": "částečný seznam slov",
  "dict_state_wordlist_off": "částečný seznam slov: pravopis je ve výchozím stavu vypnutý",
- "shortcuts": "Klávesové zkratky"
+ "shortcuts": "Klávesové zkratky",
+ "personal_export": "Exportovat slova (.txt)",
+ "personal_import": "Importovat slova (.txt)",
+ "personal_imported": "Přidáno nových slov: {n}",
+ "sample_text": "Vyzkoušet ukázkový text"
 };

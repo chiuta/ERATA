@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "само правила и типографија",
  "dict_state_wordlist_short": "делумен список на зборови",
  "dict_state_wordlist_off": "делумен список на зборови: правописот е стандардно исклучен",
- "shortcuts": "Кратенки на тастатурата"
+ "shortcuts": "Кратенки на тастатурата",
+ "personal_export": "Извези зборови (.txt)",
+ "personal_import": "Увези зборови (.txt)",
+ "personal_imported": "Додадени нови зборови: {n}",
+ "sample_text": "Пробај пример-текст"
 };

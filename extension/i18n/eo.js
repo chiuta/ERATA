@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "nur reguloj kaj tipografio",
  "dict_state_wordlist_short": "parta vortlisto",
  "dict_state_wordlist_off": "parta vortlisto: literumo malŝaltita defaŭlte",
- "shortcuts": "Klavkombinoj"
+ "shortcuts": "Klavkombinoj",
+ "personal_export": "Eksporti vortojn (.txt)",
+ "personal_import": "Importi vortojn (.txt)",
+ "personal_imported": "{n} novaj vortoj aldonitaj",
+ "sample_text": "Provu ekzemplan tekston"
 };

@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "nur Regeln und Typografie",
  "dict_state_wordlist_short": "unvollständige Wortliste",
  "dict_state_wordlist_off": "unvollständige Wortliste: Rechtschreibprüfung standardmäßig aus",
- "shortcuts": "Tastenkürzel"
+ "shortcuts": "Tastenkürzel",
+ "personal_export": "Wörter exportieren (.txt)",
+ "personal_import": "Wörter importieren (.txt)",
+ "personal_imported": "{n} neue Wörter hinzugefügt",
+ "sample_text": "Beispieltext ausprobieren"
 };

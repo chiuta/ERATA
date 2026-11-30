@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "только правила и типографика",
  "dict_state_wordlist_short": "частичный список слов",
  "dict_state_wordlist_off": "частичный список слов: орфография по умолчанию отключена",
- "shortcuts": "Сочетания клавиш"
+ "shortcuts": "Сочетания клавиш",
+ "personal_export": "Экспорт слов (.txt)",
+ "personal_import": "Импорт слов (.txt)",
+ "personal_imported": "Добавлено новых слов: {n}",
+ "sample_text": "Попробовать пример текста"
 };

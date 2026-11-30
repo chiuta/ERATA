@@ -4,6 +4,13 @@
 
 Version: 0.5.1 · Last updated: 28 November 2026
 
+## Unreleased
+
+- **Personal dictionary export/import** (Options): save the words as a `.txt` file (one per line) and merge a `.txt` back in (duplicates, comments, control characters and over-long words skipped; 5000-word cap kept). `src/core/personal.js`, `test/personal.test.mjs`.
+- **30-second test** (Text studio): a button puts a short synthetic sample text with deliberate errors in the field (8 core languages) and checks it at once. `src/core/samples.js`; a test checks with the real engine that each sample has at least 3 flagged problems. Texts are written by us, not taken from real documents.
+- New UI strings in all 27 interface languages (the 19 non-core ones are machine-translated, unreviewed).
+- Not done: an accuracy table (no independent, documented set that we could measure).
+
 ## 0.5.1 — 2026-11-28
 ### Changed
 - **Security audit.** Messaging between the page script and the background script is restricted; a content security policy locks the extension pages (no remote script, frame or data); the optional local-model rewrite accepts only plain-http `localhost` / `127.0.0.1` addresses, without credentials, and refuses redirects; the build is reproducible and fails on any other network call, eval or HTML injection; `LICENSE` and `NOTICE` ship in the package; CI actions are pinned to commit SHAs.

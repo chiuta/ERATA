@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "лем правила і типоґрафія",
  "dict_state_wordlist_short": "частинный список слов",
  "dict_state_wordlist_off": "частинный список слов: правопис є попереду выпнутый",
- "shortcuts": "Клавішовы скороченя"
+ "shortcuts": "Клавішовы скороченя",
+ "personal_export": "Експорт слів (.txt)",
+ "personal_import": "Імпорт слів (.txt)",
+ "personal_imported": "Додано нових слів: {n}",
+ "sample_text": "Спробуйте приклад тексту"
 };

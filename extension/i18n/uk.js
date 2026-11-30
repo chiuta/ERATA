@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "лише правила й типографіка",
  "dict_state_wordlist_short": "частковий список слів",
  "dict_state_wordlist_off": "частковий список слів: правопис типово вимкнено",
- "shortcuts": "Комбінації клавіш"
+ "shortcuts": "Комбінації клавіш",
+ "personal_export": "Експорт слів (.txt)",
+ "personal_import": "Імпорт слів (.txt)",
+ "personal_imported": "Додано нових слів: {n}",
+ "sample_text": "Спробувати зразок тексту"
 };

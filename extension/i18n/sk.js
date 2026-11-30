@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "iba pravidlá a typografia",
  "dict_state_wordlist_short": "čiastočný zoznam slov",
  "dict_state_wordlist_off": "čiastočný zoznam slov: pravopis je predvolene vypnutý",
- "shortcuts": "Klávesové skratky"
+ "shortcuts": "Klávesové skratky",
+ "personal_export": "Exportovať slová (.txt)",
+ "personal_import": "Importovať slová (.txt)",
+ "personal_imported": "Pridaných nových slov: {n}",
+ "sample_text": "Vyskúšať ukážkový text"
 };

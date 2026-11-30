@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "միայն կանոններ և տպագրություն",
  "dict_state_wordlist_short": "մասնակի բառացանկ",
  "dict_state_wordlist_off": "մասնակի բառացանկ՝ ուղղագրությունը լռելյայն անջատված է",
- "shortcuts": "Ստեղնաշարի դյուրանցումներ"
+ "shortcuts": "Ստեղնաշարի դյուրանցումներ",
+ "personal_export": "Արտահանել բառերը (.txt)",
+ "personal_import": "Ներմուծել բառեր (.txt)",
+ "personal_imported": "Ավելացվել է {n} նոր բառ",
+ "sample_text": "Փորձել օրինակելի տեքստ"
 };

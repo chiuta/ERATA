@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "doar reguli și tipografie",
  "dict_state_wordlist_short": "listă parțială de cuvinte",
  "dict_state_wordlist_off": "listă parțială de cuvinte: ortografia este dezactivată implicit",
- "shortcuts": "Scurtături de tastatură"
+ "shortcuts": "Scurtături de tastatură",
+ "personal_export": "Exportă cuvintele (.txt)",
+ "personal_import": "Importă cuvinte (.txt)",
+ "personal_imported": "{n} cuvinte noi adăugate",
+ "sample_text": "Încearcă un text de probă"
 };

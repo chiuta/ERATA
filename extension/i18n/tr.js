@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "yalnızca kurallar ve tipografi",
  "dict_state_wordlist_short": "kısmi sözcük listesi",
  "dict_state_wordlist_off": "kısmi sözcük listesi: yazım denetimi varsayılan olarak kapalı",
- "shortcuts": "Klavye kısayolları"
+ "shortcuts": "Klavye kısayolları",
+ "personal_export": "Sözcükleri dışa aktar (.txt)",
+ "personal_import": "Sözcükleri içe aktar (.txt)",
+ "personal_imported": "{n} yeni sözcük eklendi",
+ "sample_text": "Örnek metni dene"
 };

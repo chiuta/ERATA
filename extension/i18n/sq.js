@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "vetëm rregulla dhe tipografi",
  "dict_state_wordlist_short": "listë e pjesshme fjalësh",
  "dict_state_wordlist_off": "listë e pjesshme fjalësh: drejtshkrimi është i çaktivizuar si parazgjedhje",
- "shortcuts": "Shkurtore tastiere"
+ "shortcuts": "Shkurtore tastiere",
+ "personal_export": "Eksporto fjalët (.txt)",
+ "personal_import": "Importo fjalë (.txt)",
+ "personal_imported": "U shtuan {n} fjalë të reja",
+ "sample_text": "Provo një tekst shembull"
 };

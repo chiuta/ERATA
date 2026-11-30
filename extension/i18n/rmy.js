@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "faqat pravila taj tipografija",
  "dict_state_wordlist_short": "kotorutni lista lavenqiri",
  "dict_state_wordlist_off": "kotorutni lista lavenqiri: o pravopis si phanglo anglal",
- "shortcuts": "Skurtaturi e tastaturako"
+ "shortcuts": "Skurtaturi e tastaturako",
+ "personal_export": "Export lavenge (.txt)",
+ "personal_import": "Import lavenge (.txt)",
+ "personal_imported": "Thode {n} nevo lava",
+ "sample_text": "Probin mostra teksto"
 };

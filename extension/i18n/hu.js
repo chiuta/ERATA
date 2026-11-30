@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "csak szabályok és tipográfia",
  "dict_state_wordlist_short": "részleges szólista",
  "dict_state_wordlist_off": "részleges szólista: a helyesírás-ellenőrzés alapból ki van kapcsolva",
- "shortcuts": "Billentyűparancsok"
+ "shortcuts": "Billentyűparancsok",
+ "personal_export": "Szavak exportálása (.txt)",
+ "personal_import": "Szavak importálása (.txt)",
+ "personal_imported": "{n} új szó hozzáadva",
+ "sample_text": "Mintaszöveg kipróbálása"
 };

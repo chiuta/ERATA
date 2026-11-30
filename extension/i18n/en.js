@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "rules and typography only",
  "dict_state_wordlist_short": "partial word list",
  "dict_state_wordlist_off": "partial word list: spelling off by default",
- "shortcuts": "Keyboard shortcuts"
+ "shortcuts": "Keyboard shortcuts",
+ "personal_export": "Export words (.txt)",
+ "personal_import": "Import words (.txt)",
+ "personal_imported": "{n} new words added",
+ "sample_text": "Try a sample text"
 };

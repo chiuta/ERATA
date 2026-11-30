@@ -97,5 +97,9 @@ export default {
  "dict_state_none_short": "regulae et typographia tantum",
  "dict_state_wordlist_short": "index verborum partialis",
  "dict_state_wordlist_off": "index verborum partialis: orthographia sponte exstincta",
- "shortcuts": "Compendia clavium"
+ "shortcuts": "Compendia clavium",
+ "personal_export": "Exporta verba (.txt)",
+ "personal_import": "Importa verba (.txt)",
+ "personal_imported": "{n} nova verba addita",
+ "sample_text": "Tenta textum exemplum"
 };
