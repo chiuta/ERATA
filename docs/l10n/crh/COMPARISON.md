@@ -32,7 +32,7 @@ Añlatma: Y = ebet, N = yoq, P = qısmen, ? = tekşerilmegen.
 | Öz regex qaideleri | Y | N (Premium'da üslüp rehberi bar) | Y (Personal Style Guide, CSV import) | N ? | N | N | N | Y (YAML, regex) | N | LanguageTool sazlavı vastasınen |
 | Hunspell luğatları import etüv | Y | N | N | N | N | N | Y (qurulabilir luğatlar) | Y | N | N ? |
 | LLM / AI qayta ifade | İhtiyariy, tek mahalliy, ögden belgilengen alda söndürilgen | kününe 3–5 (menbalar farqlı) | Sınırsız parafraz | N (açıq olaraq LLM yoq) | ayına 100 soratuv (Free) | Yahşılatuvlar Microsoft 365 talap ete | N | N | Y | N |
-| Açıq menba kodu | Y (MIT) | Motor Y; keñeytme N | oşağan | Y (Apache-2.0) | N | N | Y (brauzerler) | Y (MIT) | N | Y |
+| Açıq menba kodu | Y (Apache-2.0) | Motor Y; keñeytme N | oşağan | Y (Apache-2.0) | N | N | Y (brauzerler) | Y (MIT) | N | Y |
 | Qıymet | Bedava | Bedava (çeklengen) | Bax: 3.1 | Bedava | Bedava; Pro bax: 3.4 | Esas bedava; yahşılatuvlar içün M365 | Bedava | Bedava | Bax: 3.8 | Bedava |
 
 ## 3. Mahsulat başına bulguvlar

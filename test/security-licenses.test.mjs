@@ -1,4 +1,4 @@
-// Licențe și atribuiri: fiecare dicționar are textul licenței și atribuirea cerută; MIT-ul codului nu este amestecat cu GPL-ul datelor.
+// Licențe și atribuiri: fiecare dicționar are textul licenței și atribuirea cerută; Apache-2.0-ul codului nu este amestecat cu GPL-ul datelor.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -70,16 +70,16 @@ test('trimiterile „../licenses/<fișier>” din licențele dicționarelor comp
   for (const f of ['Apache-2.0.txt', 'MediaWiki-COPYING.txt', 'Unicode-unilex-LICENSE.txt', 'MIT-lemkotools.txt']) assert.ok(existsSync(resolve(root, 'dict/licenses', f)), f);
 });
 
-test('codul este MIT, iar datele GPL/LGPL/MPL sunt declarate separat (simplă agregare), cu NOTICE și LICENSES.md', () => {
-  assert.match(read('LICENSE'), /^MIT License/);
-  assert.equal(JSON.parse(read('package.json')).license, 'MIT');
-  assert.match(read('LICENSE'), /dict\/LICENSES\.md/);
+test('codul este Apache-2.0, iar datele GPL/LGPL/MPL sunt declarate separat (simplă agregare), cu NOTICE și LICENSES.md', () => {
+  assert.match(read('LICENSE'), /^\s*Apache License/);
+  assert.equal(JSON.parse(read('package.json')).license, 'Apache-2.0');
+  assert.match(read('NOTICE'), /dict\/LICENSES\.md/);
   const notice = read('NOTICE');
   assert.match(notice, /mere aggregation/);
-  assert.match(notice, /NOT covered by the MIT licence/);
+  assert.match(notice, /NOT covered by the Apache-2.0 licence/);
   assert.match(notice, /dict\/licenses\/notices/);
   const lic = read('dict/LICENSES.md');
-  assert.match(lic, /NU sunt sub licența MIT/);
+  assert.match(lic, /NU sunt sub licența Apache-2.0/);
   assert.match(lic, /simplă agregare/);
   for (const c of Object.keys(meta)) assert.ok(lic.includes(`| ${c}.aff, ${c}.dic |`), c);
   // dicționarele sub GPL (copyleft) sunt cele așteptate și nu sunt „spălate” într-o licență permisivă

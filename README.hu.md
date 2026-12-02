@@ -4,7 +4,7 @@
 
 Verzió: 0.5.1 · Utolsó frissítés: 2026. november 28.
 
-Az ERATA egy böngészőbővítmény, amely a helyesírást, a nyelvtant, az írásjelezést és a tipográfiát **teljes egészében az Ön eszközén** ellenőrzi. Nincs fiók, nincs szerver, nincs telemetria: a szövege soha nem hagyja el a számítógépét. „Clean-room” módszerrel készült (lásd: [CLEANROOM.md](CLEANROOM.md)), és MIT licenc alatt érhető el.
+Az ERATA egy böngészőbővítmény, amely a helyesírást, a nyelvtant, az írásjelezést és a tipográfiát **teljes egészében az Ön eszközén** ellenőrzi. Nincs fiók, nincs szerver, nincs telemetria: a szövege soha nem hagyja el a számítógépét. „Clean-room” módszerrel készült (lásd: [CLEANROOM.md](CLEANROOM.md)), és Apache-2.0 licenc alatt érhető el.
 
 ## Funkciók
 - Működik `textarea`, `input` és `contenteditable` mezőkben, a gazdag szövegszerkesztőkben is. Az aláhúzásokat külön réteg rajzolja, és **soha nem módosítják az oldal DOM-ját**.
@@ -70,7 +70,7 @@ A 0.5.0 óta mind a 27 nyelvhez tartozik beépített szótár, de a minőség, a
 | Latina (la) | beépített | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | teljes | 5 |
 
 - **Minőség.** A *teljes* valódi Hunspell-szótár. A *szólista* (crh, rmy, rue) ez a projekt által szabad forrásokból épített részleges lista: azonos területű szövegen kb. 92–94%-os, szakszövegen csak 44–67%-os lefedettséggel. E háromnál a helyesírás-ellenőrzés **alapból ki van kapcsolva**; ha a beállításokban bekapcsolja, csak diszkrét jelzéseket ad, több téves riasztással.
-- **Licencek.** A szótárak harmadik felek adatai saját licenccel, nem MIT alatt. Többjük csak GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh), és GPL alatt szállítjuk őket, változtatás nélkül, csupán UTF-8-ra átkódolva; ahol a szerzők több licencet kínálnak, az oszlop azt mutatja, amelyik alatt az ERATA terjeszti. Részletek: [dict/LICENSES.md](dict/LICENSES.md). A hr esetében a forrásfájl csak „LGPL/SISSL”-t ír, így az LGPL verziója (2.1) ott nincs megadva.
+- **Licencek.** A szótárak harmadik felek adatai saját licenccel, nem Apache-2.0 alatt. Többjük csak GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh), és GPL alatt szállítjuk őket, változtatás nélkül, csupán UTF-8-ra átkódolva; ahol a szerzők több licencet kínálnak, az oszlop azt mutatja, amelyik alatt az ERATA terjeszti. Részletek: [dict/LICENSES.md](dict/LICENSES.md). A hr esetében a forrásfájl csak „LGPL/SISSL”-t ír, így az LGPL verziója (2.1) ott nincs megadva.
 - **Szabályok.** Minden nyelv megkapja a 12 közös szabályt és a 2 stílusellenőrzést is. A számok szabályobjektumokat jelölnek (sok közülük több mintát fog össze), a helyességről nem mondanak semmit; a román a legmélyebb, az en, es, pt, fr, la és rmy csak néhány szabállyal bír.
 - Bármely más Hunspell-szótár importálható `.aff` + `.dic` párként vagy egyetlen párt tartalmazó ZIP/`.oxt`/`.xpi` csomagként; a nyelvfelismerő csak a fenti 27 nyelvet ismeri. Legfeljebb négy szótár marad a memóriában (LRU); a tömörített csomag kb. 37 MB.
 

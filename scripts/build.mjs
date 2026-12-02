@@ -80,7 +80,7 @@ for (const [name, patch] of Object.entries(targets)) {
   cpSync(resolve(ext, 'icons'), resolve(out, 'icons'), { recursive: true });
   cpSync(resolve(ext, '_locales'), resolve(out, '_locales'), { recursive: true });
   cpSync(resolve(root, 'dict'), resolve(out, 'dict'), { recursive: true, filter: dictFilter });
-  for (const f of ['LICENSE', 'NOTICE']) copyFileSync(resolve(root, f), resolve(out, f)); // licența MIT și notificările trebuie să însoțească fiecare copie
+  for (const f of ['LICENSE', 'NOTICE']) copyFileSync(resolve(root, f), resolve(out, f)); // licența Apache-2.0 și notificările trebuie să însoțească fiecare copie
   const manifest = patch(structuredClone(base));
   const bad = auditManifest(manifest, name, JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')).version);
   if (bad.length) throw new Error(`manifest ${name} nu respectă politica de permisiuni:\n  ${bad.join('\n  ')}`);

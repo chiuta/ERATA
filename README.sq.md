@@ -4,7 +4,7 @@
 
 Versioni: 0.5.1 · Përditësuar së fundi: 28 nëntor 2026
 
-ERATA është një shtesë shfletuesi që kontrollon drejtshkrimin, gramatikën, pikësimin dhe tipografinë **tërësisht në pajisjen tuaj**. Nuk ka llogari, server apo telemetri: teksti juaj nuk e lë kurrë kompjuterin tuaj. Është shkruar sipas metodës clean-room (shih [CLEANROOM.md](CLEANROOM.md)) dhe publikohet nën licencën MIT.
+ERATA është një shtesë shfletuesi që kontrollon drejtshkrimin, gramatikën, pikësimin dhe tipografinë **tërësisht në pajisjen tuaj**. Nuk ka llogari, server apo telemetri: teksti juaj nuk e lë kurrë kompjuterin tuaj. Është shkruar sipas metodës clean-room (shih [CLEANROOM.md](CLEANROOM.md)) dhe publikohet nën licencën Apache-2.0.
 
 ## Veçoritë
 - Funksionon në fushat `textarea`, `input` dhe `contenteditable`, përfshirë redaktuesit me tekst të pasuruar. Nënvizimet vizatohen në një shtresë të veçantë dhe **nuk e ndryshojnë kurrë DOM-in e faqes**.
@@ -70,7 +70,7 @@ Nga 0.5.0 secila nga 27 gjuhët ka fjalor të përfshirë, por cilësia, mosha d
 | Latina (la) | i përfshirë | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | i plotë | 5 |
 
 - **Cilësia.** *I plotë* është një fjalor i vërtetë Hunspell. *Listë fjalësh* (crh, rmy, rue) është një listë e pjesshme që ky projekt e ndërtoi nga burime të lira: mbulon rreth 92–94 % të tekstit nga e njëjta fushë, por vetëm 44–67 % të tekstit teknik. Drejtshkrimi për këto tri është **i çaktivizuar si parazgjedhje**; nëse e aktivizoni te opsionet, shfaq vetëm sugjerime diskrete, me më shumë alarme false.
-- **Licencat.** Fjalorët janë të dhëna të palëve të treta nën licencat e tyre, jo nën MIT. Disa janë vetëm GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) dhe shpërndahen nën GPL, të pandryshuar përveç kodimit në UTF-8; kur autorët ofrojnë disa licenca, kolona tregon atë nën të cilën i rishpërndan ERATA. Detaje: [dict/LICENSES.md](dict/LICENSES.md). Për hr, skedari burimor thotë vetëm «LGPL/SISSL», pra versioni i LGPL-së (2.1) nuk është caktuar aty.
+- **Licencat.** Fjalorët janë të dhëna të palëve të treta nën licencat e tyre, jo nën Apache-2.0. Disa janë vetëm GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) dhe shpërndahen nën GPL, të pandryshuar përveç kodimit në UTF-8; kur autorët ofrojnë disa licenca, kolona tregon atë nën të cilën i rishpërndan ERATA. Detaje: [dict/LICENSES.md](dict/LICENSES.md). Për hr, skedari burimor thotë vetëm «LGPL/SISSL», pra versioni i LGPL-së (2.1) nuk është caktuar aty.
 - **Rregullat.** Çdo gjuhë merr edhe 12 rregulla të përbashkëta dhe 2 kontrolle stili. Numrat numërojnë objekte-rregulla (shumë bashkojnë disa modele) dhe nuk thonë asgjë për saktësinë; rumanishtja është më e thella, ndërsa en, es, pt, fr, la dhe rmy kanë vetëm pak.
 - Çdo fjalor tjetër Hunspell mund të importohet si çift `.aff` + `.dic` ose si paketë ZIP/`.oxt`/`.xpi` me një çift; zbuluesi i gjuhës njeh vetëm 27 gjuhët më sipër. Në memorie mbeten më së shumti katër fjalorë (LRU); paketa e ngjeshur është rreth 37 MB.
 

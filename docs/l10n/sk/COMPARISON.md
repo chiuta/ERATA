@@ -32,7 +32,7 @@ Legenda: Y = áno, N = nie, P = čiastočne, ? = neoverené.
 | Vlastné regulárne pravidlá | Y | N (Premium má štýlového sprievodcu) | Y (osobný štýlový sprievodca, import CSV) | N ? | N | N | N | Y (YAML, regex) | N | cez konfiguráciu LanguageTool |
 | Import slovníkov Hunspell | Y | N | N | N | N | N | Y (inštalovateľné slovníky) | Y | N | N ? |
 | Preformulovanie LLM / AI | Voliteľné, iba lokálne, predvolene vypnuté | 3 až 5 denne (zdroje sa líšia) | Neobmedzené parafrázovanie | N (výslovne bez LLM) | 100 promptov mesačne (Free) | Spresnenia vyžadujú Microsoft 365 | N | N | Y | N |
-| Open source | Y (MIT) | Engine Y; rozšírenie N | to isté | Y (Apache-2.0) | N | N | Y (prehliadače) | Y (MIT) | N | Y |
+| Open source | Y (Apache-2.0) | Engine Y; rozšírenie N | to isté | Y (Apache-2.0) | N | N | Y (prehliadače) | Y (MIT) | N | Y |
 | Cena | Zadarmo | Zadarmo (obmedzené) | Pozri 3.1 | Zadarmo | Zadarmo; Pro pozri 3.4 | Základ zadarmo; spresnenia vyžadujú M365 | Zadarmo | Zadarmo | Pozri 3.8 | Zadarmo |
 
 ## 3. Zistenia podľa produktov

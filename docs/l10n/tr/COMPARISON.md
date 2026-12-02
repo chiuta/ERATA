@@ -32,7 +32,7 @@ Gösterge: Y = evet, N = hayır, P = kısmen, ? = doğrulanmadı.
 | Özel regex kuralları | Y | N (Premium'da stil kılavuzu var) | Y (Kişisel Stil Kılavuzu, CSV içe aktarma) | N ? | N | N | N | Y (YAML, regex) | N | LanguageTool yapılandırması üzerinden |
 | Hunspell sözlüklerini içe aktarma | Y | N | N | N | N | N | Y (kurulabilir sözlükler) | Y | N | N ? |
 | LLM / YZ yeniden yazımı | İsteğe bağlı, yalnızca yerel, varsayılan olarak kapalı | günde 3 ila 5 (kaynaklar farklı) | Sınırsız yeniden ifade | N (açıkça LLM yok) | ayda 100 istem (Free) | İyileştirmeler Microsoft 365 gerektirir | N | N | Y | N |
-| Açık kaynak | Y (MIT) | Motor Y; uzantı N | aynı | Y (Apache-2.0) | N | N | Y (tarayıcılar) | Y (MIT) | N | Y |
+| Açık kaynak | Y (Apache-2.0) | Motor Y; uzantı N | aynı | Y (Apache-2.0) | N | N | Y (tarayıcılar) | Y (MIT) | N | Y |
 | Maliyet | Ücretsiz | Ücretsiz (sınırlı) | Bkz. 3.1 | Ücretsiz | Ücretsiz; Pro için bkz. 3.4 | Temel ücretsiz; iyileştirmeler için M365 | Ücretsiz | Ücretsiz | Bkz. 3.8 | Ücretsiz |
 
 ## 3. Ürün bazında bulgular

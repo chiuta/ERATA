@@ -32,7 +32,7 @@ Legjenda: Y = po, N = jo, P = pjesërisht, ? = e pa verifikuar.
 | Rregulla regex të veta | Y | N (Premium ka udhëzues stili) | Y (Udhëzues Stili Personal, importim CSV) | N ? | N | N | N | Y (YAML, regex) | N | përmes konfigurimit të LanguageTool |
 | Importim fjalorësh Hunspell | Y | N | N | N | N | N | Y (fjalorë të instalueshëm) | Y | N | N ? |
 | Riformulim LLM / AI | Opsional, vetëm lokal, i çaktivizuar si parazgjedhje | 3 deri 5 në ditë (burimet ndryshojnë) | Parafrazim i pakufizuar | N (shprehimisht pa LLM) | 100 kërkesa në muaj (Free) | Përmirësimet kërkojnë Microsoft 365 | N | N | Y | N |
-| Kod i hapur | Y (MIT) | Motori Y; zgjerimi N | njëlloj | Y (Apache-2.0) | N | N | Y (shfletuesit) | Y (MIT) | N | Y |
+| Kod i hapur | Y (Apache-2.0) | Motori Y; zgjerimi N | njëlloj | Y (Apache-2.0) | N | N | Y (shfletuesit) | Y (MIT) | N | Y |
 | Kosto | Falas | Falas (i kufizuar) | Shih 3.1 | Falas | Falas; Pro shih 3.4 | Baza falas; M365 për përmirësimet | Falas | Falas | Shih 3.8 | Falas |
 
 ## 3. Gjetjet sipas produkteve

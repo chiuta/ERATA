@@ -4,7 +4,7 @@
 
 Versiya: 0.5.1 · Soñki yañartuv: 28 noyabr 2026
 
-ERATA — imlâni, grammatikanı, punktuatsiyanı ve tipografiyanı **tamamen cihazıñızda** tekşergen brauzer keñeytmesidir. Hesap, server ve telemetriya yoq: metniñiz kompyuteriñizden asla çıqmaz. ERATA sıfırdan, clean-room usulında yazılğandır ([CLEANROOM.md](CLEANROOM.md) faylına baqıñız) ve MIT litsenziyasınen neşir etilgen.
+ERATA — imlâni, grammatikanı, punktuatsiyanı ve tipografiyanı **tamamen cihazıñızda** tekşergen brauzer keñeytmesidir. Hesap, server ve telemetriya yoq: metniñiz kompyuteriñizden asla çıqmaz. ERATA sıfırdan, clean-room usulında yazılğandır ([CLEANROOM.md](CLEANROOM.md) faylına baqıñız) ve Apache-2.0 litsenziyasınen neşir etilgen.
 
 ## İmkânlar
 - `textarea`, `input` ve `contenteditable` sahalarında, zengin redaktorlarda da, işler. Astı çizgiler ayrı bir qatlamda çizilir ve **saifeniñ DOM'unı asla deñiştirmez**.
@@ -70,7 +70,7 @@ Sazlap yaki qullanıp olğan er şey bir yerde.
 | Latina (la) | quruluşlı | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | tam | 5 |
 
 - **Keyfiyet.** *Tam* — asıl Hunspell lugatı. *Söz tizmesi* (crh, rmy, rue) — bu proyekt serbest menbalardan tertiplegen qısmiy tizme: aynı saha metininiñ taqriben %92–94’ini, texnik metinniñ ise sadece %44–67’sini qaplay. Bu üç tilde yazılış teşkerüvi **kendiliginden öçük**; ayarlardan açsañız, sadece sessiz işaretler köstere ve yañlış alarmlar köbek ola.
-- **Ruhsatlar.** Lugatlar — öz ruhsatlarına tabi üçünci taraf malümatıdır, MIT degil. Bir qaçı sadece GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) ve UTF-8’ge çevirmekten ğayrı deñiştirilmey GPL altında bere; müellifler birqaç ruhsat teklif etken yerde, sutun ERATA’nıñ tarqatqan ruhsatını köstere. Tafsilât: [dict/LICENSES.md](dict/LICENSES.md). hr içün asıl dosyada tek “LGPL/SISSL” yazılğan; yani LGPL versiyası (2.1) orada köstermegen.
+- **Ruhsatlar.** Lugatlar — öz ruhsatlarına tabi üçünci taraf malümatıdır, Apache-2.0 degil. Bir qaçı sadece GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) ve UTF-8’ge çevirmekten ğayrı deñiştirilmey GPL altında bere; müellifler birqaç ruhsat teklif etken yerde, sutun ERATA’nıñ tarqatqan ruhsatını köstere. Tafsilât: [dict/LICENSES.md](dict/LICENSES.md). hr içün asıl dosyada tek “LGPL/SISSL” yazılğan; yani LGPL versiyası (2.1) orada köstermegen.
 - **Qaideler.** Er til ayrıca 12 umumiy qaide ve 2 üslüp teşkerüvi ala. Sanlar qaide ob’ektlerini sayıp çıqara (çoqusı birqaç nümüneni birleştire) ve doğrulıq aqqında bir şey aytmay; en derin romança, en, es, pt, fr, la ve rmy’de ise sadece birqaçı bar.
 - Er bir diger Hunspell lugatı `.aff` + `.dic` jübü olaraq yaki bir jüpni ihtiva etken ZIP/`.oxt`/`.xpi` paketi olaraq içeri alına bile; til tanıtqıcı sadece yuqarıdaki 27 tilni bile. Hafızada eñ çoq dört lugat qala (LRU); sıqılğan paket taqriben 37 MB.
 

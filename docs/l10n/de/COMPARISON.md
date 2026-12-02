@@ -32,7 +32,7 @@ Legende: J = ja, N = nein, T = teilweise, ? = ungeprüft.
 | Eigene Regex-Regeln | J | N (Premium hat einen Styleguide) | J (Personal Style Guide, CSV-Import) | N ? | N | N | N | J (YAML, Regex) | N | über die LanguageTool-Konfiguration |
 | Hunspell-Wörterbücher importieren | J | N | N | N | N | N | J (installierbare Wörterbücher) | J | N | N ? |
 | LLM-/KI-Umschreiben | Optional, nur lokal, standardmäßig aus | 3 bis 5 pro Tag (Quellen weichen ab) | Unbegrenztes Paraphrasieren | N (ausdrücklich kein LLM) | 100 Prompts/Monat (Free) | Verfeinerungen erfordern Microsoft 365 | N | N | J | N |
-| Open Source | J (MIT) | Engine J; Erweiterung N | gleich | J (Apache-2.0) | N | N | J (Browser) | J (MIT) | N | J |
+| Open Source | J (Apache-2.0) | Engine J; Erweiterung N | gleich | J (Apache-2.0) | N | N | J (Browser) | J (MIT) | N | J |
 | Kosten | Kostenlos | Kostenlos (begrenzt) | Siehe 3.1 | Kostenlos | Kostenlos; Pro siehe 3.4 | Basis kostenlos; M365 für Verfeinerungen | Kostenlos | Kostenlos | Siehe 3.8 | Kostenlos |
 
 ## 3. Ergebnisse je Produkt

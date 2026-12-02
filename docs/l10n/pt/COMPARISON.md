@@ -32,7 +32,7 @@ Legenda: S = sim, N = não, P = parcial, ? = por verificar.
 | Regras regex personalizadas | S | N (o Premium tem um guia de estilo) | S (Personal Style Guide, importação CSV) | N ? | N | N | N | S (YAML, regex) | N | através da configuração do LanguageTool |
 | Importar dicionários Hunspell | S | N | N | N | N | N | S (dicionários instaláveis) | S | N | N ? |
 | Reformulação com LLM / IA | Opcional, apenas local, desativada por predefinição | 3 a 5 por dia (as fontes diferem) | Paráfrase ilimitada | N (explicitamente sem LLM) | 100 pedidos/mês (Free) | Os refinamentos requerem Microsoft 365 | N | N | S | N |
-| Código aberto | S (MIT) | Motor S; extensão N | igual | S (Apache-2.0) | N | N | S (navegadores) | S (MIT) | N | S |
+| Código aberto | S (Apache-2.0) | Motor S; extensão N | igual | S (Apache-2.0) | N | N | S (navegadores) | S (MIT) | N | S |
 | Custo | Gratuito | Gratuito (limitado) | Ver 3.1 | Gratuito | Gratuito; Pro ver 3.4 | Básico gratuito; M365 para os refinamentos | Gratuito | Gratuito | Ver 3.8 | Gratuito |
 
 ## 3. Resultados por produto

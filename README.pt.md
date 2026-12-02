@@ -4,7 +4,7 @@
 
 Versão: 0.5.1 · Última atualização: 28 de novembro de 2026
 
-O ERATA é uma extensão de navegador que verifica ortografia, gramática, pontuação e tipografia **inteiramente no seu dispositivo**. Sem conta, sem servidor, sem telemetria: o seu texto nunca sai do seu computador. Foi desenvolvido em regime «clean-room» (ver [CLEANROOM.md](CLEANROOM.md)) e é publicado sob a licença MIT.
+O ERATA é uma extensão de navegador que verifica ortografia, gramática, pontuação e tipografia **inteiramente no seu dispositivo**. Sem conta, sem servidor, sem telemetria: o seu texto nunca sai do seu computador. Foi desenvolvido em regime «clean-room» (ver [CLEANROOM.md](CLEANROOM.md)) e é publicado sob a licença Apache-2.0.
 
 ## Funcionalidades
 - Funciona em campos `textarea`, `input` e `contenteditable`, incluindo editores de texto rico. Os sublinhados são desenhados numa camada separada e **nunca alteram o DOM da página**.
@@ -70,7 +70,7 @@ Desde a 0.5.0, cada um dos 27 idiomas inclui um dicionário, mas a qualidade, a 
 | Latina (la) | incluído | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | completo | 5 |
 
 - **Qualidade.** *Completo* é um verdadeiro dicionário Hunspell. *Lista de palavras* (crh, rmy, rue) é uma lista parcial construída por este projeto a partir de fontes livres: cobre cerca de 92–94 % de um texto do mesmo domínio, mas apenas 44–67 % de um texto técnico. A ortografia com estes três está **desativada por predefinição**; se a ativar nas opções, mostra apenas indícios discretos, com mais falsos alarmes.
-- **Licenças.** Os dicionários são dados de terceiros com licenças próprias, não MIT. Vários são apenas GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) e são distribuídos sob a GPL, sem alterações além da conversão para UTF-8; quando há várias licenças à escolha, a coluna mostra a sob a qual o ERATA os redistribui. Detalhes: [dict/LICENSES.md](dict/LICENSES.md). Para o hr, o ficheiro original diz apenas «LGPL/SISSL», pelo que a versão da LGPL (2.1) não está especificada aí.
+- **Licenças.** Os dicionários são dados de terceiros com licenças próprias, não Apache-2.0. Vários são apenas GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) e são distribuídos sob a GPL, sem alterações além da conversão para UTF-8; quando há várias licenças à escolha, a coluna mostra a sob a qual o ERATA os redistribui. Detalhes: [dict/LICENSES.md](dict/LICENSES.md). Para o hr, o ficheiro original diz apenas «LGPL/SISSL», pelo que a versão da LGPL (2.1) não está especificada aí.
 - **Regras.** Cada idioma recebe ainda 12 regras comuns e 2 verificações de estilo. Os números contam objetos-regra (muitos agrupam vários padrões) e nada dizem sobre a correção; o romeno é o mais aprofundado, enquanto en, es, pt, fr, la e rmy têm apenas algumas.
 - Qualquer outro dicionário Hunspell pode ser importado como par `.aff` + `.dic` ou como pacote ZIP/`.oxt`/`.xpi` com um único par; o detetor de idioma só conhece os 27 acima. No máximo quatro dicionários ficam em memória (LRU); o pacote comprimido tem cerca de 37 MB.
 

@@ -4,7 +4,7 @@
 
 Versio: 0.5.1 · Laste ĝisdatigita: la 28-an de novembro 2026
 
-ERATA estas retumila etendaĵo, kiu kontrolas literumadon, gramatikon, interpunkcion kaj tipografion **tute en via aparato**. Ne estas konto, servilo aŭ telemetrio: via teksto neniam forlasas vian komputilon. Ĝi estas verkita laŭ la metodo clean-room (vidu [CLEANROOM.md](CLEANROOM.md)) kaj eldonita sub la permesilo MIT.
+ERATA estas retumila etendaĵo, kiu kontrolas literumadon, gramatikon, interpunkcion kaj tipografion **tute en via aparato**. Ne estas konto, servilo aŭ telemetrio: via teksto neniam forlasas vian komputilon. Ĝi estas verkita laŭ la metodo clean-room (vidu [CLEANROOM.md](CLEANROOM.md)) kaj eldonita sub la permesilo Apache-2.0.
 
 ## Funkcioj
 - Funkcias en kampoj `textarea`, `input` kaj `contenteditable`, inkluzive de riĉtekstaj redaktiloj. La substrekoj estas desegnataj en aparta tavolo kaj **neniam ŝanĝas la DOM-on de la paĝo**.
@@ -70,7 +70,7 @@ Ekde 0.5.0 ĉiu el la 27 lingvoj havas enigitan vortaron, sed kvalito, aĝo kaj 
 | Latina (la) | enigita | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | plena | 5 |
 
 - **Kvalito.** *Plena* estas vera Hunspell-vortaro. *Vortlisto* (crh, rmy, rue) estas parta listo, kiun ĉi tiu projekto konstruis el liberaj fontoj: ĝi kovras ĉirkaŭ 92–94 % de teksto el la sama fako, sed nur 44–67 % de teknika teksto. Ortografio por tiuj tri estas **implicite malŝaltita**; se vi ŝaltas ĝin en la opcioj, ĝi montras nur diskretajn sugestojn, kun pli da falsaj alarmoj.
-- **Permesiloj.** La vortaroj estas datumoj de triaj partioj sub siaj propraj permesiloj, ne sub MIT. Pluraj estas nur GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) kaj estas liveritaj sub GPL, neŝanĝitaj krom konverto al UTF-8; kie la aŭtoroj proponas plurajn permesilojn, la kolumno montras tiun, sub kiu ERATA redistribuas ilin. Detaloj: [dict/LICENSES.md](dict/LICENSES.md). Pri hr, la fonta dosiero diras nur «LGPL/SISSL», do la versio de LGPL (2.1) ne estas tie specifita.
+- **Permesiloj.** La vortaroj estas datumoj de triaj partioj sub siaj propraj permesiloj, ne sub Apache-2.0. Pluraj estas nur GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) kaj estas liveritaj sub GPL, neŝanĝitaj krom konverto al UTF-8; kie la aŭtoroj proponas plurajn permesilojn, la kolumno montras tiun, sub kiu ERATA redistribuas ilin. Detaloj: [dict/LICENSES.md](dict/LICENSES.md). Pri hr, la fonta dosiero diras nur «LGPL/SISSL», do la versio de LGPL (2.1) ne estas tie specifita.
 - **Reguloj.** Ĉiu lingvo ricevas ankaŭ 12 komunajn regulojn kaj 2 stilkontrolojn. La nombroj kalkulas regul-objektojn (multaj kunigas plurajn ŝablonojn) kaj nenion diras pri korekteco; la rumana estas la plej profunda, dum en, es, pt, fr, la kaj rmy havas nur kelkajn.
 - Ĉiu alia Hunspell-vortaro povas esti importita kiel paro `.aff` + `.dic` aŭ kiel ZIP/`.oxt`/`.xpi`-pako kun unu paro; la lingvodetektilo konas nur la 27 lingvojn supre. Plejmulte kvar vortaroj restas en memoro (LRU); la pakita pako grandas ĉirkaŭ 37 MB.
 

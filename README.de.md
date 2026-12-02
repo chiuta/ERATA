@@ -4,7 +4,7 @@
 
 Version: 0.5.1 · Letzte Aktualisierung: 28. November 2026
 
-ERATA ist eine Browser-Erweiterung, die Rechtschreibung, Grammatik, Zeichensetzung und Typografie **vollständig auf Ihrem Gerät** prüft. Kein Konto, kein Server, keine Telemetrie: Ihr Text verlässt Ihren Rechner nie. ERATA wurde im Clean-Room-Verfahren entwickelt (siehe [CLEANROOM.md](CLEANROOM.md)) und steht unter der MIT-Lizenz.
+ERATA ist eine Browser-Erweiterung, die Rechtschreibung, Grammatik, Zeichensetzung und Typografie **vollständig auf Ihrem Gerät** prüft. Kein Konto, kein Server, keine Telemetrie: Ihr Text verlässt Ihren Rechner nie. ERATA wurde im Clean-Room-Verfahren entwickelt (siehe [CLEANROOM.md](CLEANROOM.md)) und steht unter der Apache-2.0-Lizenz.
 
 ## Funktionen
 - Funktioniert in `textarea`-, `input`- und `contenteditable`-Feldern, auch in Rich-Text-Editoren. Die Unterstreichungen werden auf einer eigenen Ebene gezeichnet und **verändern nie das DOM der Seite**.
@@ -70,7 +70,7 @@ Seit 0.5.0 liefert jede der 27 Sprachen ein Wörterbuch mit, doch Qualität, Alt
 | Latina (la) | enthalten | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | vollständig | 5 |
 
 - **Qualität.** *Vollständig* ist ein echtes Hunspell-Wörterbuch. *Wortliste* (crh, rmy, rue) ist eine Teilliste, die dieses Projekt aus freien Quellen erstellt hat: etwa 92–94 % Abdeckung bei Text aus derselben Domäne, nur 44–67 % bei Fachtext. Die Rechtschreibprüfung für diese drei ist **standardmäßig aus**; wenn Sie sie in den Optionen einschalten, erscheinen nur dezente Hinweise, mit mehr Fehlalarmen.
-- **Lizenzen.** Die Wörterbücher sind Daten Dritter unter eigenen Lizenzen, nicht unter MIT. Mehrere stehen nur unter der GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) und werden unter der GPL ausgeliefert, unverändert bis auf die Umkodierung nach UTF-8; wo mehrere Lizenzen zur Wahl stehen, zeigt die Spalte diejenige, unter der ERATA weiterverteilt. Details: [dict/LICENSES.md](dict/LICENSES.md). Beim hr nennt die Upstream-Datei nur „LGPL/SISSL“; die LGPL-Version (2.1) ist dort also nicht angegeben.
+- **Lizenzen.** Die Wörterbücher sind Daten Dritter unter eigenen Lizenzen, nicht unter Apache-2.0. Mehrere stehen nur unter der GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) und werden unter der GPL ausgeliefert, unverändert bis auf die Umkodierung nach UTF-8; wo mehrere Lizenzen zur Wahl stehen, zeigt die Spalte diejenige, unter der ERATA weiterverteilt. Details: [dict/LICENSES.md](dict/LICENSES.md). Beim hr nennt die Upstream-Datei nur „LGPL/SISSL“; die LGPL-Version (2.1) ist dort also nicht angegeben.
 - **Regeln.** Jede Sprache erhält zusätzlich 12 gemeinsame Regeln und 2 Stilprüfungen. Die Zahlen zählen Regelobjekte (viele bündeln mehrere Muster) und sagen nichts über die Korrektheit; Rumänisch ist am tiefsten abgedeckt, en, es, pt, fr, la und rmy haben nur wenige.
 - Jedes andere Hunspell-Wörterbuch lässt sich als `.aff`-/`.dic`-Paar oder als ZIP/`.oxt`/`.xpi` mit genau einem Paar importieren; der Spracherkenner kennt nur die 27 oben genannten Sprachen. Höchstens vier Wörterbücher bleiben im Speicher (LRU); das gezippte Paket ist etwa 37 MB groß.
 

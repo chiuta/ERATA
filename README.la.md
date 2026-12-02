@@ -4,7 +4,7 @@
 
 Versio: 0.5.1 · Novissime renovatum: die 28 Novembris 2026
 
-ERATA est extensio navigatri quae orthographiam, grammaticam, interpunctionem et typographiam **tota in instrumento tuo** inspicit. Nulla ratio, nullum moderatrum, nulla telemetria: textus tuus numquam e computatro tuo exit. Methodo clean-room scripta est (vide [CLEANROOM.md](CLEANROOM.md)) et sub licentia MIT edita.
+ERATA est extensio navigatri quae orthographiam, grammaticam, interpunctionem et typographiam **tota in instrumento tuo** inspicit. Nulla ratio, nullum moderatrum, nulla telemetria: textus tuus numquam e computatro tuo exit. Methodo clean-room scripta est (vide [CLEANROOM.md](CLEANROOM.md)) et sub licentia Apache-2.0 edita.
 
 ## Facultates
 - Operatur in campis `textarea`, `input` et `contenteditable`, etiam in editoribus textus ornati. Lineae subductae in strato separato pinguntur et **DOM paginae numquam mutant**.
@@ -70,7 +70,7 @@ Ab 0.5.0 quaeque ex 27 linguis lexicon insitum habet, sed qualitas, aetas et lic
 | Latina (la) | insita | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | plena | 5 |
 
 - **Qualitas.** *Plena* verum lexicon Hunspell significat. *Index verborum* (crh, rmy, rue) index partialis est, quem hoc inceptum ex fontibus liberis construxit: circiter 92–94 % textus eiusdem argumenti tegit, sed 44–67 % tantum textus technici. Orthographia pro his tribus **ex condicione deactivata est**; si eam in optionibus activas, indicia modesta tantum ostendit, cum pluribus falsis monitis.
-- **Licentiae.** Lexica sunt data tertiarum partium sub propriis licentiis, non sub MIT. Nonnulla GPL tantum sunt (de, it, cs, bg, mk, eo, la, sq, yi, crh) et sub GPL traduntur, inmutata praeter transcriptionem in UTF-8; ubi auctores plures licentias offerunt, columna eam ostendit sub qua ERATA ea redistribuit. Singula: [dict/LICENSES.md](dict/LICENSES.md). De hr, fasciculus fontis tantum «LGPL/SISSL» dicit, itaque versio LGPL (2.1) ibi non specificatur.
+- **Licentiae.** Lexica sunt data tertiarum partium sub propriis licentiis, non sub Apache-2.0. Nonnulla GPL tantum sunt (de, it, cs, bg, mk, eo, la, sq, yi, crh) et sub GPL traduntur, inmutata praeter transcriptionem in UTF-8; ubi auctores plures licentias offerunt, columna eam ostendit sub qua ERATA ea redistribuit. Singula: [dict/LICENSES.md](dict/LICENSES.md). De hr, fasciculus fontis tantum «LGPL/SISSL» dicit, itaque versio LGPL (2.1) ibi non specificatur.
 - **Regulae.** Omnis lingua etiam 12 regulas communes et 2 probationes styli accipit. Numeri obiecta-regulas numerant (multa plura exempla coniungunt) et nihil de correctione dicunt; Romanica profundissima est, dum en, es, pt, fr, la et rmy paucas tantum habent.
 - Quodlibet aliud lexicon Hunspell importari potest ut par `.aff` + `.dic` aut ut fasciculus ZIP/`.oxt`/`.xpi` cum uno pari; detector linguae solas 27 linguas supra scriptas novit. Plurimum quattuor lexica in memoria manent (LRU); fasciculus compressus circiter 37 MB pendit.
 

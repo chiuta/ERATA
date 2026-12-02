@@ -32,7 +32,7 @@ Legenda: Y = va, N = na, P = parcial, ? = neverificime.
 | Reguli regex peskere | Y | N (Premium si les ghid vaš o stilo) | Y (Personal Style Guide, importo CSV) | N ? | N | N | N | Y (YAML, regex) | N | Prekal konfigurarea LanguageTool |
 | Importo lavustika Hunspell | Y | N | N | N | N | N | Y (lavustika instalime) | Y | N | N ? |
 | Rescrierea LLM / AI | Opcionalo, numaj lokalo, dezaktivisardi implicit | 3 ke 5 pe develeste (e surse na si jekhe) | Parafrazare bi limita | N (explicit bi LLM) | 100 prompt-ura pe čhon (Free) | E perfekcionarie trubun Microsoft 365 | N | N | Y | N |
-| Open source | Y (MIT) | Motoro Y; extensia N | o isto | Y (Apache-2.0) | N | N | Y (browsere) | Y (MIT) | N | Y |
+| Open source | Y (Apache-2.0) | Motoro Y; extensia N | o isto | Y (Apache-2.0) | N | N | Y (browsere) | Y (MIT) | N | Y |
 | Kosto | Free | Free (limitime) | Dikh 3.1 | Free | Free; Pro dikh 3.4 | Free bazno; M365 vaš perfekcionarie | Free | Free | Dikh 3.8 | Free |
 
 ## 3. Aračhipnastar pe sako produkto

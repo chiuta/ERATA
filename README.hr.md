@@ -4,7 +4,7 @@
 
 Verzija: 0.5.1 · Zadnje ažuriranje: 28. studenoga 2026.
 
-ERATA je proširenje za preglednik koje provjerava pravopis, gramatiku, interpunkciju i tipografiju **u cijelosti na vašem uređaju**. Nema računa, poslužitelja ni telemetrije: vaš tekst nikada ne napušta vaše računalo. Proširenje je napisano metodom clean-room (pogledajte [CLEANROOM.md](CLEANROOM.md)) i objavljeno pod licencijom MIT.
+ERATA je proširenje za preglednik koje provjerava pravopis, gramatiku, interpunkciju i tipografiju **u cijelosti na vašem uređaju**. Nema računa, poslužitelja ni telemetrije: vaš tekst nikada ne napušta vaše računalo. Proširenje je napisano metodom clean-room (pogledajte [CLEANROOM.md](CLEANROOM.md)) i objavljeno pod licencijom Apache-2.0.
 
 ## Mogućnosti
 - Radi u poljima `textarea`, `input` i `contenteditable`, uključujući napredne uređivače teksta. Podcrtavanja se iscrtavaju u zasebnom sloju i **nikada ne mijenjaju DOM stranice**.
@@ -70,7 +70,7 @@ Od 0.5.0 svaki od 27 jezika ima ugrađeni rječnik, ali se kvaliteta, starost i 
 | Latina (la) | ugrađen | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | potpun | 5 |
 
 - **Kvaliteta.** *Potpun* je pravi Hunspell rječnik. *Popis riječi* (crh, rmy, rue) djelomičan je popis koji je ovaj projekt sastavio iz slobodnih izvora: pokriva oko 92–94 % teksta iz iste domene, ali samo 44–67 % tehničkog teksta. Pravopis za ova tri jezika **prema zadanim je postavkama isključen**; ako ga uključite u opcijama, prikazuje samo diskretne naznake, uz više lažnih uzbuna.
-- **Licencije.** Rječnici su podaci trećih strana pod vlastitim licencijama, a ne pod MIT-om. Nekoliko ih je samo pod GPL-om (de, it, cs, bg, mk, eo, la, sq, yi, crh) i isporučuje se pod GPL-om, neizmijenjeno osim prekodiranja u UTF-8; ako autori nude više licencija, stupac prikazuje onu pod kojom ih ERATA distribuira. Pojedinosti: [dict/LICENSES.md](dict/LICENSES.md). Za hr izvorna datoteka navodi samo „LGPL/SISSL“, pa verzija LGPL-a (2.1) tamo nije određena.
+- **Licencije.** Rječnici su podaci trećih strana pod vlastitim licencijama, a ne pod Apache-2.0-om. Nekoliko ih je samo pod GPL-om (de, it, cs, bg, mk, eo, la, sq, yi, crh) i isporučuje se pod GPL-om, neizmijenjeno osim prekodiranja u UTF-8; ako autori nude više licencija, stupac prikazuje onu pod kojom ih ERATA distribuira. Pojedinosti: [dict/LICENSES.md](dict/LICENSES.md). Za hr izvorna datoteka navodi samo „LGPL/SISSL“, pa verzija LGPL-a (2.1) tamo nije određena.
 - **Pravila.** Svaki jezik dobiva i 12 zajedničkih pravila i 2 provjere stila. Brojevi su objekti-pravila (mnogi objedinjuju više uzoraka) i ništa ne govore o ispravnosti; rumunjski je najdublji, a en, es, pt, fr, la i rmy imaju samo nekoliko.
 - Svaki drugi Hunspell rječnik može se uvesti kao par `.aff` + `.dic` ili kao ZIP/`.oxt`/`.xpi` s jednim parom; prepoznavač jezika poznaje samo gornjih 27 jezika. U memoriji ostaju najviše četiri rječnika (LRU); zapakirani paket ima oko 37 MB.
 

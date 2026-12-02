@@ -4,7 +4,7 @@
 
 Version: 0.5.1 · Last updated: 28 November 2026
 
-ERATA is a browser extension that checks spelling, grammar, punctuation and typography **entirely on your device**. There is no account, no server and no telemetry: your text never leaves your computer. It is written clean-room (see [CLEANROOM.md](CLEANROOM.md)) and released under the MIT licence.
+ERATA is a browser extension that checks spelling, grammar, punctuation and typography **entirely on your device**. There is no account, no server and no telemetry: your text never leaves your computer. It is written clean-room (see [CLEANROOM.md](CLEANROOM.md)) and released under the Apache-2.0 licence.
 
 ## Features
 - Works in `textarea`, `input` and `contenteditable` fields, including rich editors. Underlines are drawn in a separate layer and **never modify the page DOM**.
@@ -70,7 +70,7 @@ Since 0.5.0 every one of the 27 languages ships a dictionary, but quality, age a
 | Latina (la) | bundled | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | full | 5 |
 
 - **Quality.** *Full* is a real Hunspell dictionary. *Word list* (crh, rmy, rue) is a partial list built by this project from free sources: about 92–94% coverage of same-domain text, only 44–67% of technical text. Spelling with these three is **off by default**; if you enable it in the options it shows only discreet hints, with more false alarms.
-- **Licences.** Dictionaries are third-party data under their own licences, not MIT. Several are GPL-only (de, it, cs, bg, mk, eo, la, sq, yi, crh) and are shipped under the GPL, unmodified apart from UTF-8 transcoding; where several licences are offered, the column shows the one ERATA redistributes. Details: [dict/LICENSES.md](dict/LICENSES.md). For hr, the upstream file says only “LGPL/SISSL”, so the LGPL version (2.1) is not specified there.
+- **Licences.** Dictionaries are third-party data under their own licences, not Apache-2.0. Several are GPL-only (de, it, cs, bg, mk, eo, la, sq, yi, crh) and are shipped under the GPL, unmodified apart from UTF-8 transcoding; where several licences are offered, the column shows the one ERATA redistributes. Details: [dict/LICENSES.md](dict/LICENSES.md). For hr, the upstream file says only “LGPL/SISSL”, so the LGPL version (2.1) is not specified there.
 - **Rules.** Every language also gets 12 shared rules and 2 style checks. Counts are of rule objects (many bundle several patterns) and say nothing about correctness; Romanian is the deepest, while en, es, pt, fr, la and rmy have only a handful.
 - Any other Hunspell dictionary can be imported as `.aff` + `.dic` or as a ZIP/`.oxt`/`.xpi` holding one pair; the language detector knows only the 27 languages above. At most four dictionaries stay in memory (LRU); the zipped package is about 37 MB.
 

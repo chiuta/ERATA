@@ -4,7 +4,7 @@
 
 Versiune: 0.5.1 · Ultima actualizare: 28 noiembrie 2026
 
-ERATA este o extensie de browser care verifică ortografia, gramatica, punctuația și tipografia **integral pe dispozitivul dvs.** Fără cont, fără server, fără telemetrie: textul nu părăsește niciodată calculatorul. Este scrisă clean-room (vezi [CLEANROOM.md](CLEANROOM.md)) și publicată sub licență MIT.
+ERATA este o extensie de browser care verifică ortografia, gramatica, punctuația și tipografia **integral pe dispozitivul dvs.** Fără cont, fără server, fără telemetrie: textul nu părăsește niciodată calculatorul. Este scrisă clean-room (vezi [CLEANROOM.md](CLEANROOM.md)) și publicată sub licență Apache-2.0.
 
 ## Funcții
 - Funcționează în câmpuri `textarea`, `input` și `contenteditable`, inclusiv în editoare bogate. Sublinierile se desenează într-un strat separat și **nu modifică DOM-ul paginii**.
@@ -70,7 +70,7 @@ Din 0.5.0 fiecare dintre cele 27 de limbi are dicționar inclus, dar calitatea, 
 | Latina (la) | inclus | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | complet | 5 |
 
 - **Calitate.** *Complet* înseamnă un dicționar Hunspell veritabil. *Listă de cuvinte* (crh, rmy, rue) este o listă parțială construită de acest proiect din surse libere: acoperă cam 92–94% din textul din același domeniu, dar doar 44–67% din textul tehnic. Ortografia cu aceste trei este **dezactivată implicit**; dacă o activați în opțiuni, apar doar indicii discrete, cu mai multe alarme false.
-- **Licențe.** Dicționarele sunt date ale unor terți, sub propriile licențe, nu sub MIT. Mai multe sunt doar GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) și sunt livrate sub GPL, nemodificate în afară de transcodarea în UTF-8; unde se oferă mai multe licențe, coloana arată pe cea sub care ERATA le redistribuie. Detalii: [dict/LICENSES.md](dict/LICENSES.md). Pentru hr, fișierul din amonte spune doar „LGPL/SISSL”, deci versiunea LGPL (2.1) nu este specificată acolo.
+- **Licențe.** Dicționarele sunt date ale unor terți, sub propriile licențe, nu sub Apache-2.0. Mai multe sunt doar GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) și sunt livrate sub GPL, nemodificate în afară de transcodarea în UTF-8; unde se oferă mai multe licențe, coloana arată pe cea sub care ERATA le redistribuie. Detalii: [dict/LICENSES.md](dict/LICENSES.md). Pentru hr, fișierul din amonte spune doar „LGPL/SISSL”, deci versiunea LGPL (2.1) nu este specificată acolo.
 - **Reguli.** Fiecare limbă primește și 12 reguli comune și 2 verificări de stil. Numerele reprezintă obiecte-regulă (multe grupează mai multe tipare) și nu spun nimic despre corectitudine; româna este cea mai dezvoltată, iar en, es, pt, fr, la și rmy au doar câteva.
 - Orice alt dicționar Hunspell poate fi importat ca pereche `.aff` + `.dic` sau ca pachet ZIP/`.oxt`/`.xpi` cu o singură pereche; detectorul de limbă le cunoaște doar pe cele 27 de mai sus. Cel mult patru dicționare rămân în memorie (LRU); pachetul arhivat are cam 37 MB.
 

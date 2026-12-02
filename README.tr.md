@@ -4,7 +4,7 @@
 
 Sürüm: 0.5.1 · Son güncelleme: 28 Kasım 2026
 
-ERATA, yazımı, dil bilgisini, noktalamayı ve tipografiyi **tamamen cihazınızda** denetleyen bir tarayıcı eklentisidir. Hesap, sunucu ya da telemetri yoktur: metniniz bilgisayarınızdan asla çıkmaz. Sıfırdan, clean-room yöntemiyle yazılmıştır ([CLEANROOM.md](CLEANROOM.md) dosyasına bakın) ve MIT lisansıyla yayımlanmıştır.
+ERATA, yazımı, dil bilgisini, noktalamayı ve tipografiyi **tamamen cihazınızda** denetleyen bir tarayıcı eklentisidir. Hesap, sunucu ya da telemetri yoktur: metniniz bilgisayarınızdan asla çıkmaz. Sıfırdan, clean-room yöntemiyle yazılmıştır ([CLEANROOM.md](CLEANROOM.md) dosyasına bakın) ve Apache-2.0 lisansıyla yayımlanmıştır.
 
 ## Özellikler
 - `textarea`, `input` ve `contenteditable` alanlarında, zengin metin düzenleyiciler dahil, çalışır. Altı çizili işaretler ayrı bir katmanda çizilir ve **sayfanın DOM'unu asla değiştirmez**.
@@ -70,7 +70,7 @@ Ayarlayabileceğiniz veya kullanabileceğiniz her şey tek yerde.
 | Latina (la) | yerleşik | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | tam | 5 |
 
 - **Kalite.** *Tam*, gerçek bir Hunspell sözlüğüdür. *Sözcük listesi* (crh, rmy, rue), bu projenin özgür kaynaklardan derlediği kısmi bir listedir: aynı alandan metinde yaklaşık %92–94, teknik metinde yalnızca %44–67 kapsar. Bu üç dilde yazım denetimi **varsayılan olarak kapalıdır**; seçeneklerden açarsanız yalnızca ölçülü ipuçları gösterir ve daha fazla yanlış alarm verir.
-- **Lisanslar.** Sözlükler, kendi lisansları altındaki üçüncü taraf verileridir; MIT kapsamında değildir. Birçoğu yalnızca GPL’dir (de, it, cs, bg, mk, eo, la, sq, yi, crh) ve UTF-8’e dönüştürme dışında değiştirilmeden GPL altında dağıtılır; yazarlar birden çok lisans sunuyorsa sütun, ERATA’nın dağıttığı lisansı gösterir. Ayrıntılar: [dict/LICENSES.md](dict/LICENSES.md). hr için kaynak dosya yalnızca “LGPL/SISSL” diyor; yani LGPL sürümü (2.1) orada belirtilmemiş.
+- **Lisanslar.** Sözlükler, kendi lisansları altındaki üçüncü taraf verileridir; Apache-2.0 kapsamında değildir. Birçoğu yalnızca GPL’dir (de, it, cs, bg, mk, eo, la, sq, yi, crh) ve UTF-8’e dönüştürme dışında değiştirilmeden GPL altında dağıtılır; yazarlar birden çok lisans sunuyorsa sütun, ERATA’nın dağıttığı lisansı gösterir. Ayrıntılar: [dict/LICENSES.md](dict/LICENSES.md). hr için kaynak dosya yalnızca “LGPL/SISSL” diyor; yani LGPL sürümü (2.1) orada belirtilmemiş.
 - **Kurallar.** Her dil ayrıca 12 ortak kural ve 2 üslup denetimi alır. Sayılar kural nesnelerini sayar (çoğu birkaç deseni bir arada tutar) ve doğruluk hakkında bir şey söylemez; en derin Rumence’dir, en, es, pt, fr, la ve rmy’de yalnızca birkaç kural vardır.
 - Başka herhangi bir Hunspell sözlüğü `.aff` + `.dic` çifti olarak ya da tek çift içeren bir ZIP/`.oxt`/`.xpi` paketi olarak içe aktarılabilir; dil algılayıcı yalnızca yukarıdaki 27 dili tanır. Bellekte en çok dört sözlük tutulur (LRU); sıkıştırılmış paket yaklaşık 37 MB’tır.
 

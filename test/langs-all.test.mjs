@@ -56,7 +56,7 @@ test('dicționare: fiecare limbă cu fișiere în dict/ apare ca „inclusă”;
   }
   const lic = readFileSync(resolve(dir, 'LICENSES.md'), 'utf8');
   for (const name of Object.keys(meta)) assert.ok(lic.includes(`${name}.aff, ${name}.dic`), `LICENSES.md: ${name}`);
-  assert.ok(/GPL-3\.0\]\(https:\/\/www\.gnu\.org/.test(lic) && /NU sunt sub licența MIT/.test(lic));
+  assert.ok(/GPL-3\.0\]\(https:\/\/www\.gnu\.org/.test(lic) && /NU sunt sub licența Apache-2.0/.test(lic));
   const st = Object.fromEntries(e.languages().map((l) => [l.code, l]));
   for (const code of Object.keys(DATA)) assert.equal(st[code].status, 'bundled', code);
   for (const code of Object.keys(PARTIAL)) if (meta[code]) assert.equal(st[code].quality, 'wordlist', code);

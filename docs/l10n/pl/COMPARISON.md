@@ -32,7 +32,7 @@ Legenda: Y = tak, N = nie, P = częściowo, ? = niezweryfikowane.
 | Własne reguły regex | Y | N (Premium ma przewodnik stylu) | Y (osobisty przewodnik stylu, import CSV) | N ? | N | N | N | Y (YAML, regex) | N | przez konfigurację LanguageTool |
 | Import słowników Hunspell | Y | N | N | N | N | N | Y (instalowalne słowniki) | Y | N | N ? |
 | Przeformułowanie LLM / AI | Opcjonalne, tylko lokalnie, domyślnie wyłączone | 3 do 5 dziennie (źródła różnią się) | Nieograniczone parafrazowanie | N (wyraźnie bez LLM) | 100 promptów miesięcznie (Free) | Udoskonalenia wymagają Microsoft 365 | N | N | Y | N |
-| Open source | Y (MIT) | Silnik Y; rozszerzenie N | to samo | Y (Apache-2.0) | N | N | Y (przeglądarki) | Y (MIT) | N | Y |
+| Open source | Y (Apache-2.0) | Silnik Y; rozszerzenie N | to samo | Y (Apache-2.0) | N | N | Y (przeglądarki) | Y (MIT) | N | Y |
 | Koszt | Bezpłatnie | Bezpłatnie (z ograniczeniami) | Zob. 3.1 | Bezpłatnie | Bezpłatnie; Pro zob. 3.4 | Podstawy bezpłatnie; udoskonalenia wymagają M365 | Bezpłatnie | Bezpłatnie | Zob. 3.8 | Bezpłatnie |
 
 ## 3. Ustalenia według produktów

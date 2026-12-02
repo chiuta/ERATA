@@ -32,7 +32,7 @@ Legenda: Y = da, N = ne, P = djelomično, ? = neprovjereno.
 | Vlastita regularna pravila | Y | N (Premium ima stilski vodič) | Y (Personal Style Guide, CSV uvoz) | N ? | N | N | N | Y (YAML, regex) | N | preko LanguageTool konfiguracije |
 | Uvoz Hunspell rječnika | Y | N | N | N | N | N | Y (rječnici koji se mogu instalirati) | Y | N | N ? |
 | LLM / UI prepisivanje | Opcionalno, samo lokalno, zadano isključeno | 3 do 5 dnevno (izvori se razilaze) | Neograničeno parafraziranje | N (izričito bez LLM-a) | 100 upita mjesečno (Free) | Usavršavanja zahtijevaju Microsoft 365 | N | N | Y | N |
-| Otvoreni kôd | Y (MIT) | Motor Y; proširenje N | isto | Y (Apache-2.0) | N | N | Y (preglednici) | Y (MIT) | N | Y |
+| Otvoreni kôd | Y (Apache-2.0) | Motor Y; proširenje N | isto | Y (Apache-2.0) | N | N | Y (preglednici) | Y (MIT) | N | Y |
 | Cijena | Besplatno | Besplatno (ograničeno) | Vidi 3.1 | Besplatno | Besplatno; Pro vidi 3.4 | Besplatan osnovni; M365 za usavršavanja | Besplatno | Besplatno | Vidi 3.8 | Besplatno |
 
 ## 3. Nalazi po proizvodima

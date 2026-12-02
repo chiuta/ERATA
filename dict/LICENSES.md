@@ -1,14 +1,14 @@
 # Dicționare incluse / Bundled dictionaries
 
 Fișierele `.aff`/`.dic` din acest dosar sunt **date terțe**: dicționare Hunspell ale unor proiecte independente.
-Ele NU sunt sub licența MIT a codului ERATA; fiecare rămâne sub licența (licențele) autorilor săi, listate mai jos.
+Ele NU sunt sub licența Apache-2.0 a codului ERATA; fiecare rămâne sub licența (licențele) autorilor săi, listate mai jos.
 ERATA doar le citește, nemodificate (transcodate la UTF-8 unde era cazul), cu un parser propriu (src/core/hunspell.js);
 programul și dicționarele sunt lucrări separate, distribuite împreună (simplă agregare).
 Unde autorii oferă mai multe licențe la alegere, coloana „Folosită” arată licența sub care ERATA redistribuie fișierul.
 Dicționarele oferite numai sub GPL (de, it, cs, mk și, dacă există, cele din dict-extra) rămân sub GPL; sursa lor
 completă este chiar perechea .aff/.dic livrată, iar originea exactă (commit/versiune) este în tabel.
 
-The `.aff`/`.dic` files are third-party data under their own licences (table below), not under ERATA's MIT licence.
+The `.aff`/`.dic` files are third-party data under their own licences (table below), not under ERATA's Apache-2.0 licence.
 GPL-only dictionaries stay under the GPL; their complete source is the shipped .aff/.dic pair.
 
 | Fișiere | Limbă | Sursă (fixată) | Versiune | Actualizat în amonte | Licență (autori) | Folosită | Tip |

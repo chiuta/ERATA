@@ -32,7 +32,7 @@ Légende : O = oui, N = non, P = partiel, ? = non vérifié.
 | Règles regex personnalisées | O | N (Premium propose un guide de style) | O (Personal Style Guide, import CSV) | N ? | N | N | N | O (YAML, regex) | N | via la configuration de LanguageTool |
 | Import de dictionnaires Hunspell | O | N | N | N | N | N | O (dictionnaires installables) | O | N | N ? |
 | Reformulation LLM / IA | Facultative, locale uniquement, désactivée par défaut | 3 à 5 par jour (les sources divergent) | Paraphrase illimitée | N (explicitement pas de LLM) | 100 requêtes/mois (Free) | Les reformulations exigent Microsoft 365 | N | N | O | N |
-| Open source | O (MIT) | Moteur O ; extension N | idem | O (Apache-2.0) | N | N | O (navigateurs) | O (MIT) | N | O |
+| Open source | O (Apache-2.0) | Moteur O ; extension N | idem | O (Apache-2.0) | N | N | O (navigateurs) | O (MIT) | N | O |
 | Coût | Gratuit | Gratuit (limité) | Voir 3.1 | Gratuit | Gratuit ; Pro voir 3.4 | Basique gratuit ; M365 pour les reformulations | Gratuit | Gratuit | Voir 3.8 | Gratuit |
 
 ## 3. Constats par produit

@@ -4,7 +4,7 @@
 
 Verzia: 0.5.1 · Posledná aktualizácia: 28. novembra 2026
 
-ERATA je rozšírenie prehliadača, ktoré kontroluje pravopis, gramatiku, interpunkciu a typografiu **výlučne na vašom zariadení**. Žiadny účet, žiadny server, žiadna telemetria: váš text nikdy neopustí váš počítač. Je napísaná metódou clean-room (pozri [CLEANROOM.md](CLEANROOM.md)) a vydaná pod licenciou MIT.
+ERATA je rozšírenie prehliadača, ktoré kontroluje pravopis, gramatiku, interpunkciu a typografiu **výlučne na vašom zariadení**. Žiadny účet, žiadny server, žiadna telemetria: váš text nikdy neopustí váš počítač. Je napísaná metódou clean-room (pozri [CLEANROOM.md](CLEANROOM.md)) a vydaná pod licenciou Apache-2.0.
 
 ## Funkcie
 - Funguje v poliach `textarea`, `input` a `contenteditable`, vrátane rozšírených editorov. Podčiarknutia sa kreslia v samostatnej vrstve a **nikdy nemenia DOM stránky**.
@@ -70,7 +70,7 @@ Od 0.5.0 má každý z 27 jazykov zabudovaný slovník, no kvalita, vek a licenc
 | Latina (la) | zabudovaný | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | úplný | 5 |
 
 - **Kvalita.** *Úplný* je skutočný slovník Hunspell. *Zoznam slov* (crh, rmy, rue) je čiastočný zoznam, ktorý tento projekt zostavil zo slobodných zdrojov: pokrýva asi 92–94 % textu z tej istej oblasti, no len 44–67 % technického textu. Pravopis pre tieto tri jazyky je **predvolene vypnutý**; ak ho zapnete v nastaveniach, zobrazuje len nenápadné nápovedy, s viac falošnými poplachmi.
-- **Licencie.** Slovníky sú dáta tretích strán s vlastnými licenciami, nie MIT. Niekoľko z nich je len pod GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) a dodáva sa pod GPL, nezmenených okrem prekódovania do UTF-8; ak autori ponúkajú viac licencií, stĺpec ukazuje tú, pod ktorou ich ERATA šíri. Podrobnosti: [dict/LICENSES.md](dict/LICENSES.md). Pri hr sa v pôvodnom súbore uvádza iba „LGPL/SISSL“, takže verzia LGPL (2.1) tam nie je určená.
+- **Licencie.** Slovníky sú dáta tretích strán s vlastnými licenciami, nie Apache-2.0. Niekoľko z nich je len pod GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) a dodáva sa pod GPL, nezmenených okrem prekódovania do UTF-8; ak autori ponúkajú viac licencií, stĺpec ukazuje tú, pod ktorou ich ERATA šíri. Podrobnosti: [dict/LICENSES.md](dict/LICENSES.md). Pri hr sa v pôvodnom súbore uvádza iba „LGPL/SISSL“, takže verzia LGPL (2.1) tam nie je určená.
 - **Pravidlá.** Každý jazyk dostáva aj 12 spoločných pravidiel a 2 kontroly štýlu. Čísla počítajú objekty-pravidlá (mnohé zoskupujú viac vzorov) a nehovoria nič o správnosti; najhlbšia je rumunčina, kým en, es, pt, fr, la a rmy majú len niekoľko.
 - Ľubovoľný iný slovník Hunspell sa dá importovať ako dvojica `.aff` + `.dic` alebo ako balík ZIP/`.oxt`/`.xpi` s jednou dvojicou; detektor jazyka pozná len 27 jazykov vyššie. V pamäti ostávajú najviac štyri slovníky (LRU); zabalený balík má asi 37 MB.
 

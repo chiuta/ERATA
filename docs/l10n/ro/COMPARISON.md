@@ -32,7 +32,7 @@ Legendă: D = da, N = nu, P = parțial, ? = neverificat.
 | Reguli regex personalizate | D | N (Premium are un ghid de stil) | D (Personal Style Guide, import CSV) | N ? | N | N | N | D (YAML, regex) | N | prin configurația LanguageTool |
 | Import de dicționare Hunspell | D | N | N | N | N | N | D (dicționare instalabile) | D | N | N ? |
 | Reformulare LLM / IA | Opțională, doar locală, dezactivată implicit | 3 până la 5 pe zi (sursele diferă) | Parafrazare nelimitată | N (explicit fără LLM) | 100 de prompturi/lună (Free) | Rafinările necesită Microsoft 365 | N | N | D | N |
-| Cod deschis | D (MIT) | Motorul D; extensia N | la fel | D (Apache-2.0) | N | N | D (browsere) | D (MIT) | N | D |
+| Cod deschis | D (Apache-2.0) | Motorul D; extensia N | la fel | D (Apache-2.0) | N | N | D (browsere) | D (MIT) | N | D |
 | Cost | Gratuit | Gratuit (limitat) | Vezi 3.1 | Gratuit | Gratuit; Pro vezi 3.4 | Baza gratuită; M365 pentru rafinări | Gratuit | Gratuit | Vezi 3.8 | Gratuit |
 
 ## 3. Constatări pe produse

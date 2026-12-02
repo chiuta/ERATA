@@ -4,7 +4,7 @@
 
 Versia: 0.5.1 · Agorutni aktualizacia: 28 noemvri 2026
 
-ERATA si jekh extensia pe browser so kontrolisarel e ortografia, e gramatika, e punktuacia thaj e tipografia **kompletno pe tumaro aparato**. Nane konto, nane server thaj nane telemetria: tumaro tekst ni kana džal avri katar tumaro kompjuteri. Si skrisardi clean-room (dikh [CLEANROOM.md](CLEANROOM.md)) thaj si dini avri tel e licenca MIT.
+ERATA si jekh extensia pe browser so kontrolisarel e ortografia, e gramatika, e punktuacia thaj e tipografia **kompletno pe tumaro aparato**. Nane konto, nane server thaj nane telemetria: tumaro tekst ni kana džal avri katar tumaro kompjuteri. Si skrisardi clean-room (dikh [CLEANROOM.md](CLEANROOM.md)) thaj si dini avri tel e licenca Apache-2.0.
 
 ## Funkcii
 - Kerel buti ande kimpura `textarea`, `input` thaj `contenteditable`, vi ande rich-text editora. E sublinieri si kerde pe jekh aver strato thaj **ni kana modifikisaren o DOM andi pagina**.
@@ -70,7 +70,7 @@ Katar o 0.5.0 sako jekh andar e 27 čhiba si leske rečniko andre, ali o kvalite
 | Latina (la) | andre | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | sa | 5 |
 
 - **Kvaliteto.** *Sa* si čačipnasqo Hunspell rečniko. *Lista alavengi* (crh, rmy, rue) si dujto-kotor lista save kerda kado projekto katar slobodna izvora: khuvel cca 92–94 % andar o lekhipen andar o isto than, ali samo 44–67 % andar o tehnikano lekhipen. I ortografija anda kala trin si **mek naj ažutisardi**; te ažutisares la ande opcije, sikavel samo cikne sugestije, thaj but fal alarme.
-- **Licence.** E rečnikura si datura e trito rigako save si len peskre licence, na MIT. Nesave si samo GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) thaj bičhalde si tel GPL, bi te ašaren, ča ko UTF-8 kerdi tumačin; kaj e autora den buteder licence, i kolona sikavel kodo tel savo o ERATA lengo prastavel. Detalji: [dict/LICENSES.md](dict/LICENSES.md). Vasto hr, o fajlo andar o kherutno vorbil tela „LGPL/SISSL“, te sa i verzia LGPL (2.1) na si ke-lo dino.
+- **Licence.** E rečnikura si datura e trito rigako save si len peskre licence, na Apache-2.0. Nesave si samo GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) thaj bičhalde si tel GPL, bi te ašaren, ča ko UTF-8 kerdi tumačin; kaj e autora den buteder licence, i kolona sikavel kodo tel savo o ERATA lengo prastavel. Detalji: [dict/LICENSES.md](dict/LICENSES.md). Vasto hr, o fajlo andar o kherutno vorbil tela „LGPL/SISSL“, te sa i verzia LGPL (2.1) na si ke-lo dino.
 - **Pravile.** Sako čhib lel vi 12 maškarutne pravile thaj 2 kontrole e stilosqe. E numere ginavena pravilengere objektura (but jekhetaninen buteder šablonura) thaj ni phenen ništo pal o čačipen; o rumunikano si o maj dubo, a en, es, pt, fr, la thaj rmy si len samo nesave.
 - Sako aver Hunspell rečniko šaj importil pes sar jekh perechi `.aff` + `.dic` vaj sar ZIP/`.oxt`/`.xpi` paketo jekhe perechiha; o prepoznavači e čhibako džanel samo e 27 čhiba opral. Ando memorija ačhen maksimum štar rečnikura (LRU); o phandlo paketo si cca 37 MB.
 

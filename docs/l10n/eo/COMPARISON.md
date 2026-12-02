@@ -32,7 +32,7 @@ Klarigo: Y = jes, N = ne, P = parte, ? = nekontrolita.
 | Propraj regex-reguloj | Y | N (Premium havas stilgvidilon) | Y (Persona Stilgvidilo, CSV-importo) | N ? | N | N | N | Y (YAML, regex) | N | per agordo de LanguageTool |
 | Importo de Hunspell-vortaroj | Y | N | N | N | N | N | Y (instaleblaj vortaroj) | Y | N | N ? |
 | LLM / AI-reskribo | Nedeviga, nur loka, defaŭlte malŝaltita | 3 ĝis 5 tage (fontoj malkonsentas) | Senlima parafrazo | N (eksplicite sen LLM) | 100 petoj monate (Free) | Rafinadoj postulas Microsoft 365 | N | N | Y | N |
-| Malfermita fonto | Y (MIT) | Motoro Y; etendaĵo N | sama | Y (Apache-2.0) | N | N | Y (foliumiloj) | Y (MIT) | N | Y |
+| Malfermita fonto | Y (Apache-2.0) | Motoro Y; etendaĵo N | sama | Y (Apache-2.0) | N | N | Y (foliumiloj) | Y (MIT) | N | Y |
 | Kosto | Senpaga | Senpaga (limigita) | Vidu 3.1 | Senpaga | Senpaga; Pro vidu 3.4 | Baza senpaga; M365 por rafinadoj | Senpaga | Senpaga | Vidu 3.8 | Senpaga |
 
 ## 3. Rezultoj laŭ produktoj

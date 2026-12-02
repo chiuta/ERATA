@@ -30,7 +30,7 @@ Legend: Y = yes, N = no, P = partial, ? = unverified.
 | Custom regex rules | Y | N (Premium has a style guide) | Y (Personal Style Guide, CSV import) | N ? | N | N | N | Y (YAML, regex) | N | via LanguageTool config |
 | Import Hunspell dictionaries | Y | N | N | N | N | N | Y (installable dictionaries) | Y | N | N ? |
 | LLM / AI rewrite | Optional, local only, off by default | 3 to 5 per day (sources differ) | Unlimited paraphrasing | N (explicitly no LLM) | 100 prompts/month (Free) | Refinements need Microsoft 365 | N | N | Y | N |
-| Open source | Y (MIT) | Engine Y; extension N | same | Y (Apache-2.0) | N | N | Y (browsers) | Y (MIT) | N | Y |
+| Open source | Y (Apache-2.0) | Engine Y; extension N | same | Y (Apache-2.0) | N | N | Y (browsers) | Y (MIT) | N | Y |
 | Cost | Free | Free (limited) | See 3.1 | Free | Free; Pro see 3.4 | Free basic; M365 for refinements | Free | Free | See 3.8 | Free |
 
 ## 3. Per-product findings

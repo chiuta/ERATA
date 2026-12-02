@@ -32,7 +32,7 @@ Legenda: Y = ita, N = non, P = ex parte, ? = non verificatum.
 | Regulae regex propriae | Y | N (Premium normam styli habet) | Y (Norma Styli Personalis, importatio CSV) | N ? | N | N | N | Y (YAML, regex) | N | per configurationem LanguageTool |
 | Importatio dictionariorum Hunspell | Y | N | N | N | N | N | Y (dictionaria installabilia) | Y | N | N ? |
 | Reformulatio LLM / AI | Facultativa, localis tantum, ex defectu exstincta | 3 ad 5 cotidie (fontes dissentiunt) | Paraphrasis infinita | N (expresse sine LLM) | 100 petitiones per mensem (Free) | Emendationes Microsoft 365 requirunt | N | N | Y | N |
-| Fons apertus | Y (MIT) | Machina Y; extensio N | eadem | Y (Apache-2.0) | N | N | Y (navigatra) | Y (MIT) | N | Y |
+| Fons apertus | Y (Apache-2.0) | Machina Y; extensio N | eadem | Y (Apache-2.0) | N | N | Y (navigatra) | Y (MIT) | N | Y |
 | Pretium | Gratis | Gratis (limitatum) | Vide 3.1 | Gratis | Gratis; Pro vide 3.4 | Fundamentum gratis; M365 pro emendationibus | Gratis | Gratis | Vide 3.8 | Gratis |
 
 ## 3. Inventa per producta

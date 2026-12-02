@@ -4,7 +4,7 @@
 
 Wersja: 0.5.1 · Ostatnia aktualizacja: 28 listopada 2026
 
-ERATA to rozszerzenie przeglądarki, które sprawdza pisownię, gramatykę, interpunkcję i typografię **w całości na urządzeniu użytkownika**. Bez konta, bez serwera, bez telemetrii: tekst nigdy nie opuszcza komputera. Powstała metodą clean-room (zob. [CLEANROOM.md](CLEANROOM.md)) i jest wydana na licencji MIT.
+ERATA to rozszerzenie przeglądarki, które sprawdza pisownię, gramatykę, interpunkcję i typografię **w całości na urządzeniu użytkownika**. Bez konta, bez serwera, bez telemetrii: tekst nigdy nie opuszcza komputera. Powstała metodą clean-room (zob. [CLEANROOM.md](CLEANROOM.md)) i jest wydana na licencji Apache-2.0.
 
 ## Funkcje
 - Działa w polach `textarea`, `input` i `contenteditable`, także w edytorach tekstu sformatowanego. Podkreślenia są rysowane na osobnej warstwie i **nigdy nie modyfikują DOM strony**.
@@ -70,7 +70,7 @@ Od 0.5.0 każdy z 27 języków ma wbudowany słownik, ale jakość, wiek i licen
 | Latina (la) | wbudowany | dictionary-la@2.0.0 | 2017-08-08 | GPL-2.0 | pełny | 5 |
 
 - **Jakość.** *Pełny* to prawdziwy słownik Hunspell. *Lista słów* (crh, rmy, rue) to częściowa lista zbudowana przez ten projekt z wolnych źródeł: obejmuje około 92–94 % tekstu z tej samej dziedziny, ale tylko 44–67 % tekstu technicznego. Pisownia dla tych trzech języków jest **domyślnie wyłączona**; jeśli włączysz ją w opcjach, pokazuje tylko dyskretne wskazówki, z większą liczbą fałszywych alarmów.
-- **Licencje.** Słowniki to dane stron trzecich na ich własnych licencjach, a nie MIT. Kilka z nich jest wyłącznie na GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) i jest dostarczanych na GPL, bez zmian poza przekodowaniem do UTF-8; gdy autorzy oferują kilka licencji, kolumna pokazuje tę, na której ERATA je redystrybuuje. Szczegóły: [dict/LICENSES.md](dict/LICENSES.md). W przypadku hr plik źródłowy podaje tylko „LGPL/SISSL”, więc wersja LGPL (2.1) nie jest tam określona.
+- **Licencje.** Słowniki to dane stron trzecich na ich własnych licencjach, a nie Apache-2.0. Kilka z nich jest wyłącznie na GPL (de, it, cs, bg, mk, eo, la, sq, yi, crh) i jest dostarczanych na GPL, bez zmian poza przekodowaniem do UTF-8; gdy autorzy oferują kilka licencji, kolumna pokazuje tę, na której ERATA je redystrybuuje. Szczegóły: [dict/LICENSES.md](dict/LICENSES.md). W przypadku hr plik źródłowy podaje tylko „LGPL/SISSL”, więc wersja LGPL (2.1) nie jest tam określona.
 - **Reguły.** Każdy język dostaje także 12 wspólnych reguł i 2 kontrole stylu. Liczby to obiekty-reguły (wiele łączy kilka wzorców) i nic nie mówią o poprawności; najgłębszy jest rumuński, a en, es, pt, fr, la i rmy mają tylko kilka.
 - Dowolny inny słownik Hunspell można zaimportować jako parę `.aff` + `.dic` albo jako paczkę ZIP/`.oxt`/`.xpi` z jedną parą; wykrywacz języka zna tylko 27 języków powyżej. W pamięci zostają najwyżej cztery słowniki (LRU); spakowana paczka ma około 37 MB.
 
