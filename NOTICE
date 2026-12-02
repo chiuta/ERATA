@@ -1,20 +1,5 @@
-ERATA — NOTICE
+ERATA
+Copyright 2026 Alexandru-Ionuț Chiuță (Alexio) <alexio@trom.tf>
 
-ERATA code
-  Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). MIT licence: see LICENSE.
-  The JavaScript files in this package are built (esbuild) only from this project's own source (src/, extension/).
-  No third-party JavaScript library is bundled; the build fails if one is.
-
-Third-party data: Hunspell dictionaries (dict/)
-  The dictionaries are NOT covered by the MIT licence of the code. Each one stays under the licence(s) of its authors:
-    dict/LICENSES.md          table: language, pinned source, version, licences offered, licence used by ERATA
-    dict/meta.json            the same data in machine-readable form, with SHA-256 of every shipped file
-    dict/licenses/texts/      full text of every licence under which the files are redistributed
-    dict/licenses/notices/    the copyright and licence notices of the upstream projects (e.g. the SCOWL notice
-                              required for English), copied unchanged from the pinned upstream revision
-    dict/licenses/            licence text and source description of the dictionaries compiled for ERATA (crh, rmy, rue, sq, yi)
-  The code reads the .aff/.dic files at run time as data. Code and dictionaries are separate works distributed together
-  ("mere aggregation"); no dictionary is linked into, or modified by, the code. For the GPL dictionaries the complete
-  source is the shipped .aff/.dic pair itself. Files were only transcoded to UTF-8 where the upstream used another encoding.
-
-No warranty. See LICENSE and the licence texts above.
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+Versions released before 2026-12-02 were released under the MIT License.

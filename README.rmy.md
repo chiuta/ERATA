@@ -125,7 +125,7 @@ npm run build    # produces dist/chrome, dist/firefox, dist/safari
 `npm run pack` kerel vi arhive `.zip`.
 
 ## Licenca
-MIT — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Dikh [LICENSE](LICENSE). E lavustika inkludisarde inkeren e lengere korkore licence ([dict/LICENSES.md](dict/LICENSES.md)).
+Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Dikh [LICENSE](LICENSE). E lavustika inkludisarde inkeren e lengere korkore licence ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Sprijin
 Te si ERATA utilo tumenge, šaj sprijinisaren o dezvoltaripe: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).

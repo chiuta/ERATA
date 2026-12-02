@@ -125,7 +125,7 @@ npm run build    # dist/chrome, dist/firefox, dist/safari üretir
 `npm run pack` ayrıca `.zip` arşivleri oluşturur.
 
 ## Lisans
-MIT — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Bkz. [LICENSE](LICENSE). Yerleşik sözlükler kendi lisanslarını korur ([dict/LICENSES.md](dict/LICENSES.md)).
+Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Bkz. [LICENSE](LICENSE). Yerleşik sözlükler kendi lisanslarını korur ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Destek
 ERATA işinize yarıyorsa geliştirilmesine destek olabilirsiniz: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).

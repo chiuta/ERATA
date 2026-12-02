@@ -4,7 +4,7 @@
 
 Version : 0.5.1 · Dernière mise à jour : 28 novembre 2026
 
-ERATA est une extension de navigateur qui vérifie l’orthographe, la grammaire, la ponctuation et la typographie **entièrement sur votre appareil**. Pas de compte, pas de serveur, pas de télémétrie : votre texte ne quitte jamais votre ordinateur. Elle est développée en « clean-room » (voir [CLEANROOM.md](CLEANROOM.md)) et publiée sous licence MIT.
+ERATA est une extension de navigateur qui vérifie l’orthographe, la grammaire, la ponctuation et la typographie **entièrement sur votre appareil**. Pas de compte, pas de serveur, pas de télémétrie : votre texte ne quitte jamais votre ordinateur. Elle est développée en « clean-room » (voir [CLEANROOM.md](CLEANROOM.md)) et publiée sous licence Apache-2.0.
 
 ## Fonctionnalités
 - Fonctionne dans les champs `textarea`, `input` et `contenteditable`, y compris les éditeurs riches. Les soulignements sont dessinés sur une couche séparée et **ne modifient jamais le DOM de la page**.
@@ -125,7 +125,7 @@ npm run build    # produit dist/chrome, dist/firefox, dist/safari
 `npm run pack` crée en plus des archives `.zip`.
 
 ## Licence
-MIT — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Voir [LICENSE](LICENSE). Les dictionnaires inclus conservent leurs propres licences ([dict/LICENSES.md](dict/LICENSES.md)).
+Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Voir [LICENSE](LICENSE). Les dictionnaires inclus conservent leurs propres licences ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Soutien
 Si ERATA vous est utile, vous pouvez soutenir son développement : [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).

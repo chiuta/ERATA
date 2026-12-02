@@ -3,7 +3,7 @@ rue — Rusyn (Cyrillic) word list for ERATA
 Compiled 2026-11-28 by tools/dict-extra/corpus_build.py from the sources below; each keeps its own licence.
 
 1. lemkotools.rue.lemko 0.3.0 (Lemko lexical model), wordlist.tsv — 219 273 forms = 95 % of the entries.
-   MIT License, Copyright © 2026 lemko.tools (../licenses/MIT-lemkotools.txt).
+   Apache License 2.0, Copyright © 2026 lemko.tools (../licenses/Apache-2.0-lemkotools.txt).
    https://github.com/keymanapp/lexical-models/tree/master/release/lemkotools/lemkotools.rue.lemko
 2. MediaWiki core/extension messages “rue” — translatewiki.net translators (see "@metadata" of the files
    in MEDIAWIKI-MANIFEST.tsv). GPL-2.0-or-later (../licenses/MediaWiki-COPYING.txt).

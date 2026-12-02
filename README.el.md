@@ -125,7 +125,7 @@ npm run build    # δημιουργεί τα dist/chrome, dist/firefox, dist/saf
 Η εντολή `npm run pack` δημιουργεί επιπλέον αρχεία `.zip`.
 
 ## Άδεια χρήσης
-MIT — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Βλ. [LICENSE](LICENSE). Τα ενσωματωμένα λεξικά διατηρούν τις δικές τους άδειες ([dict/LICENSES.md](dict/LICENSES.md)).
+Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Βλ. [LICENSE](LICENSE). Τα ενσωματωμένα λεξικά διατηρούν τις δικές τους άδειες ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Υποστήριξη
 Αν το ERATA σάς φαίνεται χρήσιμο, μπορείτε να στηρίξετε την ανάπτυξή του: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).

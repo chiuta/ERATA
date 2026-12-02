@@ -125,7 +125,7 @@ npm run build    # dist/chrome, dist/firefox, dist/safari efficit
 `npm run pack` insuper archiva `.zip` creat.
 
 ## Licentia
-MIT — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Vide [LICENSE](LICENSE). Lexica inclusa suas licentias servant ([dict/LICENSES.md](dict/LICENSES.md)).
+Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Vide [LICENSE](LICENSE). Lexica inclusa suas licentias servant ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Subsidium
 Si ERATA tibi utilis est, eius elaborationem adiuvare potes: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).

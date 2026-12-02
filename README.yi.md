@@ -131,7 +131,7 @@ npm run build    # produces dist/chrome, dist/firefox, dist/safari
 `npm run pack` שאַפֿט נאָך `.zip`־אַרכיװן.
 
 ## ליצענץ
-MIT — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). זעט [LICENSE](LICENSE). די אײַנגעשלאָסענע װערטערביכער האַלטן זײערע אײגענע ליצענצן ([dict/LICENSES.md](dict/LICENSES.md)).
+Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). זעט [LICENSE](LICENSE). די אײַנגעשלאָסענע װערטערביכער האַלטן זײערע אײגענע ליצענצן ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## שטיצע
 אויב ERATA איז ניצלעך פֿאַר אײַך, קענט איר שטיצן די אַנטװיקלונג פֿון ERATA: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).

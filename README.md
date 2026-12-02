@@ -125,7 +125,7 @@ npm run build    # produces dist/chrome, dist/firefox, dist/safari
 `npm run pack` additionally creates `.zip` archives.
 
 ## Licence
-MIT — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). See [LICENSE](LICENSE). Bundled dictionaries keep their own licences ([dict/LICENSES.md](dict/LICENSES.md)).
+Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). See [LICENSE](LICENSE). Bundled dictionaries keep their own licences ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Support
 If ERATA is useful to you, you can support its development: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).

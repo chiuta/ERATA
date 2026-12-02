@@ -125,7 +125,7 @@ npm run build    # krijon dist/chrome, dist/firefox, dist/safari
 `npm run pack` krijon përveç kësaj arkiva `.zip`.
 
 ## Licenca
-MIT — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Shih [LICENSE](LICENSE). Fjalorët e përfshirë mbajnë licencat e tyre ([dict/LICENSES.md](dict/LICENSES.md)).
+Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Shih [LICENSE](LICENSE). Fjalorët e përfshirë mbajnë licencat e tyre ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Mbështetja
 Nëse ERATA ju është e dobishme, mund ta mbështetni zhvillimin e saj: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).

@@ -125,7 +125,7 @@ npm run build    # kreas dist/chrome, dist/firefox, dist/safari
 `npm run pack` krome kreas `.zip`-arkivojn.
 
 ## Permesilo
-MIT — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Vidu [LICENSE](LICENSE). La inkluzivitaj vortaroj konservas siajn proprajn permesilojn ([dict/LICENSES.md](dict/LICENSES.md)).
+Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Vidu [LICENSE](LICENSE). La inkluzivitaj vortaroj konservas siajn proprajn permesilojn ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Subteno
 Se ERATA utilas al vi, vi povas subteni ĝian evoluigon: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).

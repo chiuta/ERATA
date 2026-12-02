@@ -125,7 +125,7 @@ npm run build    # dist/chrome, dist/firefox, dist/safari yaratır
 `npm run pack` ilâveten `.zip` arhivlerini yaratır.
 
 ## Litsenziya
-MIT — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Baqıñız [LICENSE](LICENSE). Birge berilgen luğatlar öz litsenziyalarını saqlar ([dict/LICENSES.md](dict/LICENSES.md)).
+Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Baqıñız [LICENSE](LICENSE). Birge berilgen luğatlar öz litsenziyalarını saqlar ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Destek
 ERATA sizge faydalı olsa, onıñ inkişafına destek bermek mümkün: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).

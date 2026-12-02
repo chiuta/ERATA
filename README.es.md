@@ -4,7 +4,7 @@
 
 Versión: 0.5.1 · Última actualización: 28 de noviembre de 2026
 
-ERATA es una extensión de navegador que revisa ortografía, gramática, puntuación y tipografía **por completo en tu dispositivo**. Sin cuenta, sin servidor, sin telemetría: tu texto nunca sale de tu ordenador. Está desarrollada en modo «clean-room» (véase [CLEANROOM.md](CLEANROOM.md)) y publicada bajo licencia MIT.
+ERATA es una extensión de navegador que revisa ortografía, gramática, puntuación y tipografía **por completo en tu dispositivo**. Sin cuenta, sin servidor, sin telemetría: tu texto nunca sale de tu ordenador. Está desarrollada en modo «clean-room» (véase [CLEANROOM.md](CLEANROOM.md)) y publicada bajo licencia Apache-2.0.
 
 ## Funciones
 - Funciona en campos `textarea`, `input` y `contenteditable`, incluidos los editores enriquecidos. Los subrayados se dibujan en una capa aparte y **nunca modifican el DOM de la página**.
@@ -125,7 +125,7 @@ npm run build    # genera dist/chrome, dist/firefox, dist/safari
 `npm run pack` crea además archivos `.zip`.
 
 ## Licencia
-MIT — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Véase [LICENSE](LICENSE). Los diccionarios incluidos conservan sus propias licencias ([dict/LICENSES.md](dict/LICENSES.md)).
+Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Véase [LICENSE](LICENSE). Los diccionarios incluidos conservan sus propias licencias ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Apoyo
 Si ERATA te resulta útil, puedes apoyar su desarrollo: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).

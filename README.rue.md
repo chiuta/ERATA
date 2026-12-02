@@ -125,7 +125,7 @@ npm run build    # творит dist/chrome, dist/firefox, dist/safari
 Команда `npm run pack` додатково створює архівы `.zip`.
 
 ## Ліцензія
-MIT — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Глядьте [LICENSE](LICENSE). Вбудованы словникы мають свої властны ліцензії ([dict/LICENSES.md](dict/LICENSES.md)).
+Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Глядьте [LICENSE](LICENSE). Вбудованы словникы мають свої властны ліцензії ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Підтримка
 Кедь ERATA вам помагає, можете підпоровати єй розвиток: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
