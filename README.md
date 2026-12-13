@@ -124,6 +124,15 @@ npm run build    # produces dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` additionally creates `.zip` archives.
 
+## Bundled dictionaries and the GPL
+
+ERATA's own code is Apache-2.0. The spelling dictionaries in `dict/` (and `dict-extra/`) are **third-party data under their own licences, not Apache-2.0**. Several are GPL-only: de, it, cs, bg, mk, eo, la, sq, yi and crh (GPL-2.0 or GPL-3.0, see the table above); rmy and rue are aggregates that include GPL-2.0-or-later parts.
+
+- The dictionaries are separate data files that the code reads at run time (a parser of its own, nothing linked in); the package is a simple *aggregation* of Apache-2.0 code and GPL data. Which licence applies to which file, with the upstream source and version, is in [`dict/LICENSES.md`](dict/LICENSES.md), [`dict/meta.json`](dict/meta.json) and [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md); the licence texts and notices are in `dict/licenses/` and `dict-extra/`.
+- **If you redistribute the whole package** (the extension, a fork, a mirror), you must comply with the GPL for those dictionary files: keep the licence text and copyright notices, state that they are under the GPL, and offer the complete source. For these files the source is the shipped `.aff`/`.dic` pair itself (unmodified apart from UTF-8 transcoding where noted); do not strip the headers or the `licenses/` folders.
+- If you do not want GPL files in your distribution, remove those dictionaries (and their entries in `dict/meta.json`) from your copy; the code works without them, with fewer languages.
+- Whether this aggregation is enough under the GPL in your jurisdiction is a legal question that this project has **not** had reviewed; if it matters to you, ask a lawyer.
+
 ## Licence
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). See [LICENSE](LICENSE). Bundled dictionaries keep their own licences ([dict/LICENSES.md](dict/LICENSES.md)).
 

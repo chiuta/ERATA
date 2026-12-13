@@ -124,6 +124,15 @@ npm run build    # produce dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` creează în plus arhive `.zip`.
 
+## Dicționare incluse și GPL
+
+Codul ERATA este Apache-2.0. Dicționarele ortografice din `dict/` (și `dict-extra/`) sunt **date terțe sub licențele lor proprii, nu Apache-2.0**. Mai multe sunt doar GPL: de, it, cs, bg, mk, eo, la, sq, yi și crh (GPL-2.0 sau GPL-3.0, vezi tabelul de mai sus); rmy și rue sunt agregate care includ părți GPL-2.0-sau-ulterior.
+
+- Dicționarele sunt fișiere de date separate, citite la rulare de codul ERATA (cu un parser propriu, nimic legat static); pachetul este o simplă *agregare* de cod Apache-2.0 și date GPL. Ce licență se aplică fiecărui fișier, cu sursa și versiunea din amonte, este în [`dict/LICENSES.md`](dict/LICENSES.md), [`dict/meta.json`](dict/meta.json) și [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md); textele licențelor și notificările sunt în `dict/licenses/` și `dict-extra/`.
+- **Dacă redistribuiți întregul pachet** (extensia, un fork, o oglindă), trebuie să respectați GPL pentru acele dicționare: păstrați textul licenței și notificările de drepturi de autor, indicați că sunt sub GPL și oferiți sursa completă. Pentru aceste fișiere sursa este chiar perechea `.aff`/`.dic` livrată (nemodificată, în afară de transcodarea în UTF-8 acolo unde e menționat); nu ștergeți antetele și dosarele `licenses/`.
+- Dacă nu doriți fișiere GPL în distribuția dumneavoastră, eliminați acele dicționare (și intrările lor din `dict/meta.json`) din copia proprie; codul funcționează și fără ele, cu mai puține limbi.
+- Dacă această agregare este suficientă sub GPL în jurisdicția dumneavoastră este o chestiune juridică pe care proiectul **nu** a verificat-o cu un jurist; dacă contează pentru dumneavoastră, consultați un avocat.
+
 ## Licență
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Vezi [LICENSE](LICENSE). Dicționarele incluse au licențe proprii ([dict/LICENSES.md](dict/LICENSES.md)).
 
