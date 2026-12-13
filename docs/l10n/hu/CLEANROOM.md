@@ -20,7 +20,7 @@ Az ERATA a nulláról íródott. **Nem tartalmazza** a LanguageTool vagy bármel
 - A `docs/COMPARISON.md` összehasonlítása kizárólag nyilvános termékoldalakra, dokumentációra és áruházi adatlapokra támaszkodik.
 
 ## A szótárak harmadik féltől származó adatok
-A `dict/` mappában lévő szótárak **nem** részei a „clean-room” kódnak, és **nem** tartoznak az ERATA MIT-licence alá. Ezek független Hunspell-projektek, amelyeket külön adatfájlként, a saját licencük alatt szállítunk (GPL, LGPL, MPL, BSD, MIT és mások), az ERATA pedig a saját elemzőjével olvassa be őket. A `dict/LICENSES.md` minden fájlhoz felsorolja a forrást, a verziót, az eredeti (upstream) kiadás dátumát és a licencet.
+A `dict/` mappában lévő szótárak **nem** részei a „clean-room” kódnak, és **nem** tartoznak az ERATA Apache-2.0-licence alá. Ezek független Hunspell-projektek, amelyeket külön adatfájlként, a saját licencük alatt szállítunk (GPL, LGPL, MPL, BSD, MIT és mások), az ERATA pedig a saját elemzőjével olvassa be őket. A `dict/LICENSES.md` minden fájlhoz felsorolja a forrást, a verziót, az eredeti (upstream) kiadás dátumát és a licencet.
 
 Három szótár nem létezett kész Hunspell-projektként, ezeket **ez a projekt állította össze szabad forrásokból**, a források megjelölésével: a krími tatár (a szabad Apertium elemzővel generált alakok és szabad szövegek), a ruszin és a romani (szabad lexikai erőforrásokból és szabad szövegekből származó szólisták). Minden bejegyzés hivatkozott forrásból származik; kitalált szavak nincsenek. Ezek részleges lefedettségű szólisták, az összeállító szkriptek pedig a `tools/dict-extra/` mappában találhatók.
 

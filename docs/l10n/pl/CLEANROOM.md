@@ -20,7 +20,7 @@ ERATA została napisana od zera. **Nie zawiera i nie wywodzi się z** kodu, regu
 - Porównanie w `docs/COMPARISON.md` opiera się wyłącznie na publicznych stronach produktów, dokumentacji i opisach w sklepach z rozszerzeniami.
 
 ## Słowniki to dane stron trzecich
-Słowniki w `dict/` **nie** są częścią kodu clean-room i **nie** są objęte licencją MIT projektu ERATA. Są to niezależne projekty Hunspell, dostarczane jako osobne pliki danych na własnych licencjach (GPL, LGPL, MPL, BSD, MIT i inne), a ERATA odczytuje je własnym parserem. `dict/LICENSES.md` podaje dla każdego pliku źródło, wersję, datę wydania źródłowego i licencję.
+Słowniki w `dict/` **nie** są częścią kodu clean-room i **nie** są objęte licencją Apache-2.0 projektu ERATA. Są to niezależne projekty Hunspell, dostarczane jako osobne pliki danych na własnych licencjach (GPL, LGPL, MPL, BSD, MIT i inne), a ERATA odczytuje je własnym parserem. `dict/LICENSES.md` podaje dla każdego pliku źródło, wersję, datę wydania źródłowego i licencję.
 
 Trzy słowniki nie istniały jako gotowe projekty Hunspell i zostały **zbudowane przez ten projekt z wolnych źródeł**, z podaniem pochodzenia: krymskotatarski (formy wygenerowane wolnym analizatorem Apertium oraz wolne teksty), rusiński i romski (listy wyrazów z wolnych zasobów leksykalnych i wolnych tekstów). Każdy wpis pochodzi z cytowanego źródła; żadnych wyrazów nie wymyślono. Są to listy wyrazów o częściowym pokryciu, a skrypty budujące znajdują się w `tools/dict-extra/`.
 

@@ -20,7 +20,7 @@ ERATA je napisana ispočetka. **Ne sadrži i nije izvedena iz** koda, pravila (X
 - Usporedba u `docs/COMPARISON.md` oslanja se isključivo na javne stranice proizvoda, dokumentaciju i opise u trgovinama proširenja.
 
 ## Rječnici su podaci trećih strana
-Rječnici u `dict/` **nisu** dio clean-room koda i **nisu** pod licencijom MIT projekta ERATA. To su neovisni Hunspell projekti, isporučeni kao zasebne podatkovne datoteke pod vlastitim licencijama (GPL, LGPL, MPL, BSD, MIT i druge), a ERATA ih čita vlastitim parserom. `dict/LICENSES.md` za svaku datoteku navodi izvor, verziju, datum izvornog izdanja i licenciju.
+Rječnici u `dict/` **nisu** dio clean-room koda i **nisu** pod licencijom Apache-2.0 projekta ERATA. To su neovisni Hunspell projekti, isporučeni kao zasebne podatkovne datoteke pod vlastitim licencijama (GPL, LGPL, MPL, BSD, MIT i druge), a ERATA ih čita vlastitim parserom. `dict/LICENSES.md` za svaku datoteku navodi izvor, verziju, datum izvornog izdanja i licenciju.
 
 Tri rječnika nisu postojala kao gotovi Hunspell projekti te ih je **ovaj projekt izradio iz slobodnih izvora**, uz navođenje podrijetla: krimskotatarski (oblici generirani slobodnim analizatorom Apertium i slobodni tekstovi), rusinski i romski (popisi riječi iz slobodnih leksičkih resursa i slobodnih tekstova). Svaka natuknica potječe iz navedenog izvora; nijedna riječ nije izmišljena. Riječ je o popisima riječi s djelomičnom pokrivenošću, a skripte za izradu nalaze se u `tools/dict-extra/`.
 

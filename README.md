@@ -109,7 +109,7 @@ Full write-up with sources and caveats: [docs/COMPARISON.md](docs/COMPARISON.md)
 - No Google Docs (canvas editor), no mobile, no desktop or word-processor integration.
 - Automated browser tests run on Chromium only. Firefox passes `web-ext lint` but has not been run in a browser here. Safari is untested.
 - Crimean Tatar, Rusyn and Romani have only partial word lists: spelling is off by default and produces more false alarms when enabled. The other dictionaries differ in age and quality (several date from 2017–2019).
-- Bundled GPL dictionaries are shipped under their own licences, not MIT. The package is about 37 MB zipped (about 150 MB unpacked) because it carries 30 dictionaries.
+- Bundled GPL dictionaries are shipped under their own licences, not Apache-2.0. The package is about 37 MB zipped (about 150 MB unpacked) because it carries 30 dictionaries.
 - The interface and document translations are unreviewed machine translations, and the evaluation sets were written by the author, so they are not an independent benchmark.
 - No independent accessibility audit.
 - The project is new (first releases dated 18 November 2026): no user base or track record yet.

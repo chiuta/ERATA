@@ -109,7 +109,7 @@ A teljes változat forrásokkal és fenntartásokkal: [docs/COMPARISON.md](docs/
 - Nincs Google Docs (vászonalapú szerkesztő), nincs mobil, nincs asztali vagy szövegszerkesztő-integráció.
 - Az automatikus tesztek csak Chromiumon futnak. A Firefox átmegy a `web-ext lint` ellenőrzésen, de itt böngészőben nem futtattuk. A Safari nincs tesztelve.
 - A krími tatárnak, a ruszinnak és a romaninak csak részleges szólistája van: a helyesírás-ellenőrzés alapból ki van kapcsolva, bekapcsolva több téves riasztást ad. A többi szótár kora és minősége eltér (néhány 2017–2019-es).
-- A beépített GPL-szótárak saját licencükkel szállnak, nem MIT alatt. A csomag tömörítve kb. 37 MB (kicsomagolva kb. 150 MB), mert 30 szótárat tartalmaz.
+- A beépített GPL-szótárak saját licencükkel szállnak, nem Apache-2.0 alatt. A csomag tömörítve kb. 37 MB (kicsomagolva kb. 150 MB), mert 30 szótárat tartalmaz.
 - A felület és a dokumentumok fordításai átnézetlen gépi fordítások, az értékelési készleteket pedig a szerző írta, így nem független mércék.
 - Nincs független akadálymentességi audit.
 - A projekt új (az első kiadások 2026. november 18-i keltezésűek): még nincs felhasználói bázis és előzmény.

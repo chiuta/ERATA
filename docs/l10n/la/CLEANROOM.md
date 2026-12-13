@@ -20,7 +20,7 @@ ERATA ab initio scripta est. Codicem, regulas (XML/Java), data vel nuntiorum tex
 - Comparatio in `docs/COMPARISON.md` solis paginis publicis productorum, documentis et paginis in tabernis applicationum nititur.
 
 ## Lexica sunt data tertiarum partium
-Lexica in `dict/` posita pars codicis clean-room **non** sunt neque sub licentia MIT programmatis ERATA **sunt**. Incepta Hunspell sui iuris sunt, quae ut fasciculi datorum separati sub licentiis suis (GPL, LGPL, MPL, BSD, MIT et aliis) traduntur, et ERATA ea analysatro suo proprio legit. `dict/LICENSES.md` pro quoque fasciculo fontem, versionem, diem editionis originalis et licentiam enumerat.
+Lexica in `dict/` posita pars codicis clean-room **non** sunt neque sub licentia Apache-2.0 programmatis ERATA **sunt**. Incepta Hunspell sui iuris sunt, quae ut fasciculi datorum separati sub licentiis suis (GPL, LGPL, MPL, BSD, MIT et aliis) traduntur, et ERATA ea analysatro suo proprio legit. `dict/LICENSES.md` pro quoque fasciculo fontem, versionem, diem editionis originalis et licentiam enumerat.
 
 Tria lexica ut incepta Hunspell parata non exstabant et **ab hoc incepto ex fontibus liberis constructa sunt**, auctoribus nominatis: Tataricum Crimaeum (formae analysatro libero Apertium generatae necnon textus liberi), Ruthenicum et Romanicum Zingaricum (indices verborum ex opibus lexicis liberis et textibus liberis). Unumquodque lemma ex fonte citato venit; nulla verba ficta sunt. Indices verborum sunt qui linguam ex parte tantum tegunt, et scripta constructionis in `tools/dict-extra/` inveniuntur.
 

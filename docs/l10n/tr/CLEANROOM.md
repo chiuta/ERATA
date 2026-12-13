@@ -20,7 +20,7 @@ ERATA sıfırdan yazılmıştır. LanguageTool'un ya da başka herhangi bir yaz�
 - `docs/COMPARISON.md` dosyasındaki karşılaştırma yalnızca herkese açık ürün sayfalarına, belgelere ve mağaza kayıtlarına dayanır.
 
 ## Sözlükler üçüncü taraf verileridir
-`dict/` içindeki sözlükler clean-room kodunun parçası **değildir** ve ERATA'nın MIT lisansı kapsamında **değildir**. Bunlar bağımsız Hunspell projeleridir; kendi lisansları (GPL, LGPL, MPL, BSD, MIT ve diğerleri) altında ayrı veri dosyaları olarak dağıtılır ve ERATA bunları kendi ayrıştırıcısıyla okur. `dict/LICENSES.md`, her dosya için kaynağı, sürümü, yukarı akış (upstream) tarihini ve lisansı listeler.
+`dict/` içindeki sözlükler clean-room kodunun parçası **değildir** ve ERATA'nın Apache-2.0 lisansı kapsamında **değildir**. Bunlar bağımsız Hunspell projeleridir; kendi lisansları (GPL, LGPL, MPL, BSD, MIT ve diğerleri) altında ayrı veri dosyaları olarak dağıtılır ve ERATA bunları kendi ayrıştırıcısıyla okur. `dict/LICENSES.md`, her dosya için kaynağı, sürümü, yukarı akış (upstream) tarihini ve lisansı listeler.
 
 Üç sözlük hazır Hunspell projesi olarak mevcut değildi ve atıf yapılarak **bu proje tarafından özgür kaynaklardan oluşturuldu**: Kırım Tatarcası (özgür Apertium çözümleyicisiyle üretilen biçimler ve özgür metinler), Rusince ve Romanca (özgür sözlüksel kaynaklardan ve özgür metinlerden alınan sözcük listeleri). Her girdi, belirtilen bir kaynaktan gelir; hiçbir sözcük uydurulmamıştır. Bunlar kısmi kapsama sahip sözcük listeleridir ve derleme betikleri `tools/dict-extra/` içindedir.
 

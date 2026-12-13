@@ -109,7 +109,7 @@ Rapoarto komplet le surse thaj e rezerve: [docs/COMPARISON.md](docs/COMPARISON.m
 - Nane Google Docs (jekh editor pe canvas), nane mobilo, nane integrare pe desktop vaj ande procesora de tekst.
 - E teste automate ande browser rulisaren numaj pe Chromium. Firefox si lačho ande `web-ext lint`, numaj kathe nane rulisardo ande browser. Safari nane testisardo.
 - O krimtatarikano, o rusinikano thaj o romani si len samo dujto-kotor listi alavengi: i ortografija si mek naj ažutisardi thaj, kana ažutisardol, del buteder falša alarme. E avre rečnikura si diferentne pe phurimos thaj kvaliteto (nesave si katar o 2017–2019).
-- E GPL rečnikura andre si bičhalde tel peskre licence, na MIT. O paketo si cca 37 MB phandlo (cca 150 MB putardo) kaj si les 30 rečnikura.
+- E GPL rečnikura andre si bičhalde tel peskre licence, na Apache-2.0. O paketo si cca 37 MB phandlo (cca 150 MB putardo) kaj si les 30 rečnikura.
 - E prevodura e interfejsosqe thaj e dokumenturengere si mašinska prevodura bi te dikhen len, thaj e setura e procenakere ramosarda o autori, ando kado si na nezavisno merilo.
 - Nane audit independento vaš accesibilitate.
 - O proiekto si nevo (e jekhte versii si katar 18 noemvri 2026): dži akana nane bazo de utilizatori thaj nane istorik.

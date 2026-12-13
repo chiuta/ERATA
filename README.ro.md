@@ -109,7 +109,7 @@ Varianta completă, cu surse și rezerve: [docs/COMPARISON.md](docs/COMPARISON.m
 - Fără Google Docs (editor pe canvas), fără mobil, fără integrare desktop sau în procesoare de text.
 - Testele automate rulează doar în Chromium. Firefox trece `web-ext lint`, dar nu a fost rulat într-un browser aici. Safari e netestat.
 - Tătara crimeeană, rusina și romani au doar liste parțiale de cuvinte: ortografia este dezactivată implicit și produce mai multe alarme false când e activată. Celelalte dicționare diferă ca vechime și calitate (unele datează din 2017–2019).
-- Dicționarele GPL incluse sunt livrate sub propriile licențe, nu sub MIT. Pachetul are cam 37 MB arhivat (cam 150 MB despachetat), pentru că include 30 de dicționare.
+- Dicționarele GPL incluse sunt livrate sub propriile licențe, nu sub Apache-2.0. Pachetul are cam 37 MB arhivat (cam 150 MB despachetat), pentru că include 30 de dicționare.
 - Traducerile interfeței și ale documentelor sunt traduceri automate nerevizuite, iar seturile de evaluare au fost scrise de autor, deci nu sunt un etalon independent.
 - Fără audit independent de accesibilitate.
 - Proiectul e nou (primele versiuni din 18 noiembrie 2026): nu are încă utilizatori sau istoric.

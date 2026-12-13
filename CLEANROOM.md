@@ -20,7 +20,7 @@ ERATA is written from scratch. It **does not contain and is not derived from** t
 - The comparison in `docs/COMPARISON.md` relies only on public product pages, documentation and store listings.
 
 ## Dictionaries are third-party data
-The dictionaries in `dict/` are **not** part of the clean-room code and are **not** under the MIT licence of ERATA. They are independent Hunspell projects, shipped as separate data files under their own licences (GPL, LGPL, MPL, BSD, MIT and others), and ERATA reads them with its own parser. `dict/LICENSES.md` lists, for every file, the source, the version, the upstream date and the licence.
+The dictionaries in `dict/` are **not** part of the clean-room code and are **not** under the Apache-2.0 licence of ERATA. They are independent Hunspell projects, shipped as separate data files under their own licences (GPL, LGPL, MPL, BSD, MIT and others), and ERATA reads them with its own parser. `dict/LICENSES.md` lists, for every file, the source, the version, the upstream date and the licence.
 
 Three dictionaries did not exist as ready-made Hunspell projects and were **built by this project from free sources**, with attribution: Crimean Tatar (forms generated with the free Apertium analyser plus free texts), Rusyn and Romani (word lists from free lexical resources and free texts). Every entry comes from a cited source; no words were invented. They are word lists with partial coverage, and the build scripts are in `tools/dict-extra/`.
 

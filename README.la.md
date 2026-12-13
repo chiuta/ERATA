@@ -109,7 +109,7 @@ Expositio plena cum fontibus et cautionibus: [docs/COMPARISON.md](docs/COMPARISO
 - Nullum Google Docs (editor canvas), nulla versio mobilis, nulla coniunctio cum applicationibus mensalibus aut cum programmatibus textui tractando.
 - Probationes automaticae navigatri in Chromium solo aguntur. Firefox `web-ext lint` superat, sed hic in navigatro actus non est. Safari probatus non est.
 - Tatarica Crimaea, Rusinica et Romani indices verborum partiales tantum habent: orthographia ex condicione deactivata est et, activata, plura falsa monita dat. Cetera lexica aetate et qualitate differunt (nonnulla ex annis 2017–2019 sunt).
-- Lexica GPL insita sub propriis licentiis traduntur, non sub MIT. Fasciculus compressus circiter 37 MB pendit (circiter 150 MB expansus), quia 30 lexica continet.
+- Lexica GPL insita sub propriis licentiis traduntur, non sub Apache-2.0. Fasciculus compressus circiter 37 MB pendit (circiter 150 MB expansus), quia 30 lexica continet.
 - Translationes interfaciei et documentorum sunt translationes automaticae non recognitae, et copias aestimationis auctor scripsit, itaque non sunt norma independens.
 - Nulla recognitio accessibilitatis sui iuris.
 - Inceptum novum est (primae editiones die 18 Novembris 2026 datae sunt): nondum usores habet neque famam usu comprobatam.

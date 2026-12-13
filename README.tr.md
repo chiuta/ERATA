@@ -109,7 +109,7 @@ Kaynaklar ve çekincelerle birlikte tam metin: [docs/COMPARISON.md](docs/COMPARI
 - Google Docs yok (canvas tabanlı düzenleyici), mobil yok, masaüstü veya kelime işlemci entegrasyonu yok.
 - Otomatik tarayıcı testleri yalnızca Chromium'da çalışır. Firefox `web-ext lint` denetiminden geçer ancak burada bir tarayıcıda çalıştırılmamıştır. Safari test edilmemiştir.
 - Kırım Tatarcası, Rusinçe ve Romanice yalnızca kısmi sözcük listelerine sahiptir: yazım denetimi varsayılan olarak kapalıdır ve açıldığında daha fazla yanlış alarm üretir. Diğer sözlükler yaş ve kalite bakımından farklıdır (bazıları 2017–2019 tarihlidir).
-- Dahil edilen GPL sözlükleri MIT altında değil, kendi lisansları altında dağıtılır. Paket 30 sözlük içerdiği için sıkıştırılmış hâlde yaklaşık 37 MB’tır (açılmış hâlde yaklaşık 150 MB).
+- Dahil edilen GPL sözlükleri Apache-2.0 altında değil, kendi lisansları altında dağıtılır. Paket 30 sözlük içerdiği için sıkıştırılmış hâlde yaklaşık 37 MB’tır (açılmış hâlde yaklaşık 150 MB).
 - Arayüz ve belge çevirileri gözden geçirilmemiş makine çevirileridir; değerlendirme kümelerini de yazar yazmıştır, dolayısıyla bağımsız bir ölçüt değildir.
 - Bağımsız bir erişilebilirlik denetimi yok.
 - Proje yeni (ilk sürümler 18 Kasım 2026 tarihli): henüz bir kullanıcı kitlesi ya da geçmiş performansı yok.

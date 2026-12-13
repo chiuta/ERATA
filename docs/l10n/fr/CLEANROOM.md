@@ -20,7 +20,7 @@ ERATA est écrit de zéro. Il **ne contient pas et ne dérive pas** du code, des
 - La comparaison de `docs/COMPARISON.md` s'appuie uniquement sur des pages produit publiques, de la documentation et des fiches de boutiques d'extensions.
 
 ## Les dictionnaires sont des données tierces
-Les dictionnaires de `dict/` ne font **pas** partie du code clean-room et ne sont **pas** sous la licence MIT d'ERATA. Ce sont des projets Hunspell indépendants, livrés comme fichiers de données séparés sous leurs propres licences (GPL, LGPL, MPL, BSD, MIT et autres), et ERATA les lit avec son propre analyseur. `dict/LICENSES.md` indique, pour chaque fichier, la source, la version, la date amont et la licence.
+Les dictionnaires de `dict/` ne font **pas** partie du code clean-room et ne sont **pas** sous la licence Apache-2.0 d'ERATA. Ce sont des projets Hunspell indépendants, livrés comme fichiers de données séparés sous leurs propres licences (GPL, LGPL, MPL, BSD, MIT et autres), et ERATA les lit avec son propre analyseur. `dict/LICENSES.md` indique, pour chaque fichier, la source, la version, la date amont et la licence.
 
 Trois dictionnaires n'existaient pas sous forme de projets Hunspell prêts à l'emploi et ont été **construits par ce projet à partir de sources libres**, avec attribution : le tatar de Crimée (formes générées avec l'analyseur libre Apertium, complétées par des textes libres), le ruthène et le romani (listes de mots tirées de ressources lexicales libres et de textes libres). Chaque entrée provient d'une source citée ; aucun mot n'a été inventé. Ce sont des listes de mots à couverture partielle, et les scripts de construction se trouvent dans `tools/dict-extra/`.
 

@@ -109,7 +109,7 @@ Cjelovit pregled s izvorima i napomenama: [docs/COMPARISON.md](docs/COMPARISON.m
 - Nema Google Docs (uređivač na canvasu), nema mobilnih aplikacija, nema desktop aplikacije ni integracije s programima za obradu teksta.
 - Automatizirani testovi u pregledniku izvode se samo na Chromiumu. Firefox prolazi `web-ext lint`, ali ovdje nije pokretan u pregledniku. Safari nije testiran.
 - Krimskotatarski, rusinski i romski imaju samo djelomične popise riječi: pravopis je prema zadanim postavkama isključen, a kad se uključi daje više lažnih uzbuna. Ostali rječnici razlikuju se po starosti i kvaliteti (neki potječu iz 2017.–2019.).
-- Ugrađeni GPL rječnici isporučuju se pod vlastitim licencijama, a ne pod MIT-om. Paket ima oko 37 MB zapakiran (oko 150 MB raspakiran) jer sadrži 30 rječnika.
+- Ugrađeni GPL rječnici isporučuju se pod vlastitim licencijama, a ne pod licencijom Apache-2.0. Paket ima oko 37 MB zapakiran (oko 150 MB raspakiran) jer sadrži 30 rječnika.
 - Prijevodi sučelja i dokumenata nepregledani su strojni prijevodi, a skupove za procjenu napisao je autor, pa nisu neovisno mjerilo.
 - Nema neovisne revizije pristupačnosti.
 - Projekt je nov (prva izdanja datiraju od 18. studenoga 2026.): još nema korisničke baze ni povijesti rada.

@@ -109,7 +109,7 @@ Versione completa, con fonti e riserve: [docs/COMPARISON.md](docs/COMPARISON.md)
 - Niente Google Docs (editor su canvas), niente mobile, nessuna integrazione desktop o con i programmi di videoscrittura.
 - I test automatici girano solo su Chromium. Firefox supera `web-ext lint` ma qui non è stato eseguito in un browser. Safari non è testato.
 - Tataro di Crimea, ruteno e romaní hanno solo liste di parole parziali: l’ortografia è disattivata per impostazione predefinita e, se attivata, produce più falsi allarmi. Gli altri dizionari differiscono per età e qualità (alcuni risalgono al 2017–2019).
-- I dizionari GPL inclusi sono distribuiti con le proprie licenze, non MIT. Il pacchetto è di circa 37 MB compresso (circa 150 MB scompattato) perché contiene 30 dizionari.
+- I dizionari GPL inclusi sono distribuiti con le proprie licenze, non Apache-2.0. Il pacchetto è di circa 37 MB compresso (circa 150 MB scompattato) perché contiene 30 dizionari.
 - Le traduzioni dell’interfaccia e dei documenti sono traduzioni automatiche non riviste, e i set di valutazione sono stati scritti dall’autore: non sono un riferimento indipendente.
 - Nessun audit di accessibilità indipendente.
 - Il progetto è nuovo (prime versioni del 18 novembre 2026): non ha ancora utenti né storia alle spalle.

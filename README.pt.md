@@ -109,7 +109,7 @@ Versão completa, com fontes e ressalvas: [docs/COMPARISON.md](docs/COMPARISON.m
 - Sem Google Docs (editor em canvas), sem telemóvel, sem integração de ambiente de trabalho nem com processadores de texto.
 - Os testes automáticos correm apenas no Chromium. O Firefox passa o `web-ext lint`, mas aqui não foi executado num navegador. O Safari não foi testado.
 - O tártaro da Crimeia, o rusino e o romani só têm listas de palavras parciais: a ortografia está desativada por predefinição e produz mais falsos alarmes quando ativada. Os outros dicionários diferem em idade e qualidade (vários datam de 2017–2019).
-- Os dicionários GPL incluídos são distribuídos sob as suas próprias licenças, não MIT. O pacote tem cerca de 37 MB comprimido (cerca de 150 MB descomprimido) porque inclui 30 dicionários.
+- Os dicionários GPL incluídos são distribuídos sob as suas próprias licenças, não Apache-2.0. O pacote tem cerca de 37 MB comprimido (cerca de 150 MB descomprimido) porque inclui 30 dicionários.
 - As traduções da interface e dos documentos são traduções automáticas não revistas, e os conjuntos de avaliação foram escritos pelo autor, pelo que não são uma referência independente.
 - Sem auditoria de acessibilidade independente.
 - O projeto é recente (primeiras versões de 18 de novembro de 2026): ainda não tem utilizadores nem historial.

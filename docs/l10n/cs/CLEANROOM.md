@@ -20,7 +20,7 @@ ERATA je napsána od základu. **Neobsahuje a není odvozena z** kódu, pravidel
 - Srovnání v `docs/COMPARISON.md` vychází pouze z veřejných stránek produktů, dokumentace a záznamů v obchodech s rozšířeními.
 
 ## Slovníky jsou data třetích stran
-Slovníky v `dict/` **nejsou** součástí kódu clean-room a **nevztahuje se** na ně licence MIT projektu ERATA. Jde o nezávislé projekty Hunspell, dodávané jako samostatné datové soubory pod vlastními licencemi (GPL, LGPL, MPL, BSD, MIT a další), a ERATA je čte vlastním parserem. `dict/LICENSES.md` uvádí u každého souboru zdroj, verzi, datum původního vydání a licenci.
+Slovníky v `dict/` **nejsou** součástí kódu clean-room a **nevztahuje se** na ně licence Apache-2.0 projektu ERATA. Jde o nezávislé projekty Hunspell, dodávané jako samostatné datové soubory pod vlastními licencemi (GPL, LGPL, MPL, BSD, MIT a další), a ERATA je čte vlastním parserem. `dict/LICENSES.md` uvádí u každého souboru zdroj, verzi, datum původního vydání a licenci.
 
 Tři slovníky neexistovaly jako hotové projekty Hunspell a **sestavil je tento projekt ze svobodných zdrojů**, s uvedením původu: krymská tatarština (tvary vygenerované svobodným analyzátorem Apertium a doplněné ze svobodných textů), rusínština a romština (seznamy slov ze svobodných lexikálních zdrojů a svobodných textů). Každá položka pochází z citovaného zdroje; žádná slova nebyla vymyšlena. Jde o seznamy slov s částečným pokrytím a skripty pro jejich sestavení jsou v `tools/dict-extra/`.
 

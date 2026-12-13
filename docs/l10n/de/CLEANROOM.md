@@ -20,7 +20,7 @@ ERATA ist von Grund auf neu geschrieben. Es **enthält weder** den Code, die Reg
 - Der Vergleich in `docs/COMPARISON.md` stützt sich ausschließlich auf öffentliche Produktseiten, Dokumentation und Store-Einträge.
 
 ## Wörterbücher sind Daten Dritter
-Die Wörterbücher in `dict/` sind **nicht** Teil des Clean-Room-Codes und stehen **nicht** unter der MIT-Lizenz von ERATA. Sie sind unabhängige Hunspell-Projekte, die als separate Datendateien unter ihren eigenen Lizenzen (GPL, LGPL, MPL, BSD, MIT und anderen) ausgeliefert werden, und ERATA liest sie mit seinem eigenen Parser. `dict/LICENSES.md` nennt für jede Datei die Quelle, die Version, das Datum des Upstream-Stands und die Lizenz.
+Die Wörterbücher in `dict/` sind **nicht** Teil des Clean-Room-Codes und stehen **nicht** unter der Apache-2.0-Lizenz von ERATA. Sie sind unabhängige Hunspell-Projekte, die als separate Datendateien unter ihren eigenen Lizenzen (GPL, LGPL, MPL, BSD, MIT und anderen) ausgeliefert werden, und ERATA liest sie mit seinem eigenen Parser. `dict/LICENSES.md` nennt für jede Datei die Quelle, die Version, das Datum des Upstream-Stands und die Lizenz.
 
 Drei Wörterbücher gab es nicht als fertige Hunspell-Projekte; sie wurden **von diesem Projekt aus freien Quellen erstellt**, mit Quellenangabe: Krimtatarisch (Formen, die mit dem freien Apertium-Analysator erzeugt wurden, sowie freie Texte), Russinisch und Romani (Wortlisten aus freien lexikalischen Ressourcen und freien Texten). Jeder Eintrag stammt aus einer angegebenen Quelle; es wurden keine Wörter erfunden. Es handelt sich um Wortlisten mit teilweiser Abdeckung, und die Build-Skripte liegen in `tools/dict-extra/`.
 

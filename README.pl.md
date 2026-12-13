@@ -109,7 +109,7 @@ Pełne zestawienie ze źródłami i zastrzeżeniami: [docs/COMPARISON.md](docs/C
 - Brak Google Docs (edytor oparty na canvas), urządzeń mobilnych oraz integracji z komputerem i edytorami tekstu.
 - Automatyczne testy w przeglądarce działają tylko w Chromium. Firefox przechodzi `web-ext lint`, ale nie był tu uruchamiany w przeglądarce. Safari nie było testowane.
 - Krymskotatarski, rusiński i romski mają tylko częściowe listy słów: pisownia jest domyślnie wyłączona, a po włączeniu daje więcej fałszywych alarmów. Pozostałe słowniki różnią się wiekiem i jakością (niektóre pochodzą z lat 2017–2019).
-- Wbudowane słowniki GPL są dostarczane na własnych licencjach, a nie MIT. Paczka ma około 37 MB po spakowaniu (około 150 MB po rozpakowaniu), bo zawiera 30 słowników.
+- Wbudowane słowniki GPL są dostarczane na własnych licencjach, a nie Apache-2.0. Paczka ma około 37 MB po spakowaniu (około 150 MB po rozpakowaniu), bo zawiera 30 słowników.
 - Tłumaczenia interfejsu i dokumentów są niezweryfikowanymi tłumaczeniami maszynowymi, a zestawy oceny napisał autor, więc nie są niezależnym wzorcem.
 - Brak niezależnego audytu dostępności.
 - Projekt jest nowy (pierwsze wydania z 18 listopada 2026): nie ma jeszcze bazy użytkowników ani historii działania.

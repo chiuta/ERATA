@@ -109,7 +109,7 @@ Plena teksto kun fontoj kaj rezervoj: [docs/COMPARISON.md](docs/COMPARISON.md). 
 - Neniu Google Docs (canvas-redaktilo), neniu poŝtelefona versio, neniu integriĝo kun labortablaj programoj aŭ tekstprilaboriloj.
 - La aŭtomataj retumilaj testoj ruliĝas nur en Chromium. Firefox trapasas `web-ext lint`, sed ĉi tie ne estis rulita en retumilo. Safari ne estas testita.
 - La krimtatara, la rusina kaj la romaa havas nur partajn vortlistojn: ortografio estas implicite malŝaltita kaj, kiam ŝaltita, donas pli da falsaj alarmoj. La aliaj vortaroj malsamas laŭ aĝo kaj kvalito (kelkaj devenas de 2017–2019).
-- La enigitaj GPL-vortaroj estas liveritaj sub siaj propraj permesiloj, ne sub MIT. La pako grandas ĉirkaŭ 37 MB pakite (ĉirkaŭ 150 MB malpakite), ĉar ĝi enhavas 30 vortarojn.
+- La enigitaj GPL-vortaroj estas liveritaj sub siaj propraj permesiloj, ne sub Apache-2.0. La pako grandas ĉirkaŭ 37 MB pakite (ĉirkaŭ 150 MB malpakite), ĉar ĝi enhavas 30 vortarojn.
 - La tradukoj de la interfaco kaj de la dokumentoj estas nereviziitaj maŝintradukoj, kaj la taksajn arojn verkis la aŭtoro, do ili ne estas sendependa mezurilo.
 - Neniu sendependa revizio de alirebleco.
 - La projekto estas nova (la unuaj eldonoj datiĝas de la 18-a de novembro 2026): ankoraŭ sen uzantaro kaj sen pruvita historio.

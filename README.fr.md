@@ -109,7 +109,7 @@ Version détaillée, avec sources et réserves : [docs/COMPARISON.md](docs/COMPA
 - Pas de Google Docs (éditeur sur canvas), pas de mobile, pas d’intégration au bureau ni aux traitements de texte.
 - Les tests automatisés ne tournent que sur Chromium. Firefox passe `web-ext lint` mais n’a pas été lancé dans un navigateur ici. Safari n’est pas testé.
 - Le tatar de Crimée, le ruthène et le romani n’ont que des listes de mots partielles : l’orthographe est désactivée par défaut et produit plus de fausses alertes une fois activée. Les autres dictionnaires diffèrent par l’âge et la qualité (plusieurs datent de 2017–2019).
-- Les dictionnaires GPL intégrés sont livrés sous leurs propres licences, et non sous MIT. Le paquet fait environ 37 Mo compressé (environ 150 Mo décompressé), car il contient 30 dictionnaires.
+- Les dictionnaires GPL intégrés sont livrés sous leurs propres licences, et non sous Apache-2.0. Le paquet fait environ 37 Mo compressé (environ 150 Mo décompressé), car il contient 30 dictionnaires.
 - Les traductions de l’interface et des documents sont des traductions automatiques non relues, et les jeux d’évaluation ont été écrits par l’auteur : ce n’est pas une référence indépendante.
 - Pas d’audit d’accessibilité indépendant.
 - Le projet est récent (premières versions du 18 novembre 2026) : pas encore d’utilisateurs ni d’historique.

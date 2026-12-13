@@ -20,7 +20,7 @@ ERATA është shkruar nga e para. Ajo **nuk përmban dhe nuk rrjedh nga** kodi, 
 - Krahasimi në `docs/COMPARISON.md` mbështetet vetëm në faqe publike produktesh, dokumentacion dhe faqe në dyqanet e shtesave.
 
 ## Fjalorët janë të dhëna të palëve të treta
-Fjalorët në `dict/` **nuk** janë pjesë e kodit clean-room dhe **nuk** janë nën licencën MIT të ERATA-s. Ata janë projekte të pavarura Hunspell, që shpërndahen si skedarë të veçantë të dhënash nën licencat e tyre (GPL, LGPL, MPL, BSD, MIT dhe të tjera), dhe ERATA i lexon me analizuesin e vet. `dict/LICENSES.md` rendit, për çdo skedar, burimin, versionin, datën e botimit origjinal dhe licencën.
+Fjalorët në `dict/` **nuk** janë pjesë e kodit clean-room dhe **nuk** janë nën licencën Apache-2.0 të ERATA-s. Ata janë projekte të pavarura Hunspell, që shpërndahen si skedarë të veçantë të dhënash nën licencat e tyre (GPL, LGPL, MPL, BSD, MIT dhe të tjera), dhe ERATA i lexon me analizuesin e vet. `dict/LICENSES.md` rendit, për çdo skedar, burimin, versionin, datën e botimit origjinal dhe licencën.
 
 Tre fjalorë nuk ekzistonin si projekte të gatshme Hunspell dhe janë **ndërtuar nga ky projekt prej burimesh të lira**, me atribuim: tatarishtja e Krimesë (forma të prodhuara me analizuesin e lirë Apertium, plus tekste të lira), rusinishtja dhe romishtja (lista fjalësh nga burime leksikore të lira dhe tekste të lira). Çdo zë vjen nga një burim i cituar; asnjë fjalë nuk është shpikur. Ato janë lista fjalësh me mbulim të pjesshëm, dhe skriptet e ndërtimit gjenden në `tools/dict-extra/`.
 

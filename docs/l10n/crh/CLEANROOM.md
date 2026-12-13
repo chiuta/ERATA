@@ -20,7 +20,7 @@ ERATA sıfırdan yazılğan. O, LanguageTool'nıñ ya da başqa er angi yazı te
 - `docs/COMPARISON.md` faylındaki qıyaslav tek açıq mahsul saifelerine, vesiqalarğa ve tükân yazılarına esaslana.
 
 ## Luğatlar — üçünci taraf malümatıdır
-`dict/` içindeki luğatlar clean-room kodunıñ qısmı **degil** ve ERATA'nıñ MIT litsenziyası altında **degil**. Olar mustaqil Hunspell proyektleridir, öz litsenziyaları (GPL, LGPL, MPL, BSD, MIT ve digerleri) altında ayrı malümat faylları olaraq darqatılır, ERATA ise olarnı öz parserinen oquy. `dict/LICENSES.md` er fayl içün menbanı, versiyanı, upstream tarihını ve litsenziyanı köstere.
+`dict/` içindeki luğatlar clean-room kodunıñ qısmı **degil** ve ERATA'nıñ Apache-2.0 litsenziyası altında **degil**. Olar mustaqil Hunspell proyektleridir, öz litsenziyaları (GPL, LGPL, MPL, BSD, MIT ve digerleri) altında ayrı malümat faylları olaraq darqatılır, ERATA ise olarnı öz parserinen oquy. `dict/LICENSES.md` er fayl içün menbanı, versiyanı, upstream tarihını ve litsenziyanı köstere.
 
 Üç luğat azır Hunspell proyekti olaraq yoq edi ve olar, menbaları kösterilip, **bu proyekt tarafından serbest menbalardan tizildi**: qırımtatar tili (serbest Apertium analizatorınen yasalğan şekiller ve serbest metinler), rusin ve roman tilleri (serbest leksik menbalardan ve serbest metinlerden alınğan söz cedvelleri). Er bir yazı kösterilgen menbadan kele; iç bir söz uydurılmadı. Bular — qısmen qaplağan söz cedvelleridir, tizüv skriptleri ise `tools/dict-extra/` içinde buluna.
 

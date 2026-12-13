@@ -109,7 +109,7 @@ ERATA neobsahuje a neodvozuje nic z kódu, pravidel (XML/Java), dat ani textů h
 - Žádné Google Docs (editor na plátně), žádné mobilní zařízení, žádná integrace s desktopem ani textovými procesory.
 - Automatizované testy v prohlížeči běží pouze v Chromiu. Firefox projde kontrolou `web-ext lint`, ale zde nebyl v prohlížeči spuštěn. Safari je netestováno.
 - Krymská tatarština, rusínština a romština mají jen částečné seznamy slov: pravopis je ve výchozím stavu vypnutý a po zapnutí dává více falešných poplachů. Ostatní slovníky se liší stářím a kvalitou (některé pocházejí z let 2017–2019).
-- Vestavěné slovníky GPL se dodávají pod vlastními licencemi, nikoli MIT. Balíček má zabalený asi 37 MB (rozbalený asi 150 MB), protože obsahuje 30 slovníků.
+- Vestavěné slovníky GPL se dodávají pod vlastními licencemi, nikoli Apache-2.0. Balíček má zabalený asi 37 MB (rozbalený asi 150 MB), protože obsahuje 30 slovníků.
 - Překlady rozhraní a dokumentů jsou nezkontrolované strojové překlady a hodnoticí sady napsal autor, takže nejde o nezávislé měřítko.
 - Žádný nezávislý audit přístupnosti.
 - Projekt je nový (první vydání z 18. listopadu 2026): zatím žádná uživatelská základna ani historie.

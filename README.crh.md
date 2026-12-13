@@ -109,7 +109,7 @@ Menbalar ve eskertüvlernen tam metin: [docs/COMPARISON.md](docs/COMPARISON.md).
 - Google Docs yoq (canvas redaktor), mobil yoq, desktop yaki metin redaktorı integratsiyası yoq.
 - Avtomatik brauzer testleri yalıñız Chromium'da işler. Firefox `web-ext lint`'ten keçer, amma burada brauzerde çalıştırılmağan. Safari sınalmağan.
 - Qırımtatar, rusin ve romani tillerinde sadece qısmiy söz tizmeleri bar: yazılış teşkerüvi kendiliginden öçük ve açılğanda daha çoq yañlış alarm bere. Diger lugatlar yaş ve keyfiyet cihetinden fark ete (bazıları 2017–2019 yıllarındandır).
-- Quruluşlı GPL lugatları MIT degil, öz ruhsatları altında tarqatıla. Paket 30 lugat ihtiva etkeni içün sıqılğan alda taqriben 37 MB (açılğanda taqriben 150 MB).
+- Quruluşlı GPL lugatları Apache-2.0 degil, öz ruhsatları altında tarqatıla. Paket 30 lugat ihtiva etkeni içün sıqılğan alda taqriben 37 MB (açılğanda taqriben 150 MB).
 - Arayüz ve vesiqa tercimeleri teşkerilmegen maşina tercimeleridir ve baalav toplamlarını müellif yazdı; bular serbest ölçü degil.
 - Müstaqil erişilebilirlik auditi yoq.
 - Proyekt yañı (ilk neşirler 18 noyabr 2026 tarihli): daa qullanıcı toplulığı yaki keçmiş tecribe yoq.

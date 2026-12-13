@@ -20,7 +20,7 @@ ERATA si skrisardi katar o zero. Voj **či inkerel andre thaj naj derivisardi ka
 - E komparacia andar `docs/COMPARISON.md` bazol numaj pe publike pagini le produktongo, dokumentacia thaj pagini andar e magazinura.
 
 ## E lavustika si date katar trite riga
-E lavustika andar `dict/` **naj** kotor katar o kod clean-room thaj **naj** tel e licenca MIT la ERATA-ki. Von si independente projektura Hunspell, dine sar separate fajlura datengo tel penge licence (GPL, LGPL, MPL, BSD, MIT thaj aver), thaj ERATA ginavel len peske parseresa. `dict/LICENSES.md` sikavel, vaš sako fajlo, e sursa, e versia, e data upstream thaj e licenca.
+E lavustika andar `dict/` **naj** kotor katar o kod clean-room thaj **naj** tel e licenca Apache-2.0 la ERATA-ki. Von si independente projektura Hunspell, dine sar separate fajlura datengo tel penge licence (GPL, LGPL, MPL, BSD, MIT thaj aver), thaj ERATA ginavel len peske parseresa. `dict/LICENSES.md` sikavel, vaš sako fajlo, e sursa, e versia, e data upstream thaj e licenca.
 
 Trin lavustika či sas sar gata projektura Hunspell thaj sas **kerde katar kado projekto andar slobode surse**, atribuciasa: e krimeaki tatarikani čhib (forme generime le slobodone analizatorosa Apertium thaj slobode tekstura), e rusinikani thaj e romani čhib (liste lavenca andar slobode leksikale resursura thaj slobode tekstura). Sako lav avel katar jekh citime sursa; nisave lava či sas inventime. Von si liste lavenca parcialone akoperimosa, thaj e skriptura vaš o build si ande `tools/dict-extra/`.
 

@@ -20,7 +20,7 @@ ERATA este scris de la zero. **Nu conține și nu derivă din** codul, regulile 
 - Comparația din `docs/COMPARISON.md` se bazează numai pe pagini publice de produs, pe documentație și pe fișele din magazinele de extensii.
 
 ## Dicționarele sunt date ale unor terți
-Dicționarele din `dict/` **nu** fac parte din codul clean-room și **nu** se află sub licența MIT a ERATA. Sunt proiecte Hunspell independente, livrate ca fișiere de date separate, sub propriile licențe (GPL, LGPL, MPL, BSD, MIT și altele), iar ERATA le citește cu propriul parser. `dict/LICENSES.md` enumeră, pentru fiecare fișier, sursa, versiunea, data din amonte și licența.
+Dicționarele din `dict/` **nu** fac parte din codul clean-room și **nu** se află sub licența Apache-2.0 a ERATA. Sunt proiecte Hunspell independente, livrate ca fișiere de date separate, sub propriile licențe (GPL, LGPL, MPL, BSD, MIT și altele), iar ERATA le citește cu propriul parser. `dict/LICENSES.md` enumeră, pentru fiecare fișier, sursa, versiunea, data din amonte și licența.
 
 Trei dicționare nu existau ca proiecte Hunspell gata făcute și au fost **construite de acest proiect din surse libere**, cu atribuire: tătara crimeeană (forme generate cu analizorul liber Apertium, plus texte libere), ruteana și romani (liste de cuvinte din resurse lexicale libere și din texte libere). Fiecare intrare provine dintr-o sursă citată; niciun cuvânt nu a fost inventat. Sunt liste de cuvinte cu acoperire parțială, iar scripturile de construire se află în `tools/dict-extra/`.
 

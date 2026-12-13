@@ -20,7 +20,7 @@ ERATA estas verkita de nulo. Ĝi **nek enhavas, nek devenas de** la kodo, la reg
 - La komparo en `docs/COMPARISON.md` baziĝas nur sur publikaj produktopaĝoj, dokumentaro kaj paĝoj en aplikaĵaj vendejoj.
 
 ## La vortaroj estas datumoj de triaj partioj
-La vortaroj en `dict/` **ne** estas parto de la clean-room-kodo kaj **ne** estas sub la MIT-permesilo de ERATA. Ili estas sendependaj Hunspell-projektoj, liverataj kiel apartaj datumdosieroj sub siaj propraj permesiloj (GPL, LGPL, MPL, BSD, MIT kaj aliaj), kaj ERATA legas ilin per sia propra analizilo. `dict/LICENSES.md` listigas, por ĉiu dosiero, la fonton, la version, la daton de la origina eldono kaj la permesilon.
+La vortaroj en `dict/` **ne** estas parto de la clean-room-kodo kaj **ne** estas sub la Apache-2.0-permesilo de ERATA. Ili estas sendependaj Hunspell-projektoj, liverataj kiel apartaj datumdosieroj sub siaj propraj permesiloj (GPL, LGPL, MPL, BSD, MIT kaj aliaj), kaj ERATA legas ilin per sia propra analizilo. `dict/LICENSES.md` listigas, por ĉiu dosiero, la fonton, la version, la daton de la origina eldono kaj la permesilon.
 
 Tri vortaroj ne ekzistis kiel pretaj Hunspell-projektoj kaj estis **konstruitaj de ĉi tiu projekto el liberaj fontoj**, kun atribuo: la krime-tatara (formoj generitaj per la libera analizilo Apertium plus liberaj tekstoj), la rusina kaj la romaa (vortlistoj el liberaj leksikaj rimedoj kaj liberaj tekstoj). Ĉiu enigo venas el citita fonto; neniuj vortoj estis elpensitaj. Ili estas vortlistoj kun parta kovro, kaj la konstruaj skriptoj troviĝas en `tools/dict-extra/`.
 

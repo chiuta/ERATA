@@ -109,7 +109,7 @@ Përshkrimi i plotë me burime dhe rezerva: [docs/COMPARISON.md](docs/COMPARISON
 - Pa Google Docs (redaktues canvas), pa celular, pa integrim me desktopin apo me përpunuesit e tekstit.
 - Testet automatike të shfletuesit ekzekutohen vetëm në Chromium. Firefox kalon `web-ext lint`, por këtu nuk është provuar në shfletues. Safari nuk është testuar.
 - Tatarishtja e Krimesë, rusinishtja dhe romanishtja kanë vetëm lista fjalësh të pjesshme: drejtshkrimi është i çaktivizuar si parazgjedhje dhe, kur aktivizohet, jep më shumë alarme false. Fjalorët e tjerë ndryshojnë në moshë dhe cilësi (disa janë nga 2017–2019).
-- Fjalorët GPL të përfshirë shpërndahen nën licencat e tyre, jo nën MIT. Paketa është rreth 37 MB e ngjeshur (rreth 150 MB e shpaketuar) sepse përmban 30 fjalorë.
+- Fjalorët GPL të përfshirë shpërndahen nën licencat e tyre, jo nën Apache-2.0. Paketa është rreth 37 MB e ngjeshur (rreth 150 MB e shpaketuar) sepse përmban 30 fjalorë.
 - Përkthimet e ndërfaqes dhe të dokumenteve janë përkthime automatike të parevizionuara, dhe bashkësitë e vlerësimit i ka shkruar autori, ndaj nuk janë standard i pavarur.
 - Pa auditim të pavarur të qasshmërisë.
 - Projekti është i ri (versionet e para janë datuar më 18 nëntor 2026): ende pa bazë përdoruesish dhe pa histori të provuar.

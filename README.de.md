@@ -109,7 +109,7 @@ Ausführliche Fassung mit Quellen und Vorbehalten: [docs/COMPARISON.md](docs/COM
 - Kein Google Docs (Canvas-Editor), kein Mobilbetrieb, keine Desktop- oder Textverarbeitungs-Integration.
 - Automatische Tests laufen nur in Chromium. Firefox besteht `web-ext lint`, wurde hier aber nicht in einem Browser ausgeführt. Safari ist ungetestet.
 - Krimtatarisch, Russinisch und Romani haben nur Teil-Wortlisten: Die Rechtschreibprüfung ist standardmäßig aus und erzeugt eingeschaltet mehr Fehlalarme. Die übrigen Wörterbücher unterscheiden sich in Alter und Qualität (einige stammen von 2017–2019).
-- Die mitgelieferten GPL-Wörterbücher stehen unter ihren eigenen Lizenzen, nicht unter MIT. Das Paket ist gezippt etwa 37 MB groß (entpackt etwa 150 MB), weil es 30 Wörterbücher enthält.
+- Die mitgelieferten GPL-Wörterbücher stehen unter ihren eigenen Lizenzen, nicht unter Apache-2.0. Das Paket ist gezippt etwa 37 MB groß (entpackt etwa 150 MB), weil es 30 Wörterbücher enthält.
 - Die Übersetzungen der Oberfläche und der Dokumente sind ungeprüfte maschinelle Übersetzungen, und die Evaluationssets hat der Autor geschrieben; sie sind kein unabhängiger Maßstab.
 - Kein unabhängiges Barrierefreiheits-Audit.
 - Das Projekt ist neu (erste Versionen vom 18. November 2026): noch keine Nutzerschaft, keine Erfahrungswerte.
