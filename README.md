@@ -138,3 +138,7 @@ Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). See [LICEN
 
 ## Support
 If ERATA is useful to you, you can support its development: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Quality and security
+
+Local `node --test` (Node 22): several timing-based performance assertions failed in the constrained build environment (e.g. "ro letters: 17706 ms"); results are inconclusive and not claimed as passing. Vulnerability reporting: [SECURITY.md](SECURITY.md). Dependency updates: Dependabot (already configured).
