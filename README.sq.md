@@ -124,8 +124,16 @@ npm run build    # krijon dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` krijon përveç kësaj arkiva `.zip`.
 
+## Fjalorët e përfshirë dhe GPL
+
+Fjalorët janë të dhëna palësh të treta me licenca të veta (jo Apache-2.0); disa janë vetëm GPL. Nëse e rishpërndani paketën, duhet t'i respektoni këto licenca. Shpjegimi i plotë dhe përcaktues (në anglisht): [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## Licenca
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Shih [LICENSE](LICENSE). Fjalorët e përfshirë mbajnë licencat e tyre ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Mbështetja
 Nëse ERATA ju është e dobishme, mund ta mbështetni zhvillimin e saj: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Cilësia dhe siguria
+
+Raportimi i dobësive: [SECURITY.md](SECURITY.md). Përditësimet e varësive: Dependabot. Shënime për gjendjen e testeve (në anglisht): [README.md](README.md#quality-and-security).

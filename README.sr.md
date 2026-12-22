@@ -124,8 +124,16 @@ npm run build    # прави dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` додатно прави `.zip` архиве.
 
+## Приложени речници и GPL
+
+Речници су подаци трећих страна са сопственим лиценцама (не Apache-2.0); неколико је само под GPL-ом. Ако даље делите пакет, морате поштовати те лиценце. Потпуно и меродавно објашњење (на енглеском): [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## Лиценца
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Погледајте [LICENSE](LICENSE). Уграђени речници задржавају сопствене лиценце ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Подршка
 Ако вам је ERATA корисна, можете подржати њен развој: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Квалитет и безбедност
+
+Пријава рањивости: [SECURITY.md](SECURITY.md). Ажурирање зависности: Dependabot. Напомене о стању тестова (на енглеском): [README.md](README.md#quality-and-security).

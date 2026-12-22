@@ -130,10 +130,18 @@ npm run build    # produces dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` שאַפֿט נאָך `.zip`־אַרכיװן.
 
+## אַרײַנגעלייגטע ווערטערביכער און GPL
+
+די ווערטערביכער זענען דאַטן פֿון דריטע צדדים אונטער זייערע אייגענע ליצענצן (ניט Apache-2.0); עטלעכע זענען בלויז אונטער GPL. אויב איר פֿאַרשפּרייט ווײַטער דעם פּאַקעט, מוזט איר אָפּהיטן די ליצענצן. די פֿולע און מאַסגעבנדיקע דערקלערונג (אויף ענגליש): [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## ליצענץ
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). זעט [LICENSE](LICENSE). די אײַנגעשלאָסענע װערטערביכער האַלטן זײערע אײגענע ליצענצן ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## שטיצע
 אויב ERATA איז ניצלעך פֿאַר אײַך, קענט איר שטיצן די אַנטװיקלונג פֿון ERATA: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## קוואַליטעט און זיכערהייט
+
+מעלדן שוואַכקייטן: [SECURITY.md](SECURITY.md). דערהײַנטיקונגען פֿון אָפּהענגיקייטן: Dependabot. באַמערקונגען וועגן דעם צושטאַנד פֿון די טעסטן (אויף ענגליש): [README.md](README.md#quality-and-security).
 
 </div>

@@ -124,8 +124,16 @@ npm run build    # vytvorí dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` navyše vytvorí archívy `.zip`.
 
+## Pribalené slovníky a GPL
+
+Slovníky sú údaje tretích strán s vlastnými licenciami (nie Apache-2.0); viaceré sú výlučne pod GPL. Ak balík šírite ďalej, musíte tieto licencie dodržať. Úplné a rozhodujúce vysvetlenie (po anglicky): [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## Licencia
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Pozri [LICENSE](LICENSE). Vstavané slovníky si ponechávajú vlastné licencie ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Podpora
 Ak je vám ERATA užitočná, môžete podporiť jej vývoj: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Kvalita a bezpečnosť
+
+Hlásenie zraniteľností: [SECURITY.md](SECURITY.md). Aktualizácie závislostí: Dependabot. Poznámky o stave testov (po anglicky): [README.md](README.md#quality-and-security).

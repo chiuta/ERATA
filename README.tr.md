@@ -124,8 +124,16 @@ npm run build    # dist/chrome, dist/firefox, dist/safari üretir
 ```
 `npm run pack` ayrıca `.zip` arşivleri oluşturur.
 
+## Birlikte gelen sözlükler ve GPL
+
+Sözlükler kendi lisanslarına sahip üçüncü taraf verileridir (Apache-2.0 değil); birkaçı yalnızca GPL'dir. Paketi yeniden dağıtırsanız bu lisanslara uymanız gerekir. Tam ve esas alınan açıklama (İngilizce): [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## Lisans
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Bkz. [LICENSE](LICENSE). Yerleşik sözlükler kendi lisanslarını korur ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Destek
 ERATA işinize yarıyorsa geliştirilmesine destek olabilirsiniz: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Kalite ve güvenlik
+
+Güvenlik açığı bildirimi: [SECURITY.md](SECURITY.md). Bağımlılık güncellemeleri: Dependabot. Test durumuna ilişkin notlar (İngilizce): [README.md](README.md#quality-and-security).

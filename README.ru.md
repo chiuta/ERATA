@@ -124,8 +124,16 @@ npm run build    # создаёт dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` дополнительно создаёт архивы `.zip`.
 
+## Встроенные словари и GPL
+
+Словари — это сторонние данные с собственными лицензиями (не Apache-2.0); некоторые распространяются только под GPL. Если вы распространяете пакет, вы должны соблюдать эти лицензии. Полное и определяющее объяснение (на английском): [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## Лицензия
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). См. [LICENSE](LICENSE). Встроенные словари сохраняют собственные лицензии ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Поддержка
 Если ERATA вам помогает, вы можете поддержать разработку проекта: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Качество и безопасность
+
+Сообщения об уязвимостях: [SECURITY.md](SECURITY.md). Обновление зависимостей: Dependabot. Заметки о состоянии тестов (на английском): [README.md](README.md#quality-and-security).

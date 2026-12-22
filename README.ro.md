@@ -138,3 +138,7 @@ Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Vezi [LICE
 
 ## Sprijin
 Dacă ERATA vă este de folos, puteți sprijini dezvoltarea ei: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Calitate și securitate
+
+Raportarea vulnerabilităților: [SECURITY.md](SECURITY.md). Actualizarea dependențelor: Dependabot. Note despre starea testelor (în engleză): [README.md](README.md#quality-and-security).

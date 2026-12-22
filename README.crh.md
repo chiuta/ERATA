@@ -124,8 +124,16 @@ npm run build    # dist/chrome, dist/firefox, dist/safari yaratır
 ```
 `npm run pack` ilâveten `.zip` arhivlerini yaratır.
 
+## Qoşulğan luğatlar ve GPL
+
+Luğatlar öz lisenziyaları olğan üçünci taraf malümatıdır (Apache-2.0 degil); bazıları tek GPL altındadır. Paketni yañıdan dağıtsañız, bu lisenziyalarğa riayet etmek kerek. Tam ve esas izaat (inglizce): [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## Litsenziya
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Baqıñız [LICENSE](LICENSE). Birge berilgen luğatlar öz litsenziyalarını saqlar ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Destek
 ERATA sizge faydalı olsa, onıñ inkişafına destek bermek mümkün: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Keyfiyet ve havfsızlıq
+
+Zayıflıqlar aqqında haber: [SECURITY.md](SECURITY.md). Bağlılıqlarnıñ yañarması: Dependabot. Sınavlarnıñ alı aqqında qaydlar (inglizce): [README.md](README.md#quality-and-security).

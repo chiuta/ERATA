@@ -124,8 +124,16 @@ npm run build    # dist/chrome, dist/firefox, dist/safari efficit
 ```
 `npm run pack` insuper archiva `.zip` creat.
 
+## Dictionaria inclusa et GPL
+
+Dictionaria sunt data aliorum suis licentiis (non Apache-2.0); nonnulla solum sub GPL sunt. Si fasciculum iterum distribuis, has licentias servare debes. Explicatio plena et auctoritativa (Anglice): [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## Licentia
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Vide [LICENSE](LICENSE). Lexica inclusa suas licentias servant ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Subsidium
 Si ERATA tibi utilis est, eius elaborationem adiuvare potes: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Qualitas et securitas
+
+Vitia securitatis nuntianda: [SECURITY.md](SECURITY.md). Renovationes dependentiarum: Dependabot. Notae de statu probationum (Anglice): [README.md](README.md#quality-and-security).

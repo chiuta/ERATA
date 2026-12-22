@@ -124,8 +124,16 @@ npm run build    # produce dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` crea in più archivi `.zip`.
 
+## Dizionari inclusi e GPL
+
+I dizionari sono dati di terze parti con licenze proprie (non Apache-2.0); diversi sono solo GPL. Se ridistribuisci il pacchetto devi rispettare tali licenze. Spiegazione completa e di riferimento (in inglese): [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## Licenza
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Vedi [LICENSE](LICENSE). I dizionari inclusi mantengono le proprie licenze ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Sostegno
 Se ERATA ti è utile, puoi sostenerne lo sviluppo: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Qualità e sicurezza
+
+Segnalazione delle vulnerabilità: [SECURITY.md](SECURITY.md). Aggiornamento delle dipendenze: Dependabot. Note sullo stato dei test (in inglese): [README.md](README.md#quality-and-security).

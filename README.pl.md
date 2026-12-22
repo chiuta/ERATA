@@ -124,8 +124,16 @@ npm run build    # tworzy dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` dodatkowo tworzy archiwa `.zip`.
 
+## Dołączone słowniki a GPL
+
+Słowniki to dane stron trzecich na własnych licencjach (nie Apache-2.0); kilka jest wyłącznie na GPL. Rozpowszechniając pakiet, trzeba przestrzegać tych licencji. Pełne i wiążące wyjaśnienie (po angielsku): [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## Licencja
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Zob. [LICENSE](LICENSE). Dołączone słowniki zachowują własne licencje ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Wsparcie
 Jeśli ERATA jest przydatna, można wesprzeć jej rozwój: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Jakość i bezpieczeństwo
+
+Zgłaszanie podatności: [SECURITY.md](SECURITY.md). Aktualizacje zależności: Dependabot. Uwagi o stanie testów (po angielsku): [README.md](README.md#quality-and-security).

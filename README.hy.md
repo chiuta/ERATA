@@ -124,8 +124,16 @@ npm run build    # ստեղծում է dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack`-ը լրացուցիչ ստեղծում է `.zip` արխիվներ։
 
+## Ներառված բառարանները և GPL-ը
+
+Բառարանները երրորդ կողմի տվյալներ են՝ իրենց սեփական լիցենզիաներով (ոչ Apache-2.0). մի քանիսը միայն GPL են։ Փաթեթը վերատարածելիս պետք է պահպանեք այդ լիցենզիաները։ Ամբողջական և որոշիչ բացատրությունը (անգլերեն)՝ [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## Լիցենզիա
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio)։ Տե՛ս [LICENSE](LICENSE)։ Ներառված բառարանները պահպանում են իրենց սեփական լիցենզիաները ([dict/LICENSES.md](dict/LICENSES.md))։
 
 ## Աջակցություն
 Եթե ERATA-ն օգտակար է ձեզ, կարող եք աջակցել դրա զարգացմանը՝ [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings)։
+
+## Որակ և անվտանգություն
+
+Խոցելիությունների մասին հաղորդում՝ [SECURITY.md](SECURITY.md)։ Կախվածությունների թարմացումներ՝ Dependabot։ Նշումներ թեստերի վիճակի մասին (անգլերեն)՝ [README.md](README.md#quality-and-security).

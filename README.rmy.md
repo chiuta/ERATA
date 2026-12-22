@@ -124,8 +124,16 @@ npm run build    # produces dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` kerel vi arhive `.zip`.
 
+## Vorbare andre thaj GPL
+
+Le vorbare si date kaver manuśenqe, peske licencienca (na Apache-2.0); variso lendar si numa tela GPL. Te dês o pakéto majdur, trubul te respektuis kodola licencie. O pherdo thaj o sherutno sikavipe (anglikanes): [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## Licenca
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Dikh [LICENSE](LICENSE). E lavustika inkludisarde inkeren e lengere korkore licence ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Sprijin
 Te si ERATA utilo tumenge, šaj sprijinisaren o dezvoltaripe: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Kvaliteta thaj arakhipe
+
+Phen le slabimata: [SECURITY.md](SECURITY.md). Nevimata le dependencienqe: Dependabot. Note pal le testurǎ (anglikanes): [README.md](README.md#quality-and-security).

@@ -124,8 +124,16 @@ npm run build    # δημιουργεί τα dist/chrome, dist/firefox, dist/saf
 ```
 Η εντολή `npm run pack` δημιουργεί επιπλέον αρχεία `.zip`.
 
+## Ενσωματωμένα λεξικά και GPL
+
+Τα λεξικά είναι δεδομένα τρίτων με δικές τους άδειες (όχι Apache-2.0)· αρκετά διατίθενται μόνο με GPL. Αν αναδιανέμετε το πακέτο, πρέπει να τηρείτε αυτές τις άδειες. Πλήρης και έγκυρη εξήγηση (στα αγγλικά): [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## Άδεια χρήσης
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Βλ. [LICENSE](LICENSE). Τα ενσωματωμένα λεξικά διατηρούν τις δικές τους άδειες ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Υποστήριξη
 Αν το ERATA σάς φαίνεται χρήσιμο, μπορείτε να στηρίξετε την ανάπτυξή του: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Ποιότητα και ασφάλεια
+
+Αναφορά ευπαθειών: [SECURITY.md](SECURITY.md). Ενημερώσεις εξαρτήσεων: Dependabot. Σημειώσεις για την κατάσταση των δοκιμών (στα αγγλικά): [README.md](README.md#quality-and-security).

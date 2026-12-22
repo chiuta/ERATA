@@ -124,8 +124,16 @@ npm run build    # kreas dist/chrome, dist/firefox, dist/safari
 ```
 `npm run pack` krome kreas `.zip`-arkivojn.
 
+## Kunaj vortaroj kaj la GPL
+
+La vortaroj estas datumoj de triaj partioj sub siaj propraj permesiloj (ne Apache-2.0); pluraj estas nur sub GPL. Se vi redistribuas la pakaĵon, vi devas observi tiujn permesilojn. Plena kaj aŭtoritata klarigo (angle): [README.md](README.md#bundled-dictionaries-and-the-gpl).
+
 ## Permesilo
 Apache-2.0 — Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio). Vidu [LICENSE](LICENSE). La inkluzivitaj vortaroj konservas siajn proprajn permesilojn ([dict/LICENSES.md](dict/LICENSES.md)).
 
 ## Subteno
 Se ERATA utilas al vi, vi povas subteni ĝian evoluigon: [Buy Me a Coffee](https://buymeacoffee.com/echo.of.the.strings).
+
+## Kvalito kaj sekureco
+
+Raportado de vundeblecoj: [SECURITY.md](SECURITY.md). Ĝisdatigoj de dependaĵoj: Dependabot. Notoj pri la stato de la testoj (angle): [README.md](README.md#quality-and-security).
