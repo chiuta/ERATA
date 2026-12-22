@@ -1,5 +1,6 @@
 // Asamblează docs/index.html (un singur fișier) din docs/index.src.html + docs/i18n/<cod>.js
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 const root = new URL('../', import.meta.url);
 const langs = JSON.parse(readFileSync(new URL('scripts/languages.json', root), 'utf8'));
 let tpl = readFileSync(new URL('docs/index.src.html', root), 'utf8');
@@ -13,5 +14,9 @@ const blocks = have.map(l => readFileSync(new URL(`docs/i18n/${l.code}.js`, root
 // old template had "var T={};" before blocks; keep it only once
 tpl = tpl.replace('/*@LANGS@*/', sup).replace('<!--@OPTIONS@-->', options).replace('/*@I18N@*/', blocks);
 tpl = tpl.replace(/var T=\{\};\s*var T=\{\};/, 'var T={};');
+// CSP: every inline script is allowed only by its SHA-256 hash.
+const hashes = [...tpl.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`).join(" ");
+const csp = `default-src 'none'; script-src ${hashes}; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'`;
+tpl = tpl.replace(/<meta charset=[^>]*>/i, m => `${m}\n<meta http-equiv="Content-Security-Policy" content="${csp}">`);
 writeFileSync(new URL('docs/index.html', root), tpl);
 console.log('docs/index.html:', have.length, 'limbi,', tpl.length, 'octeți');
