@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "nur reguloj kaj tipografio",
  "dict_state_wordlist_short": "parta vortlisto",
  "dict_state_wordlist_off": "parta vortlisto: literumo malŝaltita defaŭlte",
- "shortcuts": "Klavkombinoj"
+ "shortcuts": "Klavkombinoj",
+ "upd_btn": "Kontroli ĉu estas nova versio",
+ "upd_hint": "Kontaktas api.github.com, kiu vidas vian IP-adreson.",
+ "upd_busy": "Kontrolado…",
+ "upd_latest": "Vi havas la plej novan version ({v}).",
+ "upd_new": "Disponeblas versio {v}:",
+ "upd_offline": "GitHub ne atingeblas. Kontrolu vian retkonekton.",
+ "upd_err": "Ne eblis kontroli: {e}"
 };

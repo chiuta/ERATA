@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Version: 0.5.1 · Letzte Aktualisierung: 28. November 2026
+Version: 0.5.2 · Letzte Aktualisierung: 26. Dezember 2026
 
 ERATA ist eine Browser-Erweiterung, die Rechtschreibung, Grammatik, Zeichensetzung und Typografie **vollständig auf Ihrem Gerät** prüft. Kein Konto, kein Server, keine Telemetrie: Ihr Text verlässt Ihren Rechner nie. ERATA wurde im Clean-Room-Verfahren entwickelt (siehe [CLEANROOM.md](CLEANROOM.md)) und steht unter der Apache-2.0-Lizenz.
 
@@ -78,7 +78,7 @@ Seit 0.5.0 liefert jede der 27 Sprachen ein Wörterbuch mit, doch Qualität, Alt
 Die Oberfläche, diese README und die Präsentationsseite gibt es in 27 Sprachen. Acht davon (ro, en, fr, it, es, pt, de, hu) sind die Kernsprachen des Projekts; siebzehn kamen in 0.4.0 hinzu und zwei (Esperanto und Latein) in 0.5.0. **Maschinelle Übersetzung, noch nicht von Muttersprachlern geprüft. Korrekturen sind willkommen: https://github.com/chiuta/ERATA/issues** Geringstes Vertrauen: Russinisch, Romani, Krimtatarisch, Jiddisch und Latein; mittleres: Armenisch und Albanisch. Die Dokumente unter `docs/l10n/` sind ebenfalls maschinell übersetzt; maßgeblich ist der englische Text. Die Übersetzung der Oberfläche fügt keine Rechtschreibprüfung hinzu: Was tatsächlich geprüft wird, zeigt die Tabelle oben.
 
 ## Datenschutz
-Die gesamte Prüfung läuft innerhalb der Erweiterung. Es gibt keinen ERATA-Server, kein Konto, keine Telemetrie und keine Analysen, und die Erweiterung fordert keine Netzwerkberechtigung an. Die einzige Ausnahme ist die optionale, standardmäßig deaktivierte lokale Umformulierung, die einen Satz an einen von Ihnen gewählten Endpunkt auf `localhost`/`127.0.0.1` senden kann. Einstellungen, persönliches Wörterbuch und importierte Wörterbücher bleiben in `storage.local` und IndexedDB auf Ihrem Gerät. Passwort-, E-Mail- und Kartenfelder sowie mit `data-erata="off"` markierte Felder werden ignoriert. Details: [PRIVACY.md](PRIVACY.md).
+Die gesamte Prüfung läuft innerhalb der Erweiterung. Es gibt keinen ERATA-Server, kein Konto, keine Telemetrie und keine Analysen, und die Erweiterung fordert keine Netzwerkberechtigung an. Die einzige Ausnahme ist die optionale, standardmäßig deaktivierte lokale Umformulierung, die einen Satz an einen von Ihnen gewählten Endpunkt auf `localhost`/`127.0.0.1` senden kann. Einstellungen, persönliches Wörterbuch und importierte Wörterbücher bleiben in `storage.local` und IndexedDB auf Ihrem Gerät. Passwort-, E-Mail- und Kartenfelder sowie mit `data-erata="off"` markierte Felder werden ignoriert. Getrennt davon fragt die Schaltfläche „Nach neuer Version suchen“ im Popup die Liste der Versionen bei `api.github.com` ab, nur wenn Sie sie drücken: GitHub sieht dann Ihre IP-Adresse, und kein Text von Ihnen wird gesendet. Details: [PRIVACY.md](PRIVACY.md).
 
 ## Installation
 Vorerst wird ERATA aus dem Quellcode gebaut.

@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · **Shqip** · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Versioni: 0.5.1 · Përditësuar së fundi: 28 nëntor 2026
+Versioni: 0.5.2 · Përditësuar së fundi: 26 dhjetor 2026
 
 ERATA është një shtesë shfletuesi që kontrollon drejtshkrimin, gramatikën, pikësimin dhe tipografinë **tërësisht në pajisjen tuaj**. Nuk ka llogari, server apo telemetri: teksti juaj nuk e lë kurrë kompjuterin tuaj. Është shkruar sipas metodës clean-room (shih [CLEANROOM.md](CLEANROOM.md)) dhe publikohet nën licencën Apache-2.0.
 
@@ -78,7 +78,7 @@ Nga 0.5.0 secila nga 27 gjuhët ka fjalor të përfshirë, por cilësia, mosha d
 Ndërfaqja, ky README dhe faqja e prezantimit ekzistojnë në 27 gjuhë. Tetë prej tyre (ro, en, fr, it, es, pt, de, hu) janë gjuhët bazë të projektit; shtatëmbëdhjetë u shtuan në 0.4.0 dhe dy (esperanto dhe latinishtja) në 0.5.0. **Përkthim automatik, ende i parevizionuar nga një folës amtar. Korrigjimet mirëpriten: https://github.com/chiuta/ERATA/issues** Besueshmëria më e ulët: rusinishtja, romanishtja, tatarishtja e Krimesë, jidishja dhe latinishtja; mesatare: armenishtja dhe shqipja. Dokumentet në `docs/l10n/` janë gjithashtu përkthime automatike dhe teksti anglisht ka përparësi. Përkthimi i ndërfaqes nuk shton kontroll drejtshkrimi: shihni tabelën më sipër për çfarë kontrollohet realisht.
 
 ## Privatësia
-I gjithë kontrolli bëhet brenda shtesës. Nuk ka server ERATA, llogari, telemetri apo analitikë, dhe shtesa nuk kërkon leje rrjeti. I vetmi përjashtim është rishkrimi lokal opsional, i çaktivizuar si parazgjedhje, i cili mund të dërgojë një fjali te një pikë fundore në `localhost`/`127.0.0.1` që e zgjidhni ju. Cilësimet, fjalori personal dhe fjalorët e importuar mbeten në `storage.local` dhe IndexedDB në pajisjen tuaj. Fushat e fjalëkalimit, të e-mailit dhe të kartës, si dhe fushat e shënuara me `data-erata="off"`, shpërfillen. Detaje: [PRIVACY.md](PRIVACY.md).
+I gjithë kontrolli bëhet brenda shtesës. Nuk ka server ERATA, llogari, telemetri apo analitikë, dhe shtesa nuk kërkon leje rrjeti. I vetmi përjashtim është rishkrimi lokal opsional, i çaktivizuar si parazgjedhje, i cili mund të dërgojë një fjali te një pikë fundore në `localhost`/`127.0.0.1` që e zgjidhni ju. Cilësimet, fjalori personal dhe fjalorët e importuar mbeten në `storage.local` dhe IndexedDB në pajisjen tuaj. Fushat e fjalëkalimit, të e-mailit dhe të kartës, si dhe fushat e shënuara me `data-erata="off"`, shpërfillen. Veçmas, butoni «Kontrollo për version të ri» te dritarja popup i kërkon `api.github.com` listën e publikimeve, vetëm kur e shtypni: GitHub atëherë sheh adresën tuaj IP, dhe teksti juaj nuk dërgohet. Detaje: [PRIVACY.md](PRIVACY.md).
 
 ## Instalimi
 Për momentin ERATA ndërtohet nga kodi burimor.

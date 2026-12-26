@@ -2,7 +2,11 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · **Magyar** · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Verzió: 0.5.1 · Utolsó frissítés: 2026. november 28.
+Verzió: 0.5.2 · Utolsó frissítés: 2026. december 26.
+
+## 0.5.2 — 2026-12-26
+### Hozzáadva
+- **„Új verzió keresése”** gomb a felugró ablakban, a felület mind a 27 nyelvén. Csak megnyomásakor kéri le az `api.github.com` címről a kiadások listáját, és megmondja, van-e újabb; semmit nem tölt le és nem telepít. Ekkor a GitHub látja az IP-címét. A tartalombiztonsági szabály mostantól az `api.github.com` felé is engedi a kapcsolatot, más külső cím felé nem; nincs új engedély.
 
 ## 0.5.1 — 2026-11-28
 ### Módosítva

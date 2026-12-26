@@ -2,7 +2,11 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · **Հայերեն** · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Տարբերակ՝ 0.5.1 · Վերջին թարմացում՝ 2026 թ. նոյեմբերի 28
+Տարբերակ՝ 0.5.2 · Վերջին թարմացում՝ 2026 թ. դեկտեմբերի 26
+
+## 0.5.2 — 2026-12-26
+### Ավելացվել է
+- **«Ստուգել նոր տարբերակը»** կոճակ ելնող պատուհանում՝ ինտերֆեյսի բոլոր 27 լեզուներով։ Միայն սեղմելիս այն `api.github.com`-ից խնդրում է թողարկումների ցանկը և ասում, թե կա՞ արդյոք ավելի նորը․ ոչինչ չի ներբեռնվում և չի տեղադրվում։ Այդ պահին GitHub-ը տեսնում է ձեր IP հասցեն։ Բովանդակության անվտանգության քաղաքականությունը հիմա թույլ է տալիս նաև կապ `api.github.com`-ի հետ և ոչ մի այլ արտաքին հասցեի․ նոր թույլտվություն չկա։
 
 ## 0.5.1 — 2026-11-28
 ### Փոփոխվել է

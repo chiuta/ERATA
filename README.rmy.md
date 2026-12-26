@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · **Romani** · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Versia: 0.5.1 · Agorutni aktualizacia: 28 noemvri 2026
+Versia: 0.5.2 · Agorutni aktualizacia: 26 dekemvri 2026
 
 ERATA si jekh extensia pe browser so kontrolisarel e ortografia, e gramatika, e punktuacia thaj e tipografia **kompletno pe tumaro aparato**. Nane konto, nane server thaj nane telemetria: tumaro tekst ni kana džal avri katar tumaro kompjuteri. Si skrisardi clean-room (dikh [CLEANROOM.md](CLEANROOM.md)) thaj si dini avri tel e licenca Apache-2.0.
 
@@ -78,7 +78,7 @@ Katar o 0.5.0 sako jekh andar e 27 čhiba si leske rečniko andre, ali o kvalite
 O interfejso, kado README thaj i prezentaciji fačiji si ande 27 čhiba. Oxto andar lende (ro, en, fr, it, es, pt, de, hu) si e bazna čhiba e projektosqe; deshuefta sas zumavde ando 0.4.0 thaj duj (esperanto thaj latinikano) ando 0.5.0. **Mašinsko prevod, mek na dikhlo lo manuš savo vakerel kadi čhib sar dej-čhib. Korekture si mirile: https://github.com/chiuta/ERATA/issues** Maj tikni pouzdanost: rusinikano, romani, krimtatarikano, jidiš thaj latinikano; maškarutni: armenikano thaj albanikano. E dokumenturi ande `docs/l10n/` si vi on mašinsko prevod, thaj o engleziko lekhipen si o glavno. O prevod e interfejsosqo na del ortografiko kontrolo: dikh i tabela opral te dikhes so čačes kontrolinel pes.
 
 ## Konfidencialitate
-Sa e kontrola kerel pes andi extensia. Nane server ERATA, nane konto, nane telemetria vaj analitika, thaj e extensia ni mangel ni jekh permisia vaš e reca. Excepcia singuri si e rescrierea lokala opcionala, dezaktivisardi implicit, so šaj bičhalel jekh fraza ko jekh endpoint pe `localhost`/`127.0.0.1` so tumen alosaren. E setari, o personalo lavustik thaj e lavustika importisarde ačhen ande `storage.local` thaj IndexedDB pe tumaro aparato. E kimpura vaš parola, e-mail thaj karta, thaj e kimpura markisarde `data-erata="off"`, si ignorime. Detalii: [PRIVACY.md](PRIVACY.md).
+Sa e kontrola kerel pes andi extensia. Nane server ERATA, nane konto, nane telemetria vaj analitika, thaj e extensia ni mangel ni jekh permisia vaš e reca. Excepcia singuri si e rescrierea lokala opcionala, dezaktivisardi implicit, so šaj bičhalel jekh fraza ko jekh endpoint pe `localhost`/`127.0.0.1` so tumen alosaren. E setari, o personalo lavustik thaj e lavustika importisarde ačhen ande `storage.local` thaj IndexedDB pe tumaro aparato. E kimpura vaš parola, e-mail thaj karta, thaj e kimpura markisarde `data-erata="off"`, si ignorime. Alosaren, o butono „Rode nevi versija” ando popup manglel katar `api.github.com` i lista le versiengi, numa kana apasaren les: atunči GitHub dikhel tumari IP adresa, thaj tumaro tekst ni bičhalel pes. Detalii: [PRIVACY.md](PRIVACY.md).
 
 ## Instalacia
 Dži akana, ERATA si kerdi katar o kod sursa.

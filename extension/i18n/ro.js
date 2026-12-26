@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "doar reguli și tipografie",
  "dict_state_wordlist_short": "listă parțială de cuvinte",
  "dict_state_wordlist_off": "listă parțială de cuvinte: ortografia este dezactivată implicit",
- "shortcuts": "Scurtături de tastatură"
+ "shortcuts": "Scurtături de tastatură",
+ "upd_btn": "Caută versiune nouă",
+ "upd_hint": "Contactează api.github.com, care vede adresa ta IP.",
+ "upd_busy": "Se caută…",
+ "upd_latest": "Ai cea mai nouă versiune ({v}).",
+ "upd_new": "Există versiunea {v}:",
+ "upd_offline": "Nu se poate ajunge la GitHub. Verifică conexiunea la internet.",
+ "upd_err": "Verificarea nu a reușit: {e}"
 };

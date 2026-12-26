@@ -2,7 +2,11 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · **Qırımtatarca** · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Versiya: 0.5.1 · Soñki yañartuv: 28 noyabr 2026
+Versiya: 0.5.2 · Soñki yañartuv: 26 dekabr 2026
+
+## 0.5.2 — 2026-12-26
+### İlâve etilgen
+- Popup’ta, arayüzniñ 27 tiliniñ episinde **“Yañı versiyanı tekşer”** dögmesi. Yalıñız basılğanda `api.github.com` adresinden versiyalar cedvelini soray ve daa yañısı olıp-olmağanını ayta; iç bir şey endirilmez ve qurulmaz. GitHub o vaqıt IP adresiñizni körer. Mündericeniñ emniyet siyaseti endi `api.github.com` adresine de bağlanmağa izin bere, başqa iç bir tış adreske degil; yañı izin yoq.
 
 ## 0.5.1 — 2026-11-28
 ### Deñiştirilgen

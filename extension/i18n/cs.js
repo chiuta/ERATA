@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "pouze pravidla a typografie",
  "dict_state_wordlist_short": "částečný seznam slov",
  "dict_state_wordlist_off": "částečný seznam slov: pravopis je ve výchozím stavu vypnutý",
- "shortcuts": "Klávesové zkratky"
+ "shortcuts": "Klávesové zkratky",
+ "upd_btn": "Zkontrolovat novou verzi",
+ "upd_hint": "Kontaktuje api.github.com, který uvidí vaši IP adresu.",
+ "upd_busy": "Kontroluje se…",
+ "upd_latest": "Máte nejnovější verzi ({v}).",
+ "upd_new": "Je k dispozici verze {v}:",
+ "upd_offline": "GitHub není dostupný. Zkontrolujte připojení k internetu.",
+ "upd_err": "Kontrola se nezdařila: {e}"
 };

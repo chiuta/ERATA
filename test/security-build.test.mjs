@@ -144,6 +144,15 @@ test('politica de manifest respinge abaterile (host_permissions, CSP slab, web_a
   assert.ok(bad((m) => ((m.content_security_policy.extension_pages += " 'unsafe-eval'"), m)).length);
   assert.ok(bad((m) => ((m.content_security_policy.extension_pages = m.content_security_policy.extension_pages.replace("script-src 'self'", "script-src 'self' https://cdn.example")), m)).length);
   assert.ok(bad((m) => ((m.content_security_policy.extension_pages += ' https://evil.example'), m)).length);
+  // api.github.com e permis doar în connect-src și doar exact
+  const csp = (f) => bad((m) => ((m.content_security_policy.extension_pages = f(m.content_security_policy.extension_pages)), m)).length;
+  assert.ok(ok.content_security_policy.extension_pages.includes("connect-src 'self' http://127.0.0.1:* http://localhost:* https://api.github.com"));
+  assert.ok(csp((c) => c.replace("script-src 'self'", "script-src 'self' https://api.github.com")));
+  assert.ok(csp((c) => c.replace("img-src 'self'", "img-src 'self' https://api.github.com")));
+  assert.ok(csp((c) => c.replace('https://api.github.com', 'https://api.github.com.evil.example')));
+  assert.ok(csp((c) => c.replace('https://api.github.com', 'https://api.github.com:*')));
+  assert.ok(csp((c) => c.replace('https://api.github.com', 'https://*.github.com')));
+  assert.ok(csp((c) => c.replace('https://api.github.com', 'https:')));
   assert.ok(bad((m) => ((m.content_security_policy.extension_pages = m.content_security_policy.extension_pages.replace("default-src 'none'; ", '')), m)).length);
   assert.ok(bad((m) => ((m.content_scripts[0].world = 'MAIN'), m)).length);
   assert.ok(bad((m) => ((m.externally_connectable = { matches: ['*://*/*'] }), m)).length);
@@ -151,7 +160,7 @@ test('politica de manifest respinge abaterile (host_permissions, CSP slab, web_a
 });
 
 const listJs = (dir) => readdirSync(dir).filter((f) => f.endsWith('.js'));
-test('cod livrat: fără rețea în afară de LLM-ul local, fără eval/innerHTML/telemetrie/stocare sincronizată', () => {
+test('cod livrat: rețea doar spre LLM-ul local și (la apăsare) api.github.com; fără eval/innerHTML/telemetrie/stocare sincronizată', () => {
   const banned = ['eval(', 'new Function', 'importScripts', 'WebSocket', 'sendBeacon', 'XMLHttpRequest', 'EventSource', 'innerHTML', 'insertAdjacentHTML', 'outerHTML', 'document.write', 'createContextualFragment', 'DOMParser', 'localStorage', 'sessionStorage', 'storage.sync', 'storage.managed', '.identity', '.cookies', 'webRequest', 'declarativeNetRequest', 'executeScript', 'scripting.', 'import(', 'new Worker', 'SharedWorker', 'navigator.serviceWorker', 'RTCPeerConnection', 'WebTransport'];
   for (const t of TARGETS) {
     const dir = resolve(A, t);
@@ -160,10 +169,12 @@ test('cod livrat: fără rețea în afară de LLM-ul local, fără eval/innerHTM
       for (const b of banned) assert.ok(!s.includes(b), `${t}/${f} conține „${b}”`);
       const fetches = s.split('fetch(').length - 1;
       if (f === 'background.js') assert.equal(fetches, 2, 'background: exact două fetch (resurse proprii + LLM local)');
+      else if (f === 'popup.js') assert.equal(fetches, 1, 'popup: exact un fetch (căutarea manuală a unei versiuni noi)');
       else assert.equal(fetches, 0, `${t}/${f}: fetch(`);
       if (f !== 'background.js' && f !== 'options.js') assert.ok(!s.includes('indexedDB'), `${f}: indexedDB`);
       const urls = new Set(s.match(/https?:\/\/[^\s"'`)<>\\]+/g) || []);
-      for (const u of urls) assert.ok(u === 'https://github.com/chiuta/ERATA/issues' || /^http:\/\/(127\.0\.0\.1|localhost)(?::\d+)?(\/[\w/.-]*)?$/.test(u), `${t}/${f}: adresă externă ${u}`);
+      const UPDATE_URLS = f === 'popup.js' ? ['https://api.github.com/repos/chiuta/ERATA/', 'https://github.com/chiuta/ERATA/releases'] : [];
+      for (const u of urls) assert.ok(u === 'https://github.com/chiuta/ERATA/issues' || UPDATE_URLS.includes(u) || /^http:\/\/(127\.0\.0\.1|localhost)(?::\d+)?(\/[\w/.-]*)?$/.test(u), `${t}/${f}: adresă externă ${u}`);
     }
     for (const f of ['popup.html', 'options.html', 'studio.html', 'ui.css']) {
       const s = readFileSync(resolve(dir, f), 'utf8');

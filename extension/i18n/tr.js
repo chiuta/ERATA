@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "yalnızca kurallar ve tipografi",
  "dict_state_wordlist_short": "kısmi sözcük listesi",
  "dict_state_wordlist_off": "kısmi sözcük listesi: yazım denetimi varsayılan olarak kapalı",
- "shortcuts": "Klavye kısayolları"
+ "shortcuts": "Klavye kısayolları",
+ "upd_btn": "Yeni sürümü denetle",
+ "upd_hint": "api.github.com adresine bağlanır; bu sunucu IP adresinizi görür.",
+ "upd_busy": "Denetleniyor…",
+ "upd_latest": "En yeni sürümü kullanıyorsunuz ({v}).",
+ "upd_new": "{v} sürümü mevcut:",
+ "upd_offline": "GitHub’a ulaşılamıyor. İnternet bağlantınızı denetleyin.",
+ "upd_err": "Denetlenemedi: {e}"
 };

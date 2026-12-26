@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "vetëm rregulla dhe tipografi",
  "dict_state_wordlist_short": "listë e pjesshme fjalësh",
  "dict_state_wordlist_off": "listë e pjesshme fjalësh: drejtshkrimi është i çaktivizuar si parazgjedhje",
- "shortcuts": "Shkurtore tastiere"
+ "shortcuts": "Shkurtore tastiere",
+ "upd_btn": "Kontrollo për version të ri",
+ "upd_hint": "Lidhet me api.github.com, i cili sheh adresën tuaj IP.",
+ "upd_busy": "Po kontrollohet…",
+ "upd_latest": "Keni versionin më të ri ({v}).",
+ "upd_new": "Është i disponueshëm versioni {v}:",
+ "upd_offline": "GitHub nuk arrihet. Kontrolloni lidhjen me internetin.",
+ "upd_err": "Kontrolli dështoi: {e}"
 };

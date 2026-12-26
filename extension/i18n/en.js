@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "rules and typography only",
  "dict_state_wordlist_short": "partial word list",
  "dict_state_wordlist_off": "partial word list: spelling off by default",
- "shortcuts": "Keyboard shortcuts"
+ "shortcuts": "Keyboard shortcuts",
+ "upd_btn": "Check for a new version",
+ "upd_hint": "Contacts api.github.com, which sees your IP address.",
+ "upd_busy": "Checking…",
+ "upd_latest": "You have the latest version ({v}).",
+ "upd_new": "Version {v} is available:",
+ "upd_offline": "Cannot reach GitHub. Check your internet connection.",
+ "upd_err": "Could not check: {e}"
 };

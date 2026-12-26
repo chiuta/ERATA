@@ -2,7 +2,7 @@
 
 [English](../../COMPARISON.md) · [Română](../ro/COMPARISON.md) · [Français](../fr/COMPARISON.md) · [Italiano](../it/COMPARISON.md) · [Español](../es/COMPARISON.md) · [Português](../pt/COMPARISON.md) · [Deutsch](../de/COMPARISON.md) · [Magyar](../hu/COMPARISON.md) · [Українська](../uk/COMPARISON.md) · [Türkçe](../tr/COMPARISON.md) · [Qırımtatarca](../crh/COMPARISON.md) · [Русский](../ru/COMPARISON.md) · [Српски](../sr/COMPARISON.md) · [Slovenčina](../sk/COMPARISON.md) · [Български](../bg/COMPARISON.md) · [Hrvatski](../hr/COMPARISON.md) · [Ελληνικά](../el/COMPARISON.md) · [ייִדיש](../yi/COMPARISON.md) · [Čeština](../cs/COMPARISON.md) · [Polski](../pl/COMPARISON.md) · [Հայերեն](../hy/COMPARISON.md) · **Русиньскый** · [Shqip](../sq/COMPARISON.md) · [Македонски](../mk/COMPARISON.md) · [Romani](../rmy/COMPARISON.md) · [Esperanto](../eo/COMPARISON.md) · [Latina](../la/COMPARISON.md)
 
-Верзія: 0.5.1 · Остатня актуалізація: 28 новембра 2026
+Верзія: 0.5.2 · Остатня актуалізація: 26 децембра 2026
 
 Підготовлено 18 новембра 2026 про ERATA 0.3 і обновлено 28 новембра 2026 про ERATA 0.5.0: обновлены лем твердженя о ERATA, а факты о конкурентах суть тоты, котры были зобраны 2026-11-18, і не были знова провірены. Вшыткы веб-жерела были отворены 2026-11-18 і ужыты были лем публичны сторінкы продуктів, документація, сторінкы з цінами, політікы приватности і лістінґы в крамах росшырень. Жадный сорсный код ани файлы правил LanguageTool не были отворены (clean-room обмеженя, див. CLEANROOM.md). Дє факт можно было найти лем на сторонім аґреґаторі, є познячений **[3-тя сторона]**; дє жерела суть в неузгодженю або нічо не было найдене, є познячений **[не провірено]**. Чісла о ERATA походять з порахованя репозіторія в `chiuta/ERATA` і дє є указано, суть приблизны.
 

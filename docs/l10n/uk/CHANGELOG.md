@@ -2,7 +2,11 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · **Українська** · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Версія: 0.5.1 · Останнє оновлення: 28 листопада 2026 р.
+Версія: 0.5.2 · Останнє оновлення: 26 грудня 2026 р.
+
+## 0.5.2 — 2026-12-26
+### Додано
+- Кнопка **«Перевірити наявність нової версії»** у спливному вікні, усіма 27 мовами інтерфейсу. Лише після натискання вона запитує в `api.github.com` список випусків і повідомляє, чи є новіший; нічого не завантажується і не встановлюється. Тоді GitHub бачить вашу IP-адресу. Політика безпеки вмісту тепер дозволяє також з’єднання з `api.github.com` і з жодною іншою зовнішньою адресою; нових дозволів немає.
 
 ## 0.5.1 — 2026-11-28
 ### Змінено

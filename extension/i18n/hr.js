@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "samo pravila i tipografija",
  "dict_state_wordlist_short": "djelomičan popis riječi",
  "dict_state_wordlist_off": "djelomičan popis riječi: pravopis je prema zadanim postavkama isključen",
- "shortcuts": "Tipkovnički prečaci"
+ "shortcuts": "Tipkovnički prečaci",
+ "upd_btn": "Provjeri novu verziju",
+ "upd_hint": "Obraća se na api.github.com, koji vidi vašu IP adresu.",
+ "upd_busy": "Provjerava se…",
+ "upd_latest": "Imate najnoviju verziju ({v}).",
+ "upd_new": "Dostupna je verzija {v}:",
+ "upd_offline": "GitHub nije dostupan. Provjerite internetsku vezu.",
+ "upd_err": "Provjera nije uspjela: {e}"
 };

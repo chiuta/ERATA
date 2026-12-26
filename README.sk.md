@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · **Slovenčina** · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Verzia: 0.5.1 · Posledná aktualizácia: 28. novembra 2026
+Verzia: 0.5.2 · Posledná aktualizácia: 26. decembra 2026
 
 ERATA je rozšírenie prehliadača, ktoré kontroluje pravopis, gramatiku, interpunkciu a typografiu **výlučne na vašom zariadení**. Žiadny účet, žiadny server, žiadna telemetria: váš text nikdy neopustí váš počítač. Je napísaná metódou clean-room (pozri [CLEANROOM.md](CLEANROOM.md)) a vydaná pod licenciou Apache-2.0.
 
@@ -78,7 +78,7 @@ Od 0.5.0 má každý z 27 jazykov zabudovaný slovník, no kvalita, vek a licenc
 Rozhranie, tento README a prezentačná stránka existujú v 27 jazykoch. Osem z nich (ro, en, fr, it, es, pt, de, hu) sú základné jazyky projektu; sedemnásť pribudlo v 0.4.0 a dva (esperanto a latinčina) v 0.5.0. **Strojový preklad, ktorý zatiaľ neskontroloval rodený hovorca. Opravy sú vítané: https://github.com/chiuta/ERATA/issues** Najnižšia dôvera: rusínčina, romčina, krymská tatarčina, jidiš a latinčina; stredná: arménčina a albánčina. Dokumenty v `docs/l10n/` sú tiež strojovo preložené a rozhodujúci je anglický text. Preklad rozhrania nepridáva kontrolu pravopisu: čo sa skutočne kontroluje, ukazuje tabuľka vyššie.
 
 ## Súkromie
-Všetka kontrola prebieha vo vnútri rozšírenia. Neexistuje žiadny server ERATA, účet, telemetria ani analytika a rozšírenie nežiada o povolenie na prístup k sieti. Jedinou výnimkou je voliteľné lokálne prepisovanie, predvolene vypnuté, ktoré môže odoslať jednu vetu na koncový bod na `localhost`/`127.0.0.1`, ktorý si sami zvolíte. Nastavenia, osobný slovník a importované slovníky zostávajú v `storage.local` a IndexedDB na vašom zariadení. Polia s heslami, e-mailovými adresami a číslami kariet, ako aj polia označené `data-erata="off"`, sa ignorujú. Podrobnosti: [PRIVACY.md](PRIVACY.md).
+Všetka kontrola prebieha vo vnútri rozšírenia. Neexistuje žiadny server ERATA, účet, telemetria ani analytika a rozšírenie nežiada o povolenie na prístup k sieti. Jedinou výnimkou je voliteľné lokálne prepisovanie, predvolene vypnuté, ktoré môže odoslať jednu vetu na koncový bod na `localhost`/`127.0.0.1`, ktorý si sami zvolíte. Nastavenia, osobný slovník a importované slovníky zostávajú v `storage.local` a IndexedDB na vašom zariadení. Polia s heslami, e-mailovými adresami a číslami kariet, ako aj polia označené `data-erata="off"`, sa ignorujú. Okrem toho tlačidlo „Skontrolovať novú verziu“ vo vyskakovacom okne požiada `api.github.com` o zoznam vydaní, len keď ho stlačíte: GitHub vtedy uvidí vašu IP adresu a žiadny váš text sa neodosiela. Podrobnosti: [PRIVACY.md](PRIVACY.md).
 
 ## Inštalácia
 Zatiaľ sa ERATA zostavuje zo zdrojového kódu.

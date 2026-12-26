@@ -1,4 +1,5 @@
 import { t, guessUiLang, uiDir, UI_LANGS } from './ui-strings.js';
+import { checkForUpdate, RELEASES_PAGE } from '../src/core/update.js';
 const pickUi = (u) => (typeof u === 'string' && Object.hasOwn(UI_LANGS, u) ? u : guessUiLang());
 
 const api = globalThis.browser ?? globalThis.chrome;
@@ -16,6 +17,29 @@ async function getSettings() {
   return null;
 }
 
+// „Caută versiune nouă”: rețea numai la apăsare (src/core/update.js); nu depinde de fundal
+function bindUpdate(ui) {
+  const btn = $('upd');
+  const out = $('upd-status');
+  btn.textContent = t(ui, 'upd_btn');
+  $('upd-hint').textContent = t(ui, 'upd_hint');
+  let busy = false;
+  btn.addEventListener('click', async () => {
+    if (busy) return;
+    busy = true;
+    out.textContent = t(ui, 'upd_busy');
+    const u = await checkForUpdate(api.runtime.getManifest().version);
+    if (u.state === 'newer') {
+      const a = document.createElement('a');
+      a.href = a.textContent = RELEASES_PAGE;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      out.replaceChildren(t(ui, 'upd_new', { v: u.version }), ' ', a);
+    } else out.textContent = u.state === 'latest' ? t(ui, 'upd_latest', { v: u.version }) : u.state === 'offline' ? t(ui, 'upd_offline') : t(ui, 'upd_err', { e: u.detail });
+    busy = false;
+  });
+}
+
 (async () => {
   const r = await getSettings();
   if (!r) {
@@ -30,6 +54,7 @@ async function getSettings() {
     $('studio').addEventListener('click', () => api.tabs.create({ url: api.runtime.getURL('studio.html') }));
     $('opts').textContent = t(ui, 'settings');
     $('opts').addEventListener('click', () => api.runtime.openOptionsPage());
+    bindUpdate(ui);
     return;
   }
   const S = r.settings;
@@ -43,6 +68,7 @@ async function getSettings() {
   $('opts').textContent = t(ui, 'settings');
   $('priv').textContent = t(ui, 'privacy');
   $('kb').textContent = t(ui, 'kb_hint');
+  bindUpdate(ui);
   $('enabled').checked = S.enabled;
   $('enabled').addEventListener('change', (e) => api.runtime.sendMessage({ t: 'setSettings', patch: { enabled: e.target.checked } }));
 

@@ -1,6 +1,8 @@
 // Politica de manifest (permisiuni minime). Folosită de build (eșuează la abatere) și de teste.
 const ALLOWED_PERMISSIONS = ['storage', 'activeTab'];
 const ALLOWED_OPTIONAL_HOSTS = ['http://127.0.0.1/*', 'http://localhost/*']; // doar LLM-ul local opțional, cerut de utilizator
+// singura origine externă din CSP, numai în connect-src: butonul „Caută versiune nouă” din popup (src/core/update.js)
+const UPDATE_ORIGIN = 'https://api.github.com';
 const FORBIDDEN_KEYS = ['host_permissions', 'web_accessible_resources', 'externally_connectable', 'devtools_page', 'chrome_url_overrides', 'declarative_net_request', 'update_url', 'key', 'content_security_policy_unsafe', 'sandbox', 'incognito_override', 'sidebar_action', 'omnibox', 'search_provider', 'chrome_settings_overrides', 'user_scripts'];
 
 /** @returns {string[]} lista abaterilor (goală = conform) */
@@ -21,10 +23,12 @@ export function auditManifest(m, target, version) {
     if (JSON.stringify(d['default-src']) !== '["\'none\'"]') bad.push('default-src ≠ none');
     if (JSON.stringify(d['base-uri']) !== '["\'none\'"]') bad.push('base-uri ≠ none');
     if (JSON.stringify(d['form-action']) !== '["\'none\'"]') bad.push('form-action ≠ none');
-    if (/unsafe-eval|unsafe-hashes|\bdata:|\bblob:|\bhttps?:\/\/(?!127\.0\.0\.1:\*|localhost:\*)|\bwss?:|\bfilesystem:|https:|\*\./.test(cs)) bad.push(`CSP prea permisiv: ${cs}`);
+    // originea de actualizare se ignoră doar ca token întreg din connect-src; oriunde altundeva rămâne abatere
+    const scan = cs.replace(/(^|;)(\s*connect-src\s[^;]*)/g, (_, sep, dir) => sep + dir.split(' ').filter((v) => v !== UPDATE_ORIGIN).join(' '));
+    if (/unsafe-eval|unsafe-hashes|\bdata:|\bblob:|\bhttps?:\/\/(?!127\.0\.0\.1:\*|localhost:\*)|\bwss?:|\bfilesystem:|https:|\*\./.test(scan)) bad.push(`CSP prea permisiv: ${cs}`);
     for (const k of ['script-src', 'style-src', 'img-src', 'font-src']) if ((d[k] || []).some((v) => v !== "'self'" && v !== "'unsafe-inline'")) bad.push(`${k} cu surse neașteptate`);
     if ((d['script-src'] || []).includes("'unsafe-inline'")) bad.push('script-src permite inline');
-    if ((d['connect-src'] || []).some((v) => !["'self'", 'http://127.0.0.1:*', 'http://localhost:*'].includes(v))) bad.push('connect-src în afara localhost');
+    if ((d['connect-src'] || []).some((v) => !["'self'", 'http://127.0.0.1:*', 'http://localhost:*', UPDATE_ORIGIN].includes(v))) bad.push('connect-src în afara localhost și api.github.com');
   }
   const cscripts = m.content_scripts || [];
   if (cscripts.length !== 1) bad.push(`content_scripts: ${cscripts.length} intrări (așteptat 1)`);

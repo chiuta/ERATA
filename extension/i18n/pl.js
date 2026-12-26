@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "tylko reguły i typografia",
  "dict_state_wordlist_short": "częściowa lista słów",
  "dict_state_wordlist_off": "częściowa lista słów: pisownia domyślnie wyłączona",
- "shortcuts": "Skróty klawiszowe"
+ "shortcuts": "Skróty klawiszowe",
+ "upd_btn": "Sprawdź nową wersję",
+ "upd_hint": "Łączy się z api.github.com, który widzi Twój adres IP.",
+ "upd_busy": "Sprawdzanie…",
+ "upd_latest": "Masz najnowszą wersję ({v}).",
+ "upd_new": "Dostępna jest wersja {v}:",
+ "upd_offline": "Nie można połączyć się z GitHub. Sprawdź połączenie z internetem.",
+ "upd_err": "Nie udało się sprawdzić: {e}"
 };

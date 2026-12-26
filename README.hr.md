@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · **Hrvatski** · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Verzija: 0.5.1 · Zadnje ažuriranje: 28. studenoga 2026.
+Verzija: 0.5.2 · Zadnje ažuriranje: 26. prosinca 2026.
 
 ERATA je proširenje za preglednik koje provjerava pravopis, gramatiku, interpunkciju i tipografiju **u cijelosti na vašem uređaju**. Nema računa, poslužitelja ni telemetrije: vaš tekst nikada ne napušta vaše računalo. Proširenje je napisano metodom clean-room (pogledajte [CLEANROOM.md](CLEANROOM.md)) i objavljeno pod licencijom Apache-2.0.
 
@@ -78,7 +78,7 @@ Od 0.5.0 svaki od 27 jezika ima ugrađeni rječnik, ali se kvaliteta, starost i 
 Sučelje, ovaj README i prezentacijska stranica postoje na 27 jezika. Osam od njih (ro, en, fr, it, es, pt, de, hu) temeljni su jezici projekta; sedamnaest ih je dodano u 0.4.0, a dva (esperanto i latinski) u 0.5.0. **Strojni prijevod, još ga nije pregledao izvorni govornik. Ispravci su dobrodošli: https://github.com/chiuta/ERATA/issues** Najmanje povjerenja: rusinski, romski, krimskotatarski, jidiš i latinski; srednje: armenski i albanski. Dokumenti u `docs/l10n/` također su strojno prevedeni, a mjerodavan je engleski tekst. Prijevod sučelja ne dodaje provjeru pravopisa: što se doista provjerava, vidi u tablici iznad.
 
 ## Privatnost
-Sva se provjera odvija unutar proširenja. Ne postoji ERATA poslužitelj, račun, telemetrija ni analitika, a proširenje ne traži nikakvo mrežno dopuštenje. Jedina je iznimka neobavezno preoblikovanje pomoću lokalnog modela, isključeno prema zadanim postavkama, koje može poslati jednu rečenicu na krajnju točku na `localhost`/`127.0.0.1` koju sami odaberete. Postavke, osobni rječnik i uvezeni rječnici ostaju u `storage.local` i u IndexedDB na vašem uređaju. Polja za zaporku, e-poštu i karticu te polja označena s `data-erata="off"` zanemaruju se. Pojedinosti: [PRIVACY.md](PRIVACY.md).
+Sva se provjera odvija unutar proširenja. Ne postoji ERATA poslužitelj, račun, telemetrija ni analitika, a proširenje ne traži nikakvo mrežno dopuštenje. Jedina je iznimka neobavezno preoblikovanje pomoću lokalnog modela, isključeno prema zadanim postavkama, koje može poslati jednu rečenicu na krajnju točku na `localhost`/`127.0.0.1` koju sami odaberete. Postavke, osobni rječnik i uvezeni rječnici ostaju u `storage.local` i u IndexedDB na vašem uređaju. Polja za zaporku, e-poštu i karticu te polja označena s `data-erata="off"` zanemaruju se. Odvojeno od toga, gumb „Provjeri novu verziju” u skočnom prozoru traži od `api.github.com` popis izdanja, samo kad ga pritisnete: GitHub tada vidi vašu IP adresu, a vaš se tekst ne šalje. Pojedinosti: [PRIVACY.md](PRIVACY.md).
 
 ## Instalacija
 ERATA se za sada gradi iz izvornog koda.

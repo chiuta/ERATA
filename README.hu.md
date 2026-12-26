@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar** · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Verzió: 0.5.1 · Utolsó frissítés: 2026. november 28.
+Verzió: 0.5.2 · Utolsó frissítés: 2026. december 26.
 
 Az ERATA egy böngészőbővítmény, amely a helyesírást, a nyelvtant, az írásjelezést és a tipográfiát **teljes egészében az Ön eszközén** ellenőrzi. Nincs fiók, nincs szerver, nincs telemetria: a szövege soha nem hagyja el a számítógépét. „Clean-room” módszerrel készült (lásd: [CLEANROOM.md](CLEANROOM.md)), és Apache-2.0 licenc alatt érhető el.
 
@@ -78,7 +78,7 @@ A 0.5.0 óta mind a 27 nyelvhez tartozik beépített szótár, de a minőség, a
 A felület, ez a README és a bemutatóoldal 27 nyelven létezik. Közülük nyolc (ro, en, fr, it, es, pt, de, hu) a projekt alapnyelve; tizenhét a 0.4.0-ban, kettő (eszperantó és latin) a 0.5.0-ban került be. **Gépi fordítás, anyanyelvi beszélő még nem nézte át. A javításokat szívesen fogadjuk: https://github.com/chiuta/ERATA/issues** Legkisebb megbízhatóság: ruszin, romani, krími tatár, jiddis és latin; közepes: örmény és albán. A `docs/l10n/` alatti dokumentumok szintén gépi fordítások, és az angol szöveg az irányadó. A felület lefordítása nem ad helyesírás-ellenőrzést: a ténylegesen ellenőrzöttekért lásd a fenti táblázatot.
 
 ## Adatvédelem
-Az ellenőrzés teljes egészében a bővítményen belül zajlik. Nincs ERATA-szerver, fiók, telemetria vagy analitika, és a bővítmény nem kér hálózati engedélyt. Az egyetlen kivétel az opcionális, alapból kikapcsolt helyi átfogalmazás, amely egy mondatot küldhet az Ön által választott `localhost`/`127.0.0.1` végpontra. A beállítások, a személyes szótár és az importált szótárak a `storage.local` és az IndexedDB tárolóban maradnak, az Ön eszközén. A jelszó-, e-mail- és bankkártyamezőket, valamint a `data-erata="off"` jelölésű mezőket a bővítmény figyelmen kívül hagyja. Részletek: [PRIVACY.md](PRIVACY.md).
+Az ellenőrzés teljes egészében a bővítményen belül zajlik. Nincs ERATA-szerver, fiók, telemetria vagy analitika, és a bővítmény nem kér hálózati engedélyt. Az egyetlen kivétel az opcionális, alapból kikapcsolt helyi átfogalmazás, amely egy mondatot küldhet az Ön által választott `localhost`/`127.0.0.1` végpontra. A beállítások, a személyes szótár és az importált szótárak a `storage.local` és az IndexedDB tárolóban maradnak, az Ön eszközén. A jelszó-, e-mail- és bankkártyamezőket, valamint a `data-erata="off"` jelölésű mezőket a bővítmény figyelmen kívül hagyja. Ettől függetlenül a felugró ablak „Új verzió keresése” gombja az `api.github.com` címről kéri le a kiadások listáját, csak akkor, ha megnyomja: ekkor a GitHub látja az IP-címét, a szövege viszont nem kerül elküldésre. Részletek: [PRIVACY.md](PRIVACY.md).
 
 ## Telepítés
 Egyelőre az ERATA-t forrásból kell lefordítani.

@@ -2,7 +2,11 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · **Romani** · [Esperanto](../eo/CHANGELOG.md) · [Latina](../la/CHANGELOG.md)
 
-Versia: 0.5.1 · Agorutni aktualizacia: 28 noemvri 2026
+Versia: 0.5.2 · Agorutni aktualizacia: 26 dekemvri 2026
+
+## 0.5.2 — 2026-12-26
+### Dodime
+- Butono **„Rode nevi versija”** ando popup, ande sa e 27 čhiba le interfejsoske. Numa kana apasardol, manglel katar `api.github.com` i lista le versiengi thaj phenel te si jekh nevi; khanči ni fulel thaj ni instalisardol. Atunči GitHub dikhel tumari IP adresa. I politika e siguranca le sadržajiske akana mukel i konekcia ko `api.github.com`, thaj ko nisavo aver avrutno adreso; nane nevo permiso.
 
 ## 0.5.1 — 2026-11-28
 ### Paruvde

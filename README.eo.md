@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · **Esperanto** · [Latina](README.la.md)
 
-Versio: 0.5.1 · Laste ĝisdatigita: la 28-an de novembro 2026
+Versio: 0.5.2 · Laste ĝisdatigita: la 26-an de decembro 2026
 
 ERATA estas retumila etendaĵo, kiu kontrolas literumadon, gramatikon, interpunkcion kaj tipografion **tute en via aparato**. Ne estas konto, servilo aŭ telemetrio: via teksto neniam forlasas vian komputilon. Ĝi estas verkita laŭ la metodo clean-room (vidu [CLEANROOM.md](CLEANROOM.md)) kaj eldonita sub la permesilo Apache-2.0.
 
@@ -78,7 +78,7 @@ Ekde 0.5.0 ĉiu el la 27 lingvoj havas enigitan vortaron, sed kvalito, aĝo kaj 
 La interfaco, ĉi tiu README kaj la prezenta paĝo ekzistas en 27 lingvoj. Ok el ili (ro, en, fr, it, es, pt, de, hu) estas la bazaj lingvoj de la projekto; dek sep aldoniĝis en 0.4.0 kaj du (Esperanto kaj la latina) en 0.5.0. **Maŝintradukado, ankoraŭ ne reviziita de denaska parolanto. Korektoj estas bonvenaj: https://github.com/chiuta/ERATA/issues** Plej malalta fido: rusina, romaa, krimtatara, jida kaj latina; meza: armena kaj albana. La dokumentoj en `docs/l10n/` ankaŭ estas maŝintradukitaj, kaj la angla teksto superregas. Traduki la interfacon ne aldonas literumilon: vidu la tabelon supre pri tio, kio efektive estas kontrolata.
 
 ## Privateco
-La tuta kontrolado okazas ene de la etendaĵo. Ne ekzistas ERATA-servilo, konto, telemetrio aŭ analitiko, kaj la etendaĵo petas neniun retan permeson. La sola escepto estas la laŭvola, defaŭlte malŝaltita loka reverkado, kiu povas sendi unu frazon al finpunkto ĉe `localhost`/`127.0.0.1`, kiun vi mem elektas. La agordoj, la persona vortaro kaj la importitaj vortaroj restas en `storage.local` kaj IndexedDB en via aparato. Kampoj por pasvorto, retpoŝto kaj karto, kaj kampoj markitaj per `data-erata="off"`, estas ignorataj. Detaloj: [PRIVACY.md](PRIVACY.md).
+La tuta kontrolado okazas ene de la etendaĵo. Ne ekzistas ERATA-servilo, konto, telemetrio aŭ analitiko, kaj la etendaĵo petas neniun retan permeson. La sola escepto estas la laŭvola, defaŭlte malŝaltita loka reverkado, kiu povas sendi unu frazon al finpunkto ĉe `localhost`/`127.0.0.1`, kiun vi mem elektas. La agordoj, la persona vortaro kaj la importitaj vortaroj restas en `storage.local` kaj IndexedDB en via aparato. Kampoj por pasvorto, retpoŝto kaj karto, kaj kampoj markitaj per `data-erata="off"`, estas ignorataj. Aparte, la butono „Kontroli ĉu estas nova versio” en la ŝprucfenestro petas de `api.github.com` la liston de eldonoj, nur kiam vi premas ĝin: GitHub tiam vidas vian IP-adreson, kaj neniu via teksto estas sendata. Detaloj: [PRIVACY.md](PRIVACY.md).
 
 ## Instalado
 ERATA provizore estas konstruata el la fontkodo.

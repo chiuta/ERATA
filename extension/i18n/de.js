@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "nur Regeln und Typografie",
  "dict_state_wordlist_short": "unvollständige Wortliste",
  "dict_state_wordlist_off": "unvollständige Wortliste: Rechtschreibprüfung standardmäßig aus",
- "shortcuts": "Tastenkürzel"
+ "shortcuts": "Tastenkürzel",
+ "upd_btn": "Nach neuer Version suchen",
+ "upd_hint": "Fragt api.github.com an; dort ist Ihre IP-Adresse sichtbar.",
+ "upd_busy": "Wird geprüft …",
+ "upd_latest": "Sie haben die neueste Version ({v}).",
+ "upd_new": "Version {v} ist verfügbar:",
+ "upd_offline": "GitHub ist nicht erreichbar. Prüfen Sie die Internetverbindung.",
+ "upd_err": "Prüfung fehlgeschlagen: {e}"
 };

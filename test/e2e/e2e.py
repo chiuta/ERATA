@@ -57,6 +57,21 @@ async def main():
             pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
             await pg.goto(f'chrome-extension://{eid}/{name}.html'); await pg.wait_for_timeout(500)
             check(f'{name}: se încarcă', (await pg.inner_text('body')).strip() != '')
+
+        # „Caută versiune nouă”: nicio cerere până la apăsare; GitHub simulat (CSP trebuie să permită api.github.com)
+        asked = []
+        async def github(route):
+            asked.append(route.request.url)
+            await route.fulfill(status=200, content_type='application/json', headers={'Access-Control-Allow-Origin': '*'}, body='[{"tag_name":"v99.0.0","draft":false}]')
+        await ctx.route('https://api.github.com/**', github)
+        pg = await ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto(f'chrome-extension://{eid}/popup.html'); await pg.wait_for_timeout(1000)
+        check('popup: nicio cerere la GitHub până la apăsare', not asked, asked)
+        await pg.click('#upd'); await pg.wait_for_timeout(1500)
+        txt = await pg.inner_text('#upd-status')
+        links = await pg.eval_on_selector_all('#upd-status a', 'a => a.map(x => x.href)')
+        check('popup: versiune nouă anunțată, cu link la release-uri', '99.0.0' in txt and links == ['https://github.com/chiuta/ERATA/releases'], (txt, links))
+        check('popup: o singură cerere, spre lista de release-uri', asked == ['https://api.github.com/repos/chiuta/ERATA/releases?per_page=20'], asked)
         check('fără erori JavaScript', not errs, errs)
         await ctx.close()
 

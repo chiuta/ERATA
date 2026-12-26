@@ -2,7 +2,11 @@
 
 **English** · [Română](docs/l10n/ro/CHANGELOG.md) · [Français](docs/l10n/fr/CHANGELOG.md) · [Italiano](docs/l10n/it/CHANGELOG.md) · [Español](docs/l10n/es/CHANGELOG.md) · [Português](docs/l10n/pt/CHANGELOG.md) · [Deutsch](docs/l10n/de/CHANGELOG.md) · [Magyar](docs/l10n/hu/CHANGELOG.md) · [Українська](docs/l10n/uk/CHANGELOG.md) · [Türkçe](docs/l10n/tr/CHANGELOG.md) · [Qırımtatarca](docs/l10n/crh/CHANGELOG.md) · [Русский](docs/l10n/ru/CHANGELOG.md) · [Српски](docs/l10n/sr/CHANGELOG.md) · [Slovenčina](docs/l10n/sk/CHANGELOG.md) · [Български](docs/l10n/bg/CHANGELOG.md) · [Hrvatski](docs/l10n/hr/CHANGELOG.md) · [Ελληνικά](docs/l10n/el/CHANGELOG.md) · [ייִדיש](docs/l10n/yi/CHANGELOG.md) · [Čeština](docs/l10n/cs/CHANGELOG.md) · [Polski](docs/l10n/pl/CHANGELOG.md) · [Հայերեն](docs/l10n/hy/CHANGELOG.md) · [Русиньскый](docs/l10n/rue/CHANGELOG.md) · [Shqip](docs/l10n/sq/CHANGELOG.md) · [Македонски](docs/l10n/mk/CHANGELOG.md) · [Romani](docs/l10n/rmy/CHANGELOG.md) · [Esperanto](docs/l10n/eo/CHANGELOG.md) · [Latina](docs/l10n/la/CHANGELOG.md)
 
-Version: 0.5.1 · Last updated: 28 November 2026
+Version: 0.5.2 · Last updated: 26 December 2026
+
+## 0.5.2 — 2026-12-26
+### Added
+- **Check for a new version** button in the popup, in all 27 interface languages. Only when pressed, it asks `api.github.com` for the list of releases and says whether there is a newer one; nothing is downloaded or installed. GitHub then sees your IP address. The content security policy of the extension pages now also allows connections to `api.github.com`, and to no other outside address; no new permission.
 
 ## 0.5.1 — 2026-11-28
 ### Changed

@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "regulae et typographia tantum",
  "dict_state_wordlist_short": "index verborum partialis",
  "dict_state_wordlist_off": "index verborum partialis: orthographia sponte exstincta",
- "shortcuts": "Compendia clavium"
+ "shortcuts": "Compendia clavium",
+ "upd_btn": "Novam versionem quaere",
+ "upd_hint": "Consulit api.github.com, quod inscriptionem IP tuam videt.",
+ "upd_busy": "Inquiritur…",
+ "upd_latest": "Versionem recentissimam habes ({v}).",
+ "upd_new": "Versio {v} praesto est:",
+ "upd_offline": "GitHub attingi non potest. Nexum interretialem inspice.",
+ "upd_err": "Inspectio defecit: {e}"
 };

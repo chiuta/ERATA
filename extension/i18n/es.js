@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "solo reglas y tipografía",
  "dict_state_wordlist_short": "lista de palabras parcial",
  "dict_state_wordlist_off": "lista de palabras parcial: ortografía desactivada por defecto",
- "shortcuts": "Atajos de teclado"
+ "shortcuts": "Atajos de teclado",
+ "upd_btn": "Buscar una versión nueva",
+ "upd_hint": "Contacta con api.github.com, que ve su dirección IP.",
+ "upd_busy": "Comprobando…",
+ "upd_latest": "Tiene la versión más reciente ({v}).",
+ "upd_new": "Hay disponible la versión {v}:",
+ "upd_offline": "No se puede acceder a GitHub. Compruebe su conexión.",
+ "upd_err": "No se pudo comprobar: {e}"
 };

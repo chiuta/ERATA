@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "solo regole e tipografia",
  "dict_state_wordlist_short": "elenco di parole parziale",
  "dict_state_wordlist_off": "elenco di parole parziale: ortografia disattivata per impostazione predefinita",
- "shortcuts": "Scorciatoie da tastiera"
+ "shortcuts": "Scorciatoie da tastiera",
+ "upd_btn": "Cerca una nuova versione",
+ "upd_hint": "Contatta api.github.com, che vede il tuo indirizzo IP.",
+ "upd_busy": "Controllo in corso…",
+ "upd_latest": "Hai la versione più recente ({v}).",
+ "upd_new": "È disponibile la versione {v}:",
+ "upd_offline": "GitHub non è raggiungibile. Controlla la connessione.",
+ "upd_err": "Controllo non riuscito: {e}"
 };

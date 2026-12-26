@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · **Türkçe** · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Sürüm: 0.5.1 · Son güncelleme: 28 Kasım 2026
+Sürüm: 0.5.2 · Son güncelleme: 26 Aralık 2026
 
 ERATA, yazımı, dil bilgisini, noktalamayı ve tipografiyi **tamamen cihazınızda** denetleyen bir tarayıcı eklentisidir. Hesap, sunucu ya da telemetri yoktur: metniniz bilgisayarınızdan asla çıkmaz. Sıfırdan, clean-room yöntemiyle yazılmıştır ([CLEANROOM.md](CLEANROOM.md) dosyasına bakın) ve Apache-2.0 lisansıyla yayımlanmıştır.
 
@@ -78,7 +78,7 @@ Ayarlayabileceğiniz veya kullanabileceğiniz her şey tek yerde.
 Arayüz, bu README ve tanıtım sayfası 27 dilde vardır. Bunlardan sekizi (ro, en, fr, it, es, pt, de, hu) projenin temel dilleridir; on yedisi 0.4.0’da, ikisi (Esperanto ve Latince) 0.5.0’da eklendi. **Makine çevirisi; henüz anadili konuşan biri tarafından gözden geçirilmedi. Düzeltmeler memnuniyetle karşılanır: https://github.com/chiuta/ERATA/issues** En düşük güven: Rusinçe, Romanice, Kırım Tatarcası, Yidiş ve Latince; orta: Ermenice ve Arnavutça. `docs/l10n/` altındaki belgeler de makine çevirisidir ve İngilizce metin esastır. Arayüzü çevirmek yazım denetimi eklemez: gerçekte nelerin denetlendiği için yukarıdaki tabloya bakın.
 
 ## Gizlilik
-Tüm denetim eklentinin içinde gerçekleşir. ERATA sunucusu, hesap, telemetri ya da analitik yoktur ve eklenti hiçbir ağ izni istemez. Tek istisna, isteğe bağlı ve varsayılan olarak kapalı olan yerel yeniden yazma özelliğidir; bu özellik, sizin seçtiğiniz bir `localhost`/`127.0.0.1` uç noktasına tek bir cümle gönderebilir. Ayarlar, kişisel sözlük ve içe aktarılan sözlükler cihazınızdaki `storage.local` ve IndexedDB içinde kalır. Parola, e-posta ve kart alanları ile `data-erata="off"` olarak işaretlenmiş alanlar yok sayılır. Ayrıntılar: [PRIVACY.md](PRIVACY.md).
+Tüm denetim eklentinin içinde gerçekleşir. ERATA sunucusu, hesap, telemetri ya da analitik yoktur ve eklenti hiçbir ağ izni istemez. Tek istisna, isteğe bağlı ve varsayılan olarak kapalı olan yerel yeniden yazma özelliğidir; bu özellik, sizin seçtiğiniz bir `localhost`/`127.0.0.1` uç noktasına tek bir cümle gönderebilir. Ayarlar, kişisel sözlük ve içe aktarılan sözlükler cihazınızdaki `storage.local` ve IndexedDB içinde kalır. Parola, e-posta ve kart alanları ile `data-erata="off"` olarak işaretlenmiş alanlar yok sayılır. Ayrıca, açılır penceredeki “Yeni sürümü denetle” düğmesi, yalnızca bastığınızda `api.github.com` adresinden sürüm listesini ister: GitHub o sırada IP adresinizi görür ve hiçbir metniniz gönderilmez. Ayrıntılar: [PRIVACY.md](PRIVACY.md).
 
 ## Kurulum
 ERATA şimdilik kaynak koddan derlenmektedir.

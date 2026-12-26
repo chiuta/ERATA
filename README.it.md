@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Versione: 0.5.1 · Ultimo aggiornamento: 28 novembre 2026
+Versione: 0.5.2 · Ultimo aggiornamento: 26 dicembre 2026
 
 ERATA è un’estensione per il browser che controlla ortografia, grammatica, punteggiatura e tipografia **interamente sul tuo dispositivo**. Nessun account, nessun server, nessuna telemetria: il testo non lascia mai il tuo computer. È sviluppata in modalità clean-room (vedi [CLEANROOM.md](CLEANROOM.md)) e rilasciata con licenza Apache-2.0.
 
@@ -78,7 +78,7 @@ Dalla 0.5.0 ognuna delle 27 lingue ha un dizionario incluso, ma qualità, età e
 L’interfaccia, questo README e la pagina di presentazione esistono in 27 lingue. Otto (ro, en, fr, it, es, pt, de, hu) sono le lingue di base del progetto; diciassette sono state aggiunte nella 0.4.0 e due (esperanto e latino) nella 0.5.0. **Traduzione automatica, non ancora rivista da un madrelingua. Le correzioni sono benvenute: https://github.com/chiuta/ERATA/issues** Affidabilità più bassa: ruteno, romaní, tataro di Crimea, yiddish e latino; media: armeno e albanese. Anche i documenti in `docs/l10n/` sono traduzioni automatiche, e fa fede il testo inglese. Tradurre l’interfaccia non aggiunge il controllo ortografico: vedi la tabella sopra per ciò che viene davvero verificato.
 
 ## Privacy
-Tutto il controllo avviene all’interno dell’estensione. Non esistono server ERATA, account, telemetria né strumenti di analisi, e l’estensione non richiede permessi di rete. L’unica eccezione è la riformulazione locale, facoltativa e disattivata per impostazione predefinita, che può inviare una frase a un endpoint su `localhost`/`127.0.0.1` scelto da te. Impostazioni, dizionario personale e dizionari importati restano in `storage.local` e IndexedDB, sul tuo dispositivo. I campi password, e-mail e carta, e quelli contrassegnati con `data-erata="off"`, vengono ignorati. Dettagli: [PRIVACY.md](PRIVACY.md).
+Tutto il controllo avviene all’interno dell’estensione. Non esistono server ERATA, account, telemetria né strumenti di analisi, e l’estensione non richiede permessi di rete. L’unica eccezione è la riformulazione locale, facoltativa e disattivata per impostazione predefinita, che può inviare una frase a un endpoint su `localhost`/`127.0.0.1` scelto da te. Impostazioni, dizionario personale e dizionari importati restano in `storage.local` e IndexedDB, sul tuo dispositivo. I campi password, e-mail e carta, e quelli contrassegnati con `data-erata="off"`, vengono ignorati. A parte, il pulsante «Cerca una nuova versione» del popup chiede a `api.github.com` l’elenco delle versioni pubblicate, solo quando lo premi: GitHub vede allora il tuo indirizzo IP e nessun tuo testo viene inviato. Dettagli: [PRIVACY.md](PRIVACY.md).
 
 ## Installazione
 Per ora ERATA si compila dai sorgenti.

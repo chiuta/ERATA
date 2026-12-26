@@ -2,7 +2,7 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Version: 0.5.1 · Last updated: 28 November 2026
+Version: 0.5.2 · Last updated: 26 December 2026
 
 ERATA is a browser extension that checks spelling, grammar, punctuation and typography **entirely on your device**. There is no account, no server and no telemetry: your text never leaves your computer. It is written clean-room (see [CLEANROOM.md](CLEANROOM.md)) and released under the Apache-2.0 licence.
 
@@ -78,7 +78,7 @@ Since 0.5.0 every one of the 27 languages ships a dictionary, but quality, age a
 The interface, this README and the presentation page exist in 27 languages. Eight of them (ro, en, fr, it, es, pt, de, hu) are the project's core languages; seventeen were added in 0.4.0 and two (Esperanto and Latin) in 0.5.0. **Machine translation, not yet reviewed by a native speaker. Corrections are welcome: https://github.com/chiuta/ERATA/issues** Lowest confidence: Rusyn, Romani, Crimean Tatar, Yiddish and Latin; moderate: Armenian and Albanian. The documents under `docs/l10n/` are machine translations too, and the English text prevails. Translating the interface does not add spell checking: see the table above for what is actually checked.
 
 ## Privacy
-All checking happens inside the extension. There is no ERATA server, account, telemetry or analytics, and the extension requests no network permission. The single exception is the optional, off-by-default local rewrite, which can send one sentence to an endpoint on `localhost`/`127.0.0.1` that you choose. Settings, the personal dictionary and imported dictionaries stay in `storage.local` and IndexedDB on your device. Password, e-mail and card fields, and fields marked `data-erata="off"`, are ignored. Details: [PRIVACY.md](PRIVACY.md).
+All checking happens inside the extension. There is no ERATA server, account, telemetry or analytics, and the extension requests no network permission. The single exception is the optional, off-by-default local rewrite, which can send one sentence to an endpoint on `localhost`/`127.0.0.1` that you choose. Settings, the personal dictionary and imported dictionaries stay in `storage.local` and IndexedDB on your device. Password, e-mail and card fields, and fields marked `data-erata="off"`, are ignored. Separately, the popup’s “Check for a new version” button asks `api.github.com` for the list of releases, only when you press it: GitHub then sees your IP address, and none of your text is sent. Details: [PRIVACY.md](PRIVACY.md).
 
 ## Installation
 ERATA is built from source for now.

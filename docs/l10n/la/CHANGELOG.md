@@ -2,7 +2,11 @@
 
 [English](../../../CHANGELOG.md) · [Română](../ro/CHANGELOG.md) · [Français](../fr/CHANGELOG.md) · [Italiano](../it/CHANGELOG.md) · [Español](../es/CHANGELOG.md) · [Português](../pt/CHANGELOG.md) · [Deutsch](../de/CHANGELOG.md) · [Magyar](../hu/CHANGELOG.md) · [Українська](../uk/CHANGELOG.md) · [Türkçe](../tr/CHANGELOG.md) · [Qırımtatarca](../crh/CHANGELOG.md) · [Русский](../ru/CHANGELOG.md) · [Српски](../sr/CHANGELOG.md) · [Slovenčina](../sk/CHANGELOG.md) · [Български](../bg/CHANGELOG.md) · [Hrvatski](../hr/CHANGELOG.md) · [Ελληνικά](../el/CHANGELOG.md) · [ייִדיש](../yi/CHANGELOG.md) · [Čeština](../cs/CHANGELOG.md) · [Polski](../pl/CHANGELOG.md) · [Հայերեն](../hy/CHANGELOG.md) · [Русиньскый](../rue/CHANGELOG.md) · [Shqip](../sq/CHANGELOG.md) · [Македонски](../mk/CHANGELOG.md) · [Romani](../rmy/CHANGELOG.md) · [Esperanto](../eo/CHANGELOG.md) · **Latina**
 
-Versio: 0.5.1 · Novissime renovatum: die 28 Novembris 2026
+Versio: 0.5.2 · Novissime renovatum: die 26 Decembris 2026
+
+## 0.5.2 — 2026-12-26
+### Addita
+- Globulus **„Novam versionem quaere”** in fenestella, omnibus 27 linguis. Tantum cum premitur, ab `api.github.com` indicem editionum petit et dicit num recentior sit; nihil depromitur aut instituitur. Tum GitHub inscriptionem IP tuam videt. Politica securitatis contentus nunc etiam nexum ad `api.github.com` permittit, nec ad ullam aliam inscriptionem externam; nulla nova permissio.
 
 ## 0.5.1 — 2026-11-28
 ### Mutata

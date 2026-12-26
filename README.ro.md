@@ -2,7 +2,7 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Versiune: 0.5.1 · Ultima actualizare: 28 noiembrie 2026
+Versiune: 0.5.2 · Ultima actualizare: 26 decembrie 2026
 
 ERATA este o extensie de browser care verifică ortografia, gramatica, punctuația și tipografia **integral pe dispozitivul dvs.** Fără cont, fără server, fără telemetrie: textul nu părăsește niciodată calculatorul. Este scrisă clean-room (vezi [CLEANROOM.md](CLEANROOM.md)) și publicată sub licență Apache-2.0.
 
@@ -78,7 +78,7 @@ Din 0.5.0 fiecare dintre cele 27 de limbi are dicționar inclus, dar calitatea, 
 Interfața, acest README și pagina de prezentare există în 27 de limbi. Opt dintre ele (ro, en, fr, it, es, pt, de, hu) sunt limbile de bază ale proiectului; șaptesprezece au fost adăugate în 0.4.0, iar două (esperanto și latina) în 0.5.0. **Traducere automată, încă nerevizuită de un vorbitor nativ. Corecturile sunt binevenite: https://github.com/chiuta/ERATA/issues** Cea mai scăzută încredere: rusina, romani, tătara crimeeană, idișul și latina; medie: armeana și albaneza. Documentele din `docs/l10n/` sunt și ele traduceri automate, iar textul englez are prioritate. Traducerea interfeței nu adaugă verificare ortografică: vezi tabelul de mai sus pentru ce se verifică în realitate.
 
 ## Confidențialitate
-Toată verificarea se face în interiorul extensiei. Nu există server ERATA, cont, telemetrie sau analitice, iar extensia nu cere permisiuni de rețea. Singura excepție este reformularea locală, opțională și dezactivată implicit, care poate trimite o propoziție către un endpoint de pe `localhost`/`127.0.0.1` ales de dvs. Setările, dicționarul personal și dicționarele importate rămân în `storage.local` și IndexedDB, pe dispozitivul dvs. Câmpurile de parolă, e-mail și card, precum și cele marcate `data-erata="off"`, sunt ignorate. Detalii: [PRIVACY.md](PRIVACY.md).
+Toată verificarea se face în interiorul extensiei. Nu există server ERATA, cont, telemetrie sau analitice, iar extensia nu cere permisiuni de rețea. Singura excepție este reformularea locală, opțională și dezactivată implicit, care poate trimite o propoziție către un endpoint de pe `localhost`/`127.0.0.1` ales de dvs. Setările, dicționarul personal și dicționarele importate rămân în `storage.local` și IndexedDB, pe dispozitivul dvs. Câmpurile de parolă, e-mail și card, precum și cele marcate `data-erata="off"`, sunt ignorate. Separat, butonul „Caută versiune nouă” din fereastra popup cere de la `api.github.com` lista versiunilor publicate, doar când îl apăsați: GitHub vede atunci adresa dvs. IP, iar textul dvs. nu este trimis. Detalii: [PRIVACY.md](PRIVACY.md).
 
 ## Instalare
 Deocamdată ERATA se construiește din sursă.

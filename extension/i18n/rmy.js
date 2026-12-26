@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "faqat pravila taj tipografija",
  "dict_state_wordlist_short": "kotorutni lista lavenqiri",
  "dict_state_wordlist_off": "kotorutni lista lavenqiri: o pravopis si phanglo anglal",
- "shortcuts": "Skurtaturi e tastaturako"
+ "shortcuts": "Skurtaturi e tastaturako",
+ "upd_btn": "Rode nevi versija",
+ "upd_hint": "Phandel pes ka api.github.com, kaj dikhel tumari IP adresa.",
+ "upd_busy": "Rodel pes…",
+ "upd_latest": "Si tumen e maj nevi versija ({v}).",
+ "upd_new": "Si avri e versija {v}:",
+ "upd_offline": "Naštik pes arakhel GitHub. Dikh tumaro internet.",
+ "upd_err": "E kontrola ni gelas: {e}"
 };

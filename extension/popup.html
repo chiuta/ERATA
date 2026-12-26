@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ERATA</title>
 <link rel="stylesheet" href="ui.css">
-<style>body{width:300px;padding:12px}.big{font-size:26px;font-weight:700;margin:6px 0}</style>
+<style>body{width:300px;padding:12px}.big{font-size:26px;font-weight:700;margin:6px 0}#upd-status:empty{display:none}#upd-status a{color:var(--acc);overflow-wrap:anywhere}</style>
 </head>
 <body>
 <div class="row" style="justify-content:space-between"><h1>ERATA</h1><span class="muted" id="ver"></span></div>
@@ -19,6 +19,9 @@
 </div>
 <p class="muted" id="kb" style="margin-top:12px"></p>
 <p class="muted" id="priv"></p>
+<div class="row"><button type="button" id="upd" aria-describedby="upd-hint"></button></div>
+<p class="muted" id="upd-hint"></p>
+<p class="note" id="upd-status" role="status" aria-live="polite"></p>
 <script src="popup.js"></script>
 </body>
 </html>

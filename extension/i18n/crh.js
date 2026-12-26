@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "faqat qaideler ve tipografiya",
  "dict_state_wordlist_short": "qısmiy söz cedveli",
  "dict_state_wordlist_off": "qısmiy söz cedveli: imlâ teşkerüvi kendiliginden qapalı",
- "shortcuts": "Klaviatura qısqa tuşları"
+ "shortcuts": "Klaviatura qısqa tuşları",
+ "upd_btn": "Yañı versiyanı tekşer",
+ "upd_hint": "api.github.com ile bağlanır; o, IP adresiñizni körer.",
+ "upd_busy": "Tekşerile…",
+ "upd_latest": "Sizde eñ yañı versiya bar ({v}).",
+ "upd_new": "{v} versiyası bar:",
+ "upd_offline": "GitHub’ğa irişip olmay. İnternet bağıñıznı tekşeriñiz.",
+ "upd_err": "Tekşerip olmadı: {e}"
 };

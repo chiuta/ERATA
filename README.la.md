@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · **Latina**
 
-Versio: 0.5.1 · Novissime renovatum: die 28 Novembris 2026
+Versio: 0.5.2 · Novissime renovatum: die 26 Decembris 2026
 
 ERATA est extensio navigatri quae orthographiam, grammaticam, interpunctionem et typographiam **tota in instrumento tuo** inspicit. Nulla ratio, nullum moderatrum, nulla telemetria: textus tuus numquam e computatro tuo exit. Methodo clean-room scripta est (vide [CLEANROOM.md](CLEANROOM.md)) et sub licentia Apache-2.0 edita.
 
@@ -78,7 +78,7 @@ Ab 0.5.0 quaeque ex 27 linguis lexicon insitum habet, sed qualitas, aetas et lic
 Interfacies, hoc README et pagina praesentationis in 27 linguis exstant. Octo ex eis (ro, en, fr, it, es, pt, de, hu) sunt linguae fundamentales incepti; septendecim in 0.4.0 additae sunt et duae (Esperanto et Latina) in 0.5.0. **Translatio automatica, nondum a loquente nativo recognita. Emendationes grate accipiuntur: https://github.com/chiuta/ERATA/issues** Minima fiducia: Rusinica, Romani, Tatarica Crimaea, Iudaeogermanica et Latina; mediocris: Armeniaca et Albanica. Documenta in `docs/l10n/` quoque automatice translata sunt, et textus Anglicus praevalet. Interfaciem vertere orthographiae probationem non addit: tabulam supra vide ut sciatur quid reapse probetur.
 
 ## Secretum
-Omnis inspectio intra extensionem fit. Nullum est moderatrum ERATA, nulla ratio, nulla telemetria, nulla analytica, neque extensio ullam retis permissionem petit. Una exceptio est rescriptio localis, optionalis et ex praedefinito exstincta, quae unam sententiam ad terminum in `localhost`/`127.0.0.1` a te electum mittere potest. Optiones, lexicon personale et lexica importata in `storage.local` et IndexedDB in instrumento tuo manent. Campi tesserae, cursus electronici et chartae, necnon campi nota `data-erata="off"` signati, praetermittuntur. Singula: [PRIVACY.md](PRIVACY.md).
+Omnis inspectio intra extensionem fit. Nullum est moderatrum ERATA, nulla ratio, nulla telemetria, nulla analytica, neque extensio ullam retis permissionem petit. Una exceptio est rescriptio localis, optionalis et ex praedefinito exstincta, quae unam sententiam ad terminum in `localhost`/`127.0.0.1` a te electum mittere potest. Optiones, lexicon personale et lexica importata in `storage.local` et IndexedDB in instrumento tuo manent. Campi tesserae, cursus electronici et chartae, necnon campi nota `data-erata="off"` signati, praetermittuntur. Praeterea globulus „Novam versionem quaere” in fenestella indicem editionum ab `api.github.com` petit, tantum cum eum premis: tum GitHub inscriptionem IP tuam videt, neque textus tuus mittitur. Singula: [PRIVACY.md](PRIVACY.md).
 
 ## Institutio
 ERATA interim e fontibus construitur.

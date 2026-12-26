@@ -97,5 +97,12 @@ export default {
  "dict_state_none_short": "csak szabályok és tipográfia",
  "dict_state_wordlist_short": "részleges szólista",
  "dict_state_wordlist_off": "részleges szólista: a helyesírás-ellenőrzés alapból ki van kapcsolva",
- "shortcuts": "Billentyűparancsok"
+ "shortcuts": "Billentyűparancsok",
+ "upd_btn": "Új verzió keresése",
+ "upd_hint": "Kapcsolódik az api.github.com címhez, amely látja az IP-címét.",
+ "upd_busy": "Ellenőrzés…",
+ "upd_latest": "A legújabb verziót használja ({v}).",
+ "upd_new": "Elérhető a(z) {v} verzió:",
+ "upd_offline": "A GitHub nem érhető el. Ellenőrizze az internetkapcsolatot.",
+ "upd_err": "Az ellenőrzés nem sikerült: {e}"
 };

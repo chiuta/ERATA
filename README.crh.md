@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · **Qırımtatarca** · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
-Versiya: 0.5.1 · Soñki yañartuv: 28 noyabr 2026
+Versiya: 0.5.2 · Soñki yañartuv: 26 dekabr 2026
 
 ERATA — imlâni, grammatikanı, punktuatsiyanı ve tipografiyanı **tamamen cihazıñızda** tekşergen brauzer keñeytmesidir. Hesap, server ve telemetriya yoq: metniñiz kompyuteriñizden asla çıqmaz. ERATA sıfırdan, clean-room usulında yazılğandır ([CLEANROOM.md](CLEANROOM.md) faylına baqıñız) ve Apache-2.0 litsenziyasınen neşir etilgen.
 
@@ -78,7 +78,7 @@ Sazlap yaki qullanıp olğan er şey bir yerde.
 Arayüz, bu README ve tanıştırma saifesi 27 tilde bar. Olarnıñ sekizi (ro, en, fr, it, es, pt, de, hu) proyektniñ asıl tilleridir; on yedisi 0.4.0’da, ekisi (esperanto ve latin) 0.5.0’da qoşuldı. **Maşina tercimesi, ana tilinde laf etken kişi tarafından alâ teşkerilmedi. Tüzetmeler memnuniyetnen qabul etilir: https://github.com/chiuta/ERATA/issues** Eñ aşağı añışlıq: rusin, romani, qırımtatar, yidiş ve latin; orta: ermeni ve arnavut. `docs/l10n/` altındaki vesiqalar da maşina tercimesidir ve ingliz metni esas sayıla. Arayüzni tercime etmek yazılış teşkerüvini qoşmay: aqiqatında neler teşkerile — yuqarıdaki cedvelde.
 
 ## Mahremiyet
-Bütün tekşerüv keñeytmeniñ içinde keçer. ERATA serveri, hesap, telemetriya yaki analitika yoq, keñeytme hiç bir şebeke icazetini de istemez. Tek istisna — ihtiyariy, ilkin ayarında qapalı mahalliy qayta yazuvdır: o, siz saylağan `localhost`/`127.0.0.1` endpoint'ine bir cümle yiberip bile. Ayarlar, şahsiy luğat ve import etilgen luğatlar cihazıñızdaki `storage.local` ve IndexedDB içinde qalır. Parol, e-poçta ve kart sahaları, şeyle de `data-erata="off"` ile işaretlengen sahalar nazarğa alınmaz. Tafsilât: [PRIVACY.md](PRIVACY.md).
+Bütün tekşerüv keñeytmeniñ içinde keçer. ERATA serveri, hesap, telemetriya yaki analitika yoq, keñeytme hiç bir şebeke icazetini de istemez. Tek istisna — ihtiyariy, ilkin ayarında qapalı mahalliy qayta yazuvdır: o, siz saylağan `localhost`/`127.0.0.1` endpoint'ine bir cümle yiberip bile. Ayarlar, şahsiy luğat ve import etilgen luğatlar cihazıñızdaki `storage.local` ve IndexedDB içinde qalır. Parol, e-poçta ve kart sahaları, şeyle de `data-erata="off"` ile işaretlengen sahalar nazarğa alınmaz. Bundan ğayrı, popup’taki “Yañı versiyanı tekşer” dögmesi yalıñız basqanıñızda `api.github.com` adresinden versiyalar cedvelini soray: GitHub o vaqıt IP adresiñizni körer, metniñiz ise yiberilmez. Tafsilât: [PRIVACY.md](PRIVACY.md).
 
 ## Quruv
 Şimdilik ERATA menba kodundan build etilir.
