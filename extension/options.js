@@ -122,10 +122,17 @@ function render(focusId) {
 
   // Dicționar personal
   const pers = h('textarea', { rows: 6, 'aria-label': t(ui, 'personal') }, S.personal.join('\n'));
+  const words = () => [...new Set(pers.value.split(/\n+/).map((x) => x.trim()).filter(Boolean))];
+  let base = words(); // ce arăta câmpul la ultima desenare sau salvare
   const savePers = () => {
     clearTimeout(persT);
     persT = 0;
-    return save({ personal: [...new Set(pers.value.split(/\n+/).map((x) => x.trim()).filter(Boolean))] });
+    // doar diferența față de `base` se aplică peste lista curentă: cuvintele adăugate între timp în altă parte rămân
+    const now = words();
+    const gone = new Set(base.filter((x) => !now.includes(x)));
+    const added = now.filter((x) => !base.includes(x));
+    base = now;
+    return save({ personal: [...new Set([...S.personal.filter((x) => !gone.has(x)), ...added])] });
   };
   // se salvează și la tastare (după o pauză) și la închiderea paginii: un cuvânt tastat nu se pierde dacă fila se închide cu focusul în câmp
   pers.addEventListener('change', savePers);
@@ -218,7 +225,7 @@ function customRules() {
     S.userRules.forEach((r, i) =>
       tbl.append(
         h('tr', {}, h('td', {}, h('code', { dir: 'ltr' }, r.pattern)), h('td', {}, r.replacement ?? ''), h('td', {}, r.message ?? ''), h('td', {}, r.lang || 'all'),
-          h('td', {}, h('button', { class: 'danger', title: t(ui, 'remove'), 'aria-label': `${t(ui, 'remove')}: ${r.pattern}`, onclick: () => save({ userRules: S.userRules.filter((_, j) => j !== i) }).then(() => (draw(), refocusRule(i))) }, '✕')))
+          h('td', {}, h('button', { class: 'danger', title: t(ui, 'remove'), 'aria-label': `${t(ui, 'remove')}: ${r.pattern}`, onclick: () => save({ userRules: S.userRules.filter((x) => JSON.stringify(x) !== JSON.stringify(r)) }).then(() => (draw(), refocusRule(i))) }, '✕')))
       )
     );
   };
@@ -250,7 +257,7 @@ function customRules() {
       }
       err.textContent = '';
       p.removeAttribute('aria-invalid');
-      await save({ userRules: [...S.userRules, { id: 'USER_' + Date.now().toString(36) + (S.userRules.length % 36).toString(36), pattern: p.value, flags: 'giu', replacement: rp.value, message: ms.value || t(ui, 'custom_rule'), lang: lg.value }] });
+      await save({ userRules: [...S.userRules, { id: 'USER_' + Date.now().toString(36) + (S.userRules.length % 36).toString(36), pattern: p.value, flags: 'giu', replacement: rp.value || undefined, message: ms.value || t(ui, 'custom_rule'), lang: lg.value }] });
       p.value = rp.value = ms.value = '';
       draw();
       p.focus();
@@ -513,6 +520,15 @@ function llmSection() {
   md.addEventListener('change', apply);
   return h('div', {}, h('p', { class: 'muted' }, t(ui, 'llm_note')), h('label', {}, on, t(ui, 'enabled')), h('div', { class: 'grid' }, ...field(t(ui, 'llm_endpoint'), ep), ...field(t(ui, 'llm_model'), md)));
 }
+
+// Setările se pot schimba în altă parte (meniul din pagină, altă filă): pagina nu are voie să le suprascrie cu starea veche.
+api.storage.onChanged.addListener((ch, area) => {
+  if (area !== 'local' || !ch.settings?.newValue || !S) return;
+  const before = JSON.stringify(S);
+  Object.assign(S, ch.settings.newValue);
+  // nu redesenăm sub mâna utilizatorului; salvările de mai sus pornesc oricum de la S actualizat
+  if (JSON.stringify(S) !== before && !persT && !document.activeElement?.matches('input:not([type="checkbox"]), textarea, select')) render();
+});
 
 (async () => {
   const r = await send({ t: 'getSettings' });

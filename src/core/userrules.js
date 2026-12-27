@@ -196,7 +196,7 @@ export function compileUserRule(ur, validCats) {
     re: c,
     id: str(ur.id, 40, '') || 'USER_RULE',
     cat: validCats.includes(ur.cat) ? ur.cat : 'grammar',
-    replacement: typeof ur.replacement === 'string' ? ur.replacement.slice(0, 200) : undefined,
+    replacement: typeof ur.replacement === 'string' && ur.replacement ? ur.replacement.slice(0, 200) : undefined,
     message: str(ur.message, 200, '') || 'Regulă personalizată',
     lang: str(ur.lang, 8, 'all'),
   };
